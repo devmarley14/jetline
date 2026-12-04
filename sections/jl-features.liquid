@@ -110,20 +110,36 @@
     color: #b7c1ce;
   }
 
+  /* Text strip: only on the desktop artboard, not in HomeMobile */
+  .jl-feat--outline {
+    display: none;
+  }
+
   .jl-feat--outline .jl-feat__grid {
-    padding-top: 2.8rem;
-    padding-bottom: 2.8rem;
+    gap: 2.4rem;
+    padding-top: 3.2rem;
+    padding-bottom: 3.2rem;
+    font-family: Inter, var(--jl-font-body);
   }
 
   .jl-feat--outline .jl-feat__title {
-    font-family: var(--jl-font-body);
+    margin-bottom: 0.4rem;
+    font-family: Inter, var(--jl-font-body);
     font-size: 1.2rem;
     font-weight: 700;
     letter-spacing: 0.08em;
   }
 
   .jl-feat--outline .jl-feat__text {
+    margin: 0;
+    font-size: 1.3rem;
     color: #4a5462;
+  }
+
+  @media screen and (min-width: 750px) {
+    .jl-feat--outline {
+      display: block;
+    }
   }
 
   @media screen and (min-width: 750px) {

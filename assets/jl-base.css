@@ -20,6 +20,7 @@
 .jl {
   font-family: var(--jl-font-body);
   color: var(--jl-ink);
+  letter-spacing: normal;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -78,6 +79,16 @@
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--jl-muted);
+}
+
+/* Desktop Home artboard sets eyebrows in Inter; mobile keeps the condensed style */
+@media screen and (min-width: 750px) {
+  .jl-eyebrow--home {
+    font-family: Inter, var(--jl-font-body);
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+  }
 }
 
 .jl-h1,

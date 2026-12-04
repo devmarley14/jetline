@@ -1,9 +1,9 @@
-<section class="jl jl-loc">
+<section class="jl jl-loc" id="locations">
   <div class="jl-wrap jl-loc__inner">
     <div class="jl-loc__head">
       <div>
         {%- if section.settings.eyebrow != blank -%}
-          <p class="jl-eyebrow">{{ section.settings.eyebrow }}</p>
+          <p class="jl-eyebrow jl-eyebrow--home">{{ section.settings.eyebrow }}</p>
         {%- endif -%}
         <h2 class="jl-h2">{{ section.settings.heading }}</h2>
       </div>
@@ -23,7 +23,10 @@
         -%}
         <li class="jl-loc__card" {{ block.shopify_attributes }}>
           <span class="jl-loc__tag">
-            {%- if forloop.index < 10 %}0{% endif %}{{ forloop.index }} — {{ block.settings.label -}}
+            {%- if forloop.index < 10 %}0{% endif %}{{ forloop.index -}}
+            <span class="jl-loc__sep jl-loc__sep--mobile">·</span>
+            <span class="jl-loc__sep jl-loc__sep--desktop">—</span>
+            {{- block.settings.label -}}
           </span>
           <h3 class="jl-loc__title">{{ block.settings.title }}</h3>
           {%- if block.settings.address != blank -%}
@@ -31,23 +34,26 @@
           {%- endif -%}
           {%- if directions != blank -%}
             <a class="jl-loc__link" href="{{ directions }}" target="_blank" rel="noopener">
-              {{- section.settings.link_label }} →<span class="visually-hidden"> (opens in a new tab)</span>
+              <span class="jl-loc__link-label">{{ section.settings.link_label }}</span>
+              <span class="jl-loc__arrow-text" aria-hidden="true">→</span>
+              <span class="jl-loc__arrow" aria-hidden="true">{%- render 'jl-icon', name: 'arrow-right' -%}</span>
+              <span class="visually-hidden">(opens in a new tab)</span>
             </a>
           {%- endif -%}
         </li>
       {%- endfor -%}
     </ul>
 
-    {%- if section.settings.text != blank -%}
-      <p class="jl-loc__hours">{{ section.settings.text }}</p>
+    {%- if section.settings.hours != blank -%}
+      <p class="jl-loc__hours">{{ section.settings.hours }}</p>
     {%- endif -%}
   </div>
 </section>
 
 {% stylesheet %}
+  /* Mobile follows HomeMobile, 750+ follows the desktop Home artboard */
   .jl-loc {
     background: var(--jl-white);
-    border-top: 1px solid var(--jl-line);
   }
 
   .jl-loc__inner {
@@ -59,14 +65,20 @@
     margin-bottom: 2rem;
   }
 
+  .jl-loc__head .jl-eyebrow {
+    margin-bottom: 0.6rem;
+  }
+
   .jl-loc__head .jl-h2 {
-    font-size: clamp(4rem, 11vw, 5.6rem);
+    font-size: 4.4rem;
+    line-height: 0.9;
   }
 
   .jl-loc__intro {
     display: none;
     margin: 0;
     max-width: 36rem;
+    font-family: Inter, var(--jl-font-body);
     font-size: 1.5rem;
     line-height: 1.6;
     color: #4a5462;
@@ -94,6 +106,15 @@
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
+    color: var(--jl-ink);
+  }
+
+  .jl-loc__sep {
+    margin: 0 0.5em;
+  }
+
+  .jl-loc__sep--desktop {
+    display: none;
   }
 
   .jl-loc__title {
@@ -102,6 +123,7 @@
     font-size: 2.4rem;
     font-weight: 800;
     line-height: 1;
+    letter-spacing: 0;
     text-transform: uppercase;
     color: var(--jl-ink);
   }
@@ -110,29 +132,42 @@
   .jl-loc__address p {
     margin: 0;
     font-size: 1.4rem;
-    line-height: 1.6;
-    color: #2a3442;
+    line-height: 1.55;
+    color: var(--jl-text);
   }
 
   .jl-loc__link {
     align-self: flex-start;
     display: inline-flex;
     align-items: center;
+    gap: 0.8rem;
     min-height: 4.4rem;
-    font-size: 1.3rem;
-    font-weight: 600;
+    font-family: var(--jl-font-cn);
+    font-size: 1.5rem;
+    font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
   }
 
-  .jl-loc__link::after {
-    content: none;
+  .jl-loc__arrow-text {
+    display: none;
   }
 
-  .jl .jl-loc__link {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.6rem;
+  .jl-loc__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: var(--jl-navy);
+    color: var(--jl-white);
+  }
+
+  .jl-loc__arrow .jl-icon {
+    width: 1.2rem;
+    height: 1.2rem;
+    stroke-width: 2.2;
   }
 
   .jl-loc__hours {
@@ -142,6 +177,10 @@
   }
 
   @media screen and (min-width: 750px) {
+    .jl-loc {
+      border-top: 1px solid var(--jl-line);
+    }
+
     .jl-loc__inner {
       padding-top: 8rem;
       padding-bottom: 8rem;
@@ -154,6 +193,16 @@
       align-items: flex-end;
       gap: 2rem;
       margin-bottom: 4rem;
+    }
+
+    .jl-loc__head .jl-eyebrow {
+      margin-bottom: 1rem;
+    }
+
+    .jl-loc__head .jl-h2 {
+      font-size: 5.6rem;
+      font-weight: 700;
+      line-height: 0.95;
     }
 
     .jl-loc__intro {
@@ -183,10 +232,18 @@
     }
 
     .jl-loc__tag {
-      font-family: var(--jl-font-body);
+      font-family: Inter, var(--jl-font-body);
       font-size: 1.2rem;
       font-weight: 600;
       color: var(--jl-muted);
+    }
+
+    .jl-loc__sep--mobile {
+      display: none;
+    }
+
+    .jl-loc__sep--desktop {
+      display: inline;
     }
 
     .jl-loc__title {
@@ -196,7 +253,29 @@
 
     .jl-loc__address,
     .jl-loc__address p {
+      font-family: Inter, var(--jl-font-body);
       font-size: 1.5rem;
+      line-height: 1.6;
+      color: #2a3442;
+    }
+
+    .jl-loc__link {
+      min-height: 0;
+      margin-top: 0.6rem;
+      padding-bottom: 0.4rem;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--jl-navy);
+      font-family: Inter, var(--jl-font-body);
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+
+    .jl-loc__arrow-text {
+      display: inline;
+    }
+
+    .jl-loc__arrow {
+      display: none;
     }
   }
 
@@ -222,7 +301,8 @@
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Miami, Florida" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Our locations" },
-    { "type": "text", "id": "text", "label": "Text / hours", "default": "Try on the full range and get fitted by our team. Monday – Friday, 9:00 AM – 5:00 PM." },
+    { "type": "text", "id": "text", "label": "Intro (tablet and desktop)", "default": "Try on the full range and get fitted by our team. Monday – Friday, 9:00 AM – 5:00 PM." },
+    { "type": "text", "id": "hours", "label": "Hours (mobile)", "default": "Monday – Friday · 9:00 AM – 5:00 PM" },
     { "type": "text", "id": "link_label", "label": "Directions label", "default": "Get directions" }
   ],
   "blocks": [
