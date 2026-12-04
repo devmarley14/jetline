@@ -1,0 +1,323 @@
+<script src="{{ 'jl-carousel.js' | asset_url }}" defer="defer"></script>
+
+<section class="jl jl-cats" id="jl-cats-{{ section.id }}">
+  <jl-carousel class="jl-wrap jl-cats__inner">
+    <div class="jl-cats__head">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="jl-eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        <h2 class="jl-h2">{{ section.settings.heading | newline_to_br }}</h2>
+      </div>
+      <div class="jl-cats__controls">
+        <span class="jl-cats__label" data-jl-label aria-hidden="true"></span>
+        <button type="button" class="jl-round-btn jl-cats__arrow" data-jl-prev aria-label="Previous categories">
+          {%- render 'jl-icon', name: 'chevron-left' -%}
+        </button>
+        <button type="button" class="jl-round-btn jl-cats__arrow jl-cats__arrow--next" data-jl-next aria-label="Next categories">
+          {%- render 'jl-icon', name: 'chevron-right' -%}
+        </button>
+      </div>
+    </div>
+
+    <ul class="jl-track jl-cats__track jl-list" data-jl-track role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign link = block.settings.link | default: block.settings.collection.url | default: routes.collections_url
+          assign image = block.settings.image | default: block.settings.collection.featured_image
+          assign title = block.settings.title | default: block.settings.collection.title
+        -%}
+        <li class="jl-cats__item" {{ block.shopify_attributes }}>
+          <a class="jl-cats__card{% if block.settings.dark %} jl-cats__card--dark{% endif %}" href="{{ link }}">
+            {%- if image != blank -%}
+              {{
+                image
+                | image_url: width: 900
+                | image_tag:
+                  class: 'jl-cats__img',
+                  widths: '300, 450, 600, 900',
+                  sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 260px',
+                  loading: 'lazy',
+                  alt: ''
+              }}
+            {%- else -%}
+              {{ 'collection-1' | placeholder_svg_tag: 'jl-cats__img' }}
+            {%- endif -%}
+            <span class="jl-cats__shade" aria-hidden="true"></span>
+            <span class="jl-cats__num" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+            <span class="jl-cats__body">
+              <span class="jl-cats__name">{{ title }}</span>
+              <span class="jl-cats__line" aria-hidden="true"></span>
+              <span class="jl-cats__go">{{ section.settings.card_cta }} →</span>
+            </span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    <div class="jl-progress jl-cats__progress" aria-hidden="true"><span data-jl-bar></span></div>
+  </jl-carousel>
+</section>
+
+{% stylesheet %}
+  .jl-cats {
+    background: var(--jl-mist);
+    padding: 4.4rem 0 4rem;
+    overflow: hidden;
+  }
+
+  .jl-cats__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .jl-cats__head .jl-h2 {
+    font-size: clamp(4rem, 11vw, 5.6rem);
+  }
+
+  .jl-cats__controls {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex: none;
+  }
+
+  .jl-cats__label {
+    display: none;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #4a5462;
+    margin-right: 1rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .jl-cats__arrow {
+    width: 4.4rem;
+    height: 4.4rem;
+  }
+
+  .jl-cats__arrow--next {
+    background: var(--jl-navy);
+    color: var(--jl-white);
+  }
+
+  jl-carousel[data-static] .jl-cats__controls,
+  jl-carousel[data-static] .jl-cats__progress {
+    visibility: hidden;
+  }
+
+  .jl-cats__track {
+    gap: 1.2rem;
+    margin: 0 -1.6rem;
+    padding: 0 1.6rem;
+    scroll-padding: 0 1.6rem;
+  }
+
+  .jl-cats__item {
+    flex: 0 0 min(26rem, 72%);
+  }
+
+  .jl-cats__card {
+    position: relative;
+    display: block;
+    aspect-ratio: 26 / 34;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #dadde2;
+    color: var(--jl-white);
+  }
+
+  .jl-cats__card--dark {
+    background: var(--jl-navy);
+  }
+
+  .jl-cats__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--jl-ease);
+  }
+
+  .jl-cats__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(11, 26, 46, 0) 45%, rgba(11, 26, 46, 0.88) 100%);
+  }
+
+  .jl-cats__num {
+    position: absolute;
+    top: 1.6rem;
+    left: 1.8rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+  }
+
+  .jl-cats__body {
+    position: absolute;
+    left: 1.8rem;
+    right: 1.8rem;
+    bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .jl-cats__name {
+    font-family: var(--jl-font-cn);
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .jl-cats__line {
+    display: block;
+    width: 2.8rem;
+    height: 2px;
+    background: currentColor;
+    transition: width 0.4s ease;
+  }
+
+  .jl-cats__go {
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .jl-cats__progress {
+    margin-top: 2rem;
+  }
+
+  @media (hover: hover) {
+    .jl-cats__go {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .jl-cats__card:hover .jl-cats__go,
+    .jl-cats__card:focus-visible .jl-cats__go {
+      opacity: 1;
+      transform: none;
+    }
+
+    .jl-cats__card:hover .jl-cats__img {
+      transform: scale(1.08);
+    }
+
+    .jl-cats__card:hover .jl-cats__line {
+      width: 6.4rem;
+    }
+  }
+
+  @media screen and (min-width: 750px) {
+    .jl-cats {
+      padding: 8rem 0 7.2rem;
+    }
+
+    .jl-cats__head {
+      margin-bottom: 3.2rem;
+    }
+
+    .jl-cats__label {
+      display: inline;
+    }
+
+    .jl-cats__arrow {
+      width: 5.2rem;
+      height: 5.2rem;
+      border-radius: 0;
+    }
+
+    .jl-cats__arrow--next {
+      background: var(--jl-white);
+      color: var(--jl-navy);
+    }
+
+    .jl-cats__arrow--next:hover:not([disabled]) {
+      background: var(--jl-navy);
+      color: var(--jl-white);
+    }
+
+    .jl-cats__track {
+      gap: 2rem;
+      margin: 0;
+      padding: 0;
+      scroll-padding: 0;
+    }
+
+    .jl-cats__item {
+      flex: 0 0 calc((100% - 4rem) / 3);
+    }
+
+    .jl-cats__card {
+      aspect-ratio: 3 / 4;
+      border-radius: 0;
+    }
+
+    .jl-cats__name {
+      font-size: 3rem;
+    }
+
+    .jl-cats__progress {
+      margin-top: 2.8rem;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .jl-cats {
+      padding: 9.6rem 0 8.8rem;
+    }
+
+    .jl-cats__item {
+      flex: 0 0 calc((100% - 6rem) / 4);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .jl-cats__img,
+    .jl-cats__line,
+    .jl-cats__go {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "JL - Categories",
+  "tag": "div",
+  "class": "section jl-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The collection" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Shop by category" },
+    { "type": "text", "id": "card_cta", "label": "Card call to action", "default": "Shop now" }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Uses the collection image if empty." },
+        { "type": "text", "id": "title", "label": "Title", "info": "Uses the collection title if empty." },
+        { "type": "url", "id": "link", "label": "Link", "info": "Uses the collection link if empty." },
+        { "type": "checkbox", "id": "dark", "label": "Dark card background", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "JL - Categories",
+      "blocks": [{ "type": "category" }, { "type": "category" }, { "type": "category" }, { "type": "category" }]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,322 @@
+{%- liquid
+  assign image_1 = section.settings.image_1 | default: product.images[1] | default: product.featured_image
+  assign image_2 = section.settings.image_2 | default: product.featured_image
+  assign badge_value = section.settings.badge_value
+  if badge_value == blank and product != blank
+    assign badge_value = product.price | money_without_trailing_zeros
+  endif
+-%}
+<section class="jl jl-promo">
+  <div class="jl-wrap">
+    <div class="jl-promo__card">
+      <div class="jl-promo__copy">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="jl-eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        <h2 class="jl-h2 jl-promo__title">
+          {{- section.settings.heading -}}
+          {%- if section.settings.heading_muted != blank -%}
+            <br><span class="jl-promo__muted">{{ section.settings.heading_muted }}</span>
+          {%- endif -%}
+        </h2>
+        {%- if section.settings.text != blank -%}
+          <p class="jl-promo__text">{{ section.settings.text }}</p>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank -%}
+          <a class="jl-btn" href="{{ section.settings.button_link | default: '#MainContent' }}">
+            {{- section.settings.button_label -}}
+            {%- render 'jl-icon', name: 'arrow-right' -%}
+          </a>
+        {%- endif -%}
+      </div>
+
+      <div class="jl-promo__art" aria-hidden="true">
+        {%- if section.settings.watermark != blank -%}
+          <span class="jl-promo__mark">{{ section.settings.watermark }}</span>
+        {%- endif -%}
+        {%- if image_1 != blank -%}
+          {{ image_1 | image_url: width: 700 | image_tag: class: 'jl-promo__photo jl-promo__photo--1', loading: 'lazy', alt: '', sizes: '300px', widths: '350, 500, 700' }}
+        {%- endif -%}
+        {%- if image_2 != blank -%}
+          {{ image_2 | image_url: width: 800 | image_tag: class: 'jl-promo__photo jl-promo__photo--2', loading: 'lazy', alt: '', sizes: '340px', widths: '400, 600, 800' }}
+        {%- endif -%}
+        {%- if badge_value != blank -%}
+          <span class="jl-promo__badge">
+            <span>{{ section.settings.badge_label }}</span>
+            <strong>{{ badge_value }}</strong>
+          </span>
+        {%- endif -%}
+        {%- if section.settings.pill != blank -%}
+          <span class="jl-promo__pill">{{ section.settings.pill }}</span>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .jl-promo {
+    padding-bottom: 4.8rem;
+  }
+
+  .jl-promo__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--jl-mist);
+  }
+
+  .jl-promo__copy {
+    position: relative;
+    z-index: 1;
+    padding: 3.2rem 2rem 1.2rem;
+  }
+
+  .jl-promo__title {
+    font-size: clamp(3.8rem, 10vw, 6rem);
+    line-height: 0.9;
+  }
+
+  .jl-promo__muted {
+    color: #9aa2ae;
+  }
+
+  .jl-promo__text {
+    margin: 1.6rem 0 2.4rem;
+    max-width: 42rem;
+    font-size: 1.5rem;
+    line-height: 1.6;
+    color: var(--jl-text);
+  }
+
+  .jl-promo__art {
+    position: relative;
+    height: 34rem;
+    overflow: hidden;
+  }
+
+  .jl-promo__mark {
+    position: absolute;
+    right: -1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--jl-font-cn);
+    font-size: 20rem;
+    font-weight: 800;
+    line-height: 0.8;
+    color: transparent;
+    -webkit-text-stroke: 1.5px #c9cdd4;
+    white-space: nowrap;
+  }
+
+  .jl-promo__photo {
+    position: absolute;
+    object-fit: cover;
+    border: 6px solid var(--jl-white);
+    border-radius: 6px;
+  }
+
+  .jl-promo__photo--1 {
+    left: 6%;
+    top: 7rem;
+    width: 42%;
+    height: 22rem;
+    transform: rotate(-6deg);
+    box-shadow: 0 24px 50px rgba(11, 26, 46, 0.2);
+  }
+
+  .jl-promo__photo--2 {
+    left: 40%;
+    top: 3rem;
+    width: 48%;
+    height: 25rem;
+    transform: rotate(4deg);
+    box-shadow: 0 30px 60px rgba(11, 26, 46, 0.25);
+  }
+
+  .jl-promo__badge {
+    position: absolute;
+    right: 4%;
+    top: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 9.6rem;
+    height: 9.6rem;
+    border-radius: 50%;
+    background: var(--jl-navy);
+    color: var(--jl-white);
+    font-family: var(--jl-font-cn);
+    transform: rotate(-8deg);
+    box-shadow: 0 18px 40px rgba(11, 26, 46, 0.35);
+  }
+
+  .jl-promo__badge span {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .jl-promo__badge strong {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .jl-promo__pill {
+    position: absolute;
+    left: 8%;
+    bottom: 2rem;
+    padding: 1rem 1.6rem;
+    border-radius: 999px;
+    background: var(--jl-navy);
+    color: var(--jl-white);
+    font-family: var(--jl-font-cn);
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  @media screen and (min-width: 750px) {
+    .jl-promo {
+      padding-bottom: 7.2rem;
+    }
+
+    .jl-promo__copy {
+      padding: 4.8rem 4.8rem 1.2rem;
+    }
+
+    .jl-promo__art {
+      height: 44rem;
+    }
+
+    .jl-promo__photo--1 {
+      left: 14%;
+      top: 10rem;
+      width: 25rem;
+      height: 30rem;
+    }
+
+    .jl-promo__photo--2 {
+      left: auto;
+      right: 14%;
+      top: 4rem;
+      width: 29rem;
+      height: 35rem;
+    }
+
+    .jl-promo__badge {
+      right: 6%;
+      width: 12.8rem;
+      height: 12.8rem;
+    }
+
+    .jl-promo__badge span {
+      font-size: 1.4rem;
+    }
+
+    .jl-promo__badge strong {
+      font-size: 4rem;
+    }
+
+    .jl-promo__mark {
+      font-size: 30rem;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .jl-promo {
+      padding-bottom: 8.8rem;
+    }
+
+    .jl-promo__card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      min-height: 46rem;
+    }
+
+    .jl-promo__copy {
+      padding: 5.6rem;
+    }
+
+    .jl-promo__text {
+      font-size: 1.7rem;
+      margin: 2.2rem 0 3rem;
+    }
+
+    .jl-promo__art {
+      height: 100%;
+      min-height: 46rem;
+    }
+
+    .jl-promo__photo--1 {
+      left: 4rem;
+      top: 12rem;
+    }
+
+    .jl-promo__photo--2 {
+      left: 23rem;
+      right: auto;
+      top: 5rem;
+    }
+
+    .jl-promo__badge {
+      right: 7rem;
+      top: 3.4rem;
+    }
+
+    .jl-promo__pill {
+      left: 7rem;
+      bottom: 3rem;
+      font-size: 1.5rem;
+      padding: 1.2rem 2rem;
+    }
+  }
+
+  @media screen and (min-width: 990px) and (max-width: 1199px) {
+    .jl-promo__photo--1 {
+      left: 2rem;
+      width: 21rem;
+      height: 26rem;
+    }
+
+    .jl-promo__photo--2 {
+      left: 17rem;
+      width: 24rem;
+      height: 30rem;
+    }
+
+    .jl-promo__badge {
+      right: 2rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "JL - Promo collage",
+  "tag": "div",
+  "class": "section jl-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Built for the flight deck." },
+    { "type": "text", "id": "heading_muted", "label": "Heading (muted line)", "default": "Designed to stand out." },
+    { "type": "text", "id": "text", "label": "Text", "default": "Cool on the ramp, crisp in the cockpit. Engineered by pilots for long duty days." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Choose my size" },
+    { "type": "url", "id": "button_link", "label": "Button link", "info": "Scrolls to the top of the product if empty." },
+    { "type": "image_picker", "id": "image_1", "label": "Back image", "info": "Uses product images if empty." },
+    { "type": "image_picker", "id": "image_2", "label": "Front image" },
+    { "type": "text", "id": "watermark", "label": "Watermark word", "default": "Fly" },
+    { "type": "text", "id": "badge_label", "label": "Badge label", "default": "Only" },
+    { "type": "text", "id": "badge_value", "label": "Badge value", "info": "Uses the product price if empty." },
+    { "type": "text", "id": "pill", "label": "Pill text" }
+  ],
+  "presets": [{ "name": "JL - Promo collage" }]
+}
+{% endschema %}

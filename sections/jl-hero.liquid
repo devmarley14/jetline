@@ -1,0 +1,312 @@
+{%- liquid
+  assign mobile_image = section.settings.mobile_image | default: section.settings.image
+-%}
+<section class="jl jl-hero" style="--jl-hero-bg: {{ section.settings.background }}; --jl-hero-pos: {{ section.settings.image_position }};">
+  <div class="jl-hero__media">
+    {%- if section.settings.image != blank -%}
+      {{
+        section.settings.image
+        | image_url: width: 2400
+        | image_tag:
+          class: 'jl-hero__img jl-hero__img--desktop',
+          widths: '900, 1200, 1600, 2000, 2400',
+          sizes: '80vw',
+          loading: 'eager',
+          fetchpriority: 'high',
+          alt: section.settings.image.alt
+      }}
+    {%- endif -%}
+    {%- if mobile_image != blank -%}
+      {{
+        mobile_image
+        | image_url: width: 1200
+        | image_tag:
+          class: 'jl-hero__img jl-hero__img--mobile',
+          widths: '400, 600, 800, 1200',
+          sizes: '100vw',
+          loading: 'eager',
+          alt: mobile_image.alt
+      }}
+    {%- endif -%}
+    {%- if section.settings.image == blank and mobile_image == blank -%}
+      {{ 'hero-apparel-1' | placeholder_svg_tag: 'jl-hero__img jl-hero__placeholder' }}
+    {%- endif -%}
+    <span class="jl-hero__fade" aria-hidden="true"></span>
+  </div>
+
+  <div class="jl-wrap jl-hero__inner">
+    <div class="jl-hero__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="jl-eyebrow jl-in">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h1 class="jl-h1 jl-hero__title jl-in jl-d1">{{ section.settings.heading | newline_to_br }}</h1>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <p class="jl-hero__text jl-in jl-d2">{{ section.settings.text }}</p>
+      {%- endif -%}
+      {%- if section.settings.button_label_1 != blank or section.settings.button_label_2 != blank -%}
+        <div class="jl-hero__buttons jl-in jl-d3">
+          {%- if section.settings.button_label_1 != blank -%}
+            <a class="jl-btn" href="{{ section.settings.button_link_1 | default: routes.all_products_collection_url }}">
+              <span class="jl-hero__label--desktop">{{ section.settings.button_label_1 }}</span>
+              <span class="jl-hero__label--mobile">{{ section.settings.button_label_1_mobile | default: section.settings.button_label_1 }}</span>
+            </a>
+          {%- endif -%}
+          {%- if section.settings.button_label_2 != blank -%}
+            <a class="jl-btn jl-btn--outline" href="{{ section.settings.button_link_2 | default: routes.collections_url }}">
+              <span class="jl-hero__label--desktop">{{ section.settings.button_label_2 }}</span>
+              <span class="jl-hero__label--mobile">{{ section.settings.button_label_2_mobile | default: section.settings.button_label_2 }}</span>
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .jl-hero {
+    position: relative;
+    background: #fff;
+    overflow: hidden;
+  }
+
+  .jl-hero__media {
+    position: relative;
+  }
+
+  .jl-hero__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .jl-hero__img--desktop {
+    display: none;
+  }
+
+  .jl-hero__img--mobile {
+    aspect-ratio: 1092 / 752;
+    object-position: var(--jl-hero-pos);
+  }
+
+  .jl-hero__placeholder {
+    aspect-ratio: 1092 / 752;
+    background: var(--jl-cloud);
+  }
+
+  .jl-hero__fade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 55%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.7) 55%, #fff 100%);
+    pointer-events: none;
+  }
+
+  .jl-hero__inner {
+    position: relative;
+    margin-top: -2.8rem;
+    padding-bottom: 4rem;
+  }
+
+  .jl-hero__content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+    max-width: 52rem;
+  }
+
+  .jl-hero__content .jl-eyebrow {
+    margin: 0;
+  }
+
+  .jl-hero__title {
+    font-size: clamp(4.4rem, 14vw, 5.6rem);
+    line-height: 0.88;
+  }
+
+  .jl-hero__title br {
+    display: none;
+  }
+
+  .jl-hero__text {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.55;
+    color: var(--jl-text);
+  }
+
+  .jl-hero__buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin-top: 0.6rem;
+  }
+
+  .jl-hero__buttons .jl-btn {
+    min-height: 5.2rem;
+    padding: 0 1.2rem;
+    font-size: 1.6rem;
+    letter-spacing: 0.1em;
+  }
+
+  .jl-hero__label--desktop {
+    display: none;
+  }
+
+  @media screen and (min-width: 750px) {
+    .jl-hero {
+      display: flex;
+      align-items: center;
+      min-height: 56rem;
+      background: var(--jl-hero-bg);
+    }
+
+    .jl-hero__media {
+      position: absolute;
+      inset: 0;
+    }
+
+    .jl-hero__img--mobile {
+      display: none;
+    }
+
+    .jl-hero__img--desktop,
+    .jl-hero__placeholder {
+      display: block;
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 80%;
+      height: 100%;
+      aspect-ratio: auto;
+      object-position: var(--jl-hero-pos);
+    }
+
+    .jl-hero__fade {
+      inset: 0;
+      height: auto;
+      background: linear-gradient(
+        90deg,
+        var(--jl-hero-bg) 0%,
+        var(--jl-hero-bg) 30%,
+        rgb(from var(--jl-hero-bg) r g b / 0.88) 44%,
+        rgb(from var(--jl-hero-bg) r g b / 0.35) 58%,
+        rgb(from var(--jl-hero-bg) r g b / 0) 72%
+      );
+    }
+
+    .jl-hero__inner {
+      width: 100%;
+      margin-top: 0;
+      padding-top: 6.4rem;
+      padding-bottom: 6.4rem;
+    }
+
+    .jl-hero__content {
+      max-width: 40rem;
+      gap: 2.4rem;
+    }
+
+    .jl-hero__title {
+      font-size: clamp(5.6rem, 7vw, 10rem);
+      line-height: 0.92;
+    }
+
+    .jl-hero__title br {
+      display: inline;
+    }
+
+    .jl-hero__text {
+      font-size: 1.7rem;
+      line-height: 1.6;
+      color: #1e2938;
+    }
+
+    .jl-hero__buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-top: 0;
+    }
+
+    .jl-hero__buttons .jl-btn {
+      min-height: 5.4rem;
+      padding: 0 3rem;
+      font-size: 1.6rem;
+    }
+
+    .jl-hero__label--desktop {
+      display: inline;
+    }
+
+    .jl-hero__label--mobile {
+      display: none;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .jl-hero {
+      min-height: 68rem;
+    }
+
+    .jl-hero__fade {
+      background: linear-gradient(
+        90deg,
+        var(--jl-hero-bg) 0%,
+        var(--jl-hero-bg) 22%,
+        rgb(from var(--jl-hero-bg) r g b / 0.88) 34%,
+        rgb(from var(--jl-hero-bg) r g b / 0.35) 48%,
+        rgb(from var(--jl-hero-bg) r g b / 0) 60%
+      );
+    }
+
+    .jl-hero__content {
+      max-width: 44rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (min-width: 750px) {
+    .jl-hero__img--desktop {
+      animation: jlHeroZoom 1.6s var(--jl-ease) both;
+    }
+  }
+
+  @keyframes jlHeroZoom {
+    from {
+      transform: scale(1.08);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "JL - Hero",
+  "tag": "div",
+  "class": "section jl-section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image (desktop)" },
+    { "type": "image_picker", "id": "mobile_image", "label": "Image (mobile)", "info": "Optional. Uses the desktop image if empty." },
+    { "type": "text", "id": "image_position", "label": "Image focal point", "default": "center 25%", "info": "CSS object-position, e.g. center 25%" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#F1F2F4" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Performance aviation apparel" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Built for\nthose who\nfly higher.", "info": "Line breaks apply on tablet and desktop." },
+    { "type": "text", "id": "text", "label": "Text", "default": "Performance aviation apparel engineered for pilots, crew and aviation professionals around the world." },
+    { "type": "header", "content": "Buttons" },
+    { "type": "text", "id": "button_label_1", "label": "Button 1 label", "default": "Shop pilot shirts" },
+    { "type": "text", "id": "button_label_1_mobile", "label": "Button 1 label (mobile)", "default": "Shop now" },
+    { "type": "url", "id": "button_link_1", "label": "Button 1 link" },
+    { "type": "text", "id": "button_label_2", "label": "Button 2 label", "default": "Explore collection" },
+    { "type": "text", "id": "button_label_2_mobile", "label": "Button 2 label (mobile)", "default": "Explore" },
+    { "type": "url", "id": "button_link_2", "label": "Button 2 link" }
+  ],
+  "presets": [{ "name": "JL - Hero" }]
+}
+{% endschema %}

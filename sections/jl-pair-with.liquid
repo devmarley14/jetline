@@ -1,0 +1,303 @@
+{%- liquid
+  assign source = section.settings.collection
+  assign shown = 0
+  assign current_id = product.id | default: 0
+  if source != blank
+    for item in source.products limit: 12
+      if item.id != current_id
+        assign shown = shown | plus: 1
+      endif
+    endfor
+  endif
+  assign total = shown | plus: section.blocks.size
+-%}
+{%- if total > 0 -%}
+  <script src="{{ 'jl-carousel.js' | asset_url }}" defer="defer"></script>
+
+  <section class="jl jl-pair">
+    <jl-carousel class="jl-wrap">
+      <div class="jl-pair__head">
+        <div>
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="jl-eyebrow">{{ section.settings.eyebrow }}</p>
+          {%- endif -%}
+          <h2 class="jl-h2">{{ section.settings.heading }}</h2>
+        </div>
+        <div class="jl-pair__controls">
+          <button type="button" class="jl-round-btn" data-jl-prev aria-label="Previous items">
+            {%- render 'jl-icon', name: 'chevron-left' -%}
+          </button>
+          <button type="button" class="jl-round-btn" data-jl-next aria-label="Next items">
+            {%- render 'jl-icon', name: 'chevron-right' -%}
+          </button>
+        </div>
+      </div>
+
+      <ul class="jl-track jl-pair__track jl-list" data-jl-track role="list">
+        {%- if source != blank -%}
+          {%- for item in source.products limit: 12 -%}
+            {%- if item.id != current_id -%}
+              <li class="jl-pair__item">
+                <a class="jl-pair__card" href="{{ item.url }}">
+                  <span class="jl-pair__media">
+                    {%- if item.featured_image != blank -%}
+                      {{ item.featured_image | image_url: width: 700 | image_tag: class: 'jl-pair__img', loading: 'lazy', alt: '', widths: '300, 450, 600, 700', sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 70vw' }}
+                    {%- else -%}
+                      {{ 'product-apparel-1' | placeholder_svg_tag: 'jl-pair__img' }}
+                    {%- endif -%}
+                    <span class="jl-pair__pill" aria-hidden="true">{{ section.settings.card_label }}</span>
+                  </span>
+                  <span class="jl-pair__name">{{ item.title }}</span>
+                  <span class="jl-pair__price">{{ item.price | money }}</span>
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+        {%- for block in section.blocks -%}
+          <li class="jl-pair__item" {{ block.shopify_attributes }}>
+            <a class="jl-pair__card" href="{{ block.settings.link | default: routes.collections_url }}">
+              <span class="jl-pair__media">
+                {%- if block.settings.image != blank -%}
+                  {{ block.settings.image | image_url: width: 700 | image_tag: class: 'jl-pair__img', loading: 'lazy', alt: '', widths: '300, 450, 600, 700', sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 70vw' }}
+                {%- else -%}
+                  {{ 'collection-1' | placeholder_svg_tag: 'jl-pair__img' }}
+                {%- endif -%}
+                <span class="jl-pair__pill" aria-hidden="true">{{ section.settings.card_label }}</span>
+              </span>
+              <span class="jl-pair__name">{{ block.settings.title }}</span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      <div class="jl-pair__foot">
+        <div class="jl-progress jl-pair__progress" aria-hidden="true"><span data-jl-bar></span></div>
+        {%- if section.settings.view_all_label != blank -%}
+          <a class="jl-pair__all" href="{{ section.settings.view_all_link | default: source.url | default: routes.collections_url }}">
+            {{- section.settings.view_all_label -}}
+            <span class="jl-pair__all-icon">{%- render 'jl-icon', name: 'arrow-right' -%}</span>
+          </a>
+        {%- endif -%}
+      </div>
+    </jl-carousel>
+  </section>
+{%- endif -%}
+
+{% stylesheet %}
+  .jl-pair {
+    padding-bottom: 5.6rem;
+  }
+
+  .jl-pair__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .jl-pair__controls {
+    display: flex;
+    gap: 0.8rem;
+    flex: none;
+  }
+
+  .jl-pair__controls .jl-round-btn {
+    width: 4.4rem;
+    height: 4.4rem;
+  }
+
+  jl-carousel[data-static] .jl-pair__controls,
+  jl-carousel[data-static] .jl-pair__progress {
+    visibility: hidden;
+  }
+
+  .jl-pair__track {
+    gap: 1.2rem;
+    margin: 0 -1.6rem;
+    padding: 0 1.6rem;
+    scroll-padding: 0 1.6rem;
+  }
+
+  .jl-pair__item {
+    flex: 0 0 min(26rem, 70%);
+  }
+
+  .jl-pair__card {
+    display: block;
+    text-align: center;
+  }
+
+  .jl-pair__media {
+    position: relative;
+    display: block;
+    aspect-ratio: 26 / 32;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--jl-cloud);
+  }
+
+  .jl-pair__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--jl-ease);
+  }
+
+  .jl-pair__card:hover .jl-pair__img {
+    transform: scale(1.05);
+  }
+
+  .jl-pair__pill {
+    position: absolute;
+    right: 1.2rem;
+    bottom: 1.2rem;
+    padding: 0.8rem 1.4rem;
+    border-radius: 999px;
+    background: var(--jl-white);
+    font-family: var(--jl-font-cn);
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .jl-pair__name {
+    display: block;
+    margin-top: 1.2rem;
+    font-family: var(--jl-font-cn);
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .jl-pair__price {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 1.4rem;
+    color: var(--jl-muted);
+  }
+
+  .jl-pair__foot {
+    display: flex;
+    align-items: center;
+    gap: 2.4rem;
+    margin-top: 2.4rem;
+  }
+
+  .jl-pair__progress {
+    flex: 1;
+  }
+
+  .jl-pair__all {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 4.4rem;
+    font-family: var(--jl-font-cn);
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .jl-pair__all-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: var(--jl-navy);
+    color: var(--jl-white);
+  }
+
+  .jl-pair__all-icon .jl-icon {
+    width: 1.4rem;
+    height: 1.4rem;
+    stroke-width: 2.2;
+  }
+
+  @media screen and (min-width: 750px) {
+    .jl-pair {
+      padding-bottom: 9.6rem;
+    }
+
+    .jl-pair__head {
+      margin-bottom: 2.6rem;
+    }
+
+    .jl-pair__controls .jl-round-btn {
+      width: 4.8rem;
+      height: 4.8rem;
+    }
+
+    .jl-pair__track {
+      gap: 1.6rem;
+      margin: 0;
+      padding: 0;
+      scroll-padding: 0;
+    }
+
+    .jl-pair__item {
+      flex: 0 0 calc((100% - 3.2rem) / 3);
+    }
+
+    .jl-pair__name {
+      font-size: 1.9rem;
+    }
+
+    .jl-pair__foot {
+      margin-top: 2.8rem;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .jl-pair__item {
+      flex: 0 0 calc((100% - 4.8rem) / 4);
+    }
+
+    .jl-pair__media {
+      aspect-ratio: auto;
+      height: 42rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .jl-pair__img {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "JL - Pair it with",
+  "tag": "div",
+  "class": "section jl-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Complete the look" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Pair it with" },
+    { "type": "collection", "id": "collection", "label": "Products from collection", "info": "The current product is skipped. Cards below are added after the products." },
+    { "type": "text", "id": "card_label", "label": "Card label", "default": "Shop" },
+    { "type": "text", "id": "view_all_label", "label": "View all label", "default": "View all" },
+    { "type": "url", "id": "view_all_link", "label": "View all link" }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Category" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "JL - Pair it with" }]
+}
+{% endschema %}

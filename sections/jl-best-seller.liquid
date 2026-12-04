@@ -1,0 +1,312 @@
+{%- liquid
+  assign product = section.settings.product
+  assign image = section.settings.image | default: product.featured_image
+  assign link = section.settings.button_link | default: product.url | default: routes.all_products_collection_url
+-%}
+<section class="jl jl-bs" aria-labelledby="jl-bs-title-{{ section.id }}">
+  <div class="jl-bs__media">
+    {%- if image != blank -%}
+      {{
+        image
+        | image_url: width: 1800
+        | image_tag:
+          class: 'jl-bs__img',
+          widths: '500, 750, 1000, 1400, 1800',
+          sizes: '(min-width: 990px) 50vw, 100vw',
+          loading: 'lazy',
+          alt: section.settings.image_alt
+      }}
+    {%- else -%}
+      {{ 'product-apparel-1' | placeholder_svg_tag: 'jl-bs__img' }}
+    {%- endif -%}
+    <span class="jl-bs__fade" aria-hidden="true"></span>
+  </div>
+
+  <div class="jl-bs__content">
+    <div class="jl-bs__box">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="jl-eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2 id="jl-bs-title-{{ section.id }}" class="jl-h2 jl-bs__title">
+        {{- section.settings.heading -}}
+        {%- if section.settings.heading_outline != blank -%}
+          <br><span class="jl-outline">{{ section.settings.heading_outline }}</span>
+        {%- endif -%}
+      </h2>
+      {%- if section.settings.text != blank -%}
+        <p class="jl-bs__text">{{ section.settings.text }}</p>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="jl-bs__list jl-list" role="list">
+          {%- for block in section.blocks -%}
+            <li class="jl-bs__row" {{ block.shopify_attributes }}>
+              <span class="jl-bs__icon">{%- render 'jl-icon', name: block.settings.icon -%}</span>
+              <div>
+                <h3 class="jl-bs__row-title">{{ block.settings.title }}</h3>
+                {%- if block.settings.text != blank -%}
+                  <p class="jl-bs__row-text">{{ block.settings.text }}</p>
+                {%- endif -%}
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if section.settings.button_label != blank -%}
+        <a class="jl-btn jl-bs__cta" href="{{ link }}">
+          {{- section.settings.button_label -}}
+          {%- render 'jl-icon', name: 'arrow-right' -%}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .jl-bs {
+    display: flex;
+    flex-direction: column;
+    background: var(--jl-mist);
+  }
+
+  .jl-bs__media {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .jl-bs__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 638 / 550;
+    object-fit: cover;
+  }
+
+  .jl-bs__fade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 35%;
+    background: linear-gradient(180deg, rgba(236, 237, 239, 0) 0%, var(--jl-mist) 100%);
+  }
+
+  .jl-bs__content {
+    position: relative;
+    padding: 1.2rem 2rem 4.4rem;
+  }
+
+  .jl-bs__box {
+    width: 100%;
+    max-width: 54rem;
+  }
+
+  .jl-bs__title {
+    font-size: clamp(4.4rem, 13vw, 7.6rem);
+    font-weight: 700;
+    line-height: 0.9;
+  }
+
+  .jl-bs__text {
+    margin: 1.6rem 0 2.4rem;
+    font-size: 1.5rem;
+    line-height: 1.55;
+    color: #4a5462;
+  }
+
+  .jl-bs__list {
+    border-bottom: 1px solid var(--jl-line-2);
+  }
+
+  .jl-bs__row {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    padding: 1.8rem 0;
+    border-top: 1px solid var(--jl-line-2);
+  }
+
+  .jl-bs__icon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.6rem;
+    height: 4.6rem;
+    border-radius: 50%;
+    background: var(--jl-navy);
+    color: var(--jl-white);
+  }
+
+  .jl-bs__icon .jl-icon {
+    width: 2.2rem;
+    height: 2.2rem;
+    stroke-width: 1.7;
+  }
+
+  .jl-bs__row-title {
+    margin: 0.4rem 0 0.6rem;
+    font-family: var(--jl-font-cn);
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.05;
+    text-transform: uppercase;
+    color: var(--jl-ink);
+  }
+
+  .jl-bs__row-text {
+    margin: 0;
+    font-size: 1.4rem;
+    line-height: 1.5;
+    color: var(--jl-muted);
+  }
+
+  .jl-bs__cta {
+    width: 100%;
+    margin-top: 2.8rem;
+    min-height: 5.6rem;
+    font-size: 1.8rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .jl-bs__img {
+      aspect-ratio: 16 / 10;
+    }
+
+    .jl-bs__content {
+      display: flex;
+      justify-content: center;
+      padding: 0 3.2rem 7.2rem;
+    }
+
+    .jl-bs__cta {
+      width: auto;
+      padding: 0 3.2rem;
+    }
+
+    .jl-bs__icon {
+      width: 5.6rem;
+      height: 5.6rem;
+    }
+
+    .jl-bs__icon .jl-icon {
+      width: 2.4rem;
+      height: 2.4rem;
+    }
+
+    .jl-bs__row {
+      padding: 2.2rem 0;
+    }
+
+    .jl-bs__row-title {
+      font-size: 2.4rem;
+    }
+
+    .jl-bs__row-text,
+    .jl-bs__text {
+      font-size: 1.6rem;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .jl-bs {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .jl-bs__media {
+      order: 2;
+      min-height: 100%;
+    }
+
+    .jl-bs__img {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      aspect-ratio: auto;
+    }
+
+    .jl-bs__fade {
+      inset: 0;
+      height: auto;
+      background: linear-gradient(90deg, var(--jl-mist) 0%, rgba(236, 237, 239, 0.75) 12%, rgba(236, 237, 239, 0) 38%);
+    }
+
+    .jl-bs__content {
+      order: 1;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 8rem 6.4rem 8rem 3.2rem;
+    }
+
+    .jl-bs__text {
+      margin: 2rem 0 3rem;
+      font-size: 1.7rem;
+      line-height: 1.6;
+    }
+
+    .jl-bs__row-text {
+      font-size: 1.5rem;
+    }
+
+    .jl-bs__cta {
+      margin-top: 3.4rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "JL - Best seller",
+  "tag": "div",
+  "class": "section jl-section",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product", "info": "Used for the image and button link when those are empty." },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Best seller" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Performance" },
+    { "type": "text", "id": "heading_outline", "label": "Heading (outlined line)", "default": "Pilot shirt" },
+    { "type": "text", "id": "text", "label": "Text", "default": "The lightest pilot shirt ever created, built for long days in the air." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop the shirt" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "feather", "label": "Feather" },
+            { "value": "vents", "label": "Vents" },
+            { "value": "sun", "label": "Sun" },
+            { "value": "drop", "label": "Drop" },
+            { "value": "waves", "label": "Waves" },
+            { "value": "drops", "label": "Drops" },
+            { "value": "shirt", "label": "Shirt" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "layers", "label": "Layers" },
+            { "value": "plane", "label": "Plane" }
+          ],
+          "default": "feather"
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Ultra light fabric" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "JL - Best seller",
+      "blocks": [{ "type": "feature" }, { "type": "feature" }, { "type": "feature" }]
+    }
+  ]
+}
+{% endschema %}

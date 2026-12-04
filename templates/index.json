@@ -9,516 +9,285 @@
  */
 {
   "sections": {
-    "dev_banner_7hEdde": {
-      "type": "dev-banner",
-      "blocks": {
-        "heading_3jfaCK": {
-          "type": "heading",
-          "settings": {
-            "heading": "Built for those who fly higher."
-          }
-        },
-        "text_F67jzG": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Performance aviation apparel engineered for pilots, crew and aviation professionals around the world.</p>"
-          }
-        },
-        "buttons_mmWeLi": {
-          "type": "buttons",
-          "settings": {
-            "button_label_1": "Shop pilot shirts",
-            "button_link_1": "",
-            "button_style_secondary_1": false,
-            "button_label_2": "Explore collection",
-            "button_link_2": "",
-            "button_style_secondary_2": true
-          }
-        }
-      },
-      "block_order": [
-        "heading_3jfaCK",
-        "text_F67jzG",
-        "buttons_mmWeLi"
-      ],
-      "name": "Dev - Banner responsive",
+    "hero": {
+      "type": "jl-hero",
+      "blocks": {},
+      "block_order": [],
       "settings": {
-        "accessibility_label": "Banner principal",
-        "desktop_image": "shopify://shop_images/Gemini_Generated_Image_8lx4sq8lx4sq8lx4.jpg",
+        "image": "shopify://shop_images/Gemini_Generated_Image_8lx4sq8lx4sq8lx4.jpg",
         "mobile_image": "shopify://shop_images/Gemini_Generated_Image_el4znwel4znwel4z.jpg",
-        "image_alt": "Banner promocional",
-        "full_width": true,
-        "desktop_height": 700,
-        "mobile_height": 560,
-        "desktop_content_max_width": 560,
-        "mobile_content_max_width": 340,
-        "desktop_padding": 48,
-        "mobile_padding": 24,
-        "desktop_heading_size": 90,
-        "mobile_heading_size": 36,
-        "desktop_text_size": 22,
-        "mobile_text_size": 15,
-        "heading_weight": "700",
-        "heading_uppercase": true,
-        "text_weight": "400",
-        "text_uppercase": false,
-        "button_weight": "700",
-        "button_uppercase": true,
-        "desktop_content_alignment": "flex-start",
-        "mobile_content_alignment": "center",
-        "desktop_image_position": "center center",
-        "mobile_image_position": "center center",
-        "overlay_color": "#000000",
-        "overlay_opacity": 0,
-        "heading_color": "#0d1e39",
-        "text_color": "#0d1e39",
-        "button_background": "#0d1e39",
-        "button_text_color": "#ffffff",
-        "button_border_color": "#13294b",
-        "corner_radius": 0,
-        "margin_top": 0,
-        "margin_bottom": 0
+        "image_position": "center 25%",
+        "background": "#F1F2F4",
+        "eyebrow": "Performance aviation apparel",
+        "heading": "Built for\nthose who\nfly higher.",
+        "text": "Performance aviation apparel engineered for pilots, crew and aviation professionals around the world.",
+        "button_label_1": "Shop pilot shirts",
+        "button_label_1_mobile": "Shop now",
+        "button_link_1": "shopify://collections/all",
+        "button_label_2": "Explore collection",
+        "button_label_2_mobile": "Explore",
+        "button_link_2": "shopify://collections/all"
       }
     },
-    "dev_collection_carousel_6Y6pVV": {
-      "type": "dev-collection-carousel",
+    "categories": {
+      "type": "jl-categories",
       "blocks": {
-        "category_6Uagkb": {
+        "category_1": {
           "type": "category",
           "settings": {
             "image": "shopify://shop_images/Gemini_Generated_Image_5z8kes5z8kes5z8k.jpg",
-            "image_alt": "Categoría de productos",
             "title": "Pilot shirts",
-            "collection_link": "shopify://collections",
-            "button_label": ""
+            "link": "shopify://collections/all",
+            "dark": false
           }
         },
-        "category_xRkjRi": {
+        "category_2": {
           "type": "category",
           "settings": {
             "image": "shopify://shop_images/Gemini_Generated_Image_q9ggmpq9ggmpq9gg.jpg",
-            "image_alt": "Categoría de productos",
             "title": "Outerwear",
-            "collection_link": "shopify://collections",
-            "button_label": ""
+            "link": "shopify://collections/all",
+            "dark": false
           }
         },
-        "category_WhxHaC": {
+        "category_3": {
           "type": "category",
           "settings": {
             "image": "shopify://shop_images/Gemini_Generated_Image_iu6iy0iu6iy0iu6i.jpg",
-            "image_alt": "Categoría de productos",
             "title": "Flight attendant",
-            "collection_link": "shopify://collections",
-            "button_label": ""
+            "link": "shopify://collections/all",
+            "dark": false
           }
         },
-        "category_tnFLaq": {
+        "category_4": {
           "type": "category",
           "settings": {
             "image": "shopify://shop_images/Gemini_Generated_Image_l1u6e8l1u6e8l1u6.jpg",
-            "image_alt": "Categoría de productos",
             "title": "Accessories",
-            "collection_link": "shopify://collections",
-            "button_label": ""
+            "link": "shopify://collections/all",
+            "dark": false
           }
         },
-        "category_a9DQi3": {
+        "category_5": {
           "type": "category",
           "settings": {
             "image": "shopify://shop_images/Gemini_Generated_Image_5mesgr5mesgr5mes.jpg",
-            "image_alt": "Categoría de productos",
             "title": "Aviation apparel",
-            "collection_link": "shopify://collections",
-            "button_label": ""
+            "link": "shopify://collections/all",
+            "dark": false
           }
         },
-        "category_JtxENi": {
+        "category_6": {
           "type": "category",
           "settings": {
             "image": "shopify://shop_images/Gemini_Generated_Image_62ea9d62ea9d62ea.jpg",
-            "image_alt": "Categoría de productos",
             "title": "Corporate uniforms",
-            "collection_link": "shopify://collections",
-            "button_label": ""
+            "link": "shopify://collections/all",
+            "dark": true
           }
         }
       },
       "block_order": [
-        "category_6Uagkb",
-        "category_xRkjRi",
-        "category_WhxHaC",
-        "category_tnFLaq",
-        "category_a9DQi3",
-        "category_JtxENi"
+        "category_1",
+        "category_2",
+        "category_3",
+        "category_4",
+        "category_5",
+        "category_6"
       ],
-      "name": "Dev - Shop by category",
       "settings": {
+        "eyebrow": "The collection",
         "heading": "Shop by category",
-        "columns_desktop": "5",
-        "columns_mobile": "2",
-        "enable_mobile_slider": true,
-        "full_width": false,
-        "image_ratio": "4 / 5",
-        "section_max_width": 1600,
-        "section_padding_inline_desktop": 44,
-        "section_padding_inline_mobile": 24,
-        "heading_max_width": 900,
-        "card_title_max_width": 360,
-        "card_padding_desktop": 16,
-        "card_padding_mobile": 12,
-        "button_height_desktop": 38,
-        "button_height_mobile": 38,
-        "heading_size_desktop": 29,
-        "heading_size_mobile": 20,
-        "heading_weight": "500",
-        "title_size_desktop": 17,
-        "title_size_mobile": 14,
-        "title_weight": "600",
-        "button_size_desktop": 13,
-        "button_size_mobile": 13,
-        "button_weight": "700",
-        "counter_size_desktop": 13,
-        "counter_size_mobile": 13,
-        "counter_weight": "400",
-        "card_gap": 18,
-        "card_radius": 4,
-        "button_label": "View collection",
-        "background_color": "#ffffff",
-        "title_color": "#102443",
-        "button_background": "#102443",
-        "button_text_color": "#ffffff",
-        "button_border_color": "#102443",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "card_cta": "Shop now"
       }
     },
-    "dev_product_feature_QFUWUE": {
-      "type": "dev-product-feature",
+    "why": {
+      "type": "jl-features",
       "blocks": {
-        "benefit_CpNxF4": {
-          "type": "benefit",
+        "feature_1": {
+          "type": "feature",
           "settings": {
-            "svg_code": "",
+            "icon": "shield",
+            "title": "Performance",
+            "text": "Engineered for all-day comfort."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon": "layers",
+            "title": "Premium materials",
+            "text": "High quality fabrics designed to last."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon": "shirt",
+            "title": "Modern design",
+            "text": "Professional aviation styling and fit."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon": "globe",
+            "title": "Trusted worldwide",
+            "text": "Used by aviation professionals globally."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4"
+      ],
+      "settings": {
+        "label": "Why Jetline",
+        "style": "dark",
+        "icon_circle": false
+      }
+    },
+    "best_seller": {
+      "type": "jl-best-seller",
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon": "feather",
             "title": "Ultra light fabric",
-            "description": "<p>Engineered for comfort.</p>"
+            "text": "Feels like nothing on, even on long duty days."
           }
         },
-        "benefit_w6eVNd": {
-          "type": "benefit",
+        "feature_2": {
+          "type": "feature",
           "settings": {
-            "svg_code": "",
+            "icon": "vents",
             "title": "Laser cut ventilation",
-            "description": "<p>Built for performance.</p>"
+            "text": "Airflow exactly where you need it."
           }
         },
-        "benefit_QtU3QT": {
-          "type": "benefit",
+        "feature_3": {
+          "type": "feature",
           "settings": {
-            "svg_code": "",
-            "title": "Stain release technology",
-            "description": "<p>Made for every journey.</p>"
-          }
-        },
-        "benefit_jPAa6V": {
-          "type": "benefit",
-          "settings": {
-            "svg_code": "",
+            "icon": "sun",
             "title": "UPF 40 protection",
-            "description": "<p>Protection all day.</p>"
+            "text": "Sun cover on the ramp and in the cockpit."
           }
         },
-        "benefit_fRVJLP": {
-          "type": "benefit",
+        "feature_4": {
+          "type": "feature",
           "settings": {
-            "svg_code": "",
-            "title": "Wrinkle resistant",
-            "description": "<p>Always ready to fly.</p>"
+            "icon": "shirt",
+            "title": "Stain & wrinkle resistant",
+            "text": "Sharp out of the bag, spills lift in the wash."
           }
         }
       },
       "block_order": [
-        "benefit_CpNxF4",
-        "benefit_w6eVNd",
-        "benefit_QtU3QT",
-        "benefit_jPAa6V",
-        "benefit_fRVJLP"
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4"
       ],
-      "name": "Dev - Product feature",
       "settings": {
-        "product_image": "shopify://shop_images/Gemini_Generated_Image_rt0md7rt0md7rt0m.jpg",
-        "image_alt": "Producto destacado",
-        "image_position": "left",
+        "image": "shopify://shop_images/Gemini_Generated_Image_rt0md7rt0md7rt0m.jpg",
+        "image_alt": "Folded white Jetline pilot shirt with four-bar epaulettes and black tie",
         "eyebrow": "Best seller",
-        "heading": "Performance pilot shirt",
-        "description": "<p><strong>The lightest pilot shirt ever created.<br/>Engineered for comfort. Built for performance.</strong></p>",
-        "button_label": "Shop now",
-        "button_link": "",
-        "full_width": true,
-        "section_max_width": 1600,
-        "padding_inline_desktop": 0,
-        "padding_inline_mobile": 0,
-        "content_padding_inline_desktop": 20,
-        "content_padding_inline_mobile": 20,
-        "columns_desktop": "5",
-        "heading_size_desktop": 36,
-        "heading_size_mobile": 28,
-        "body_size_desktop": 16,
-        "body_size_mobile": 14,
-        "eyebrow_weight": "700",
-        "heading_weight": "700",
-        "body_weight": "400",
-        "benefit_title_weight": "700",
-        "benefit_text_weight": "400",
-        "button_weight": "700",
-        "benefit_title_size_desktop": 14,
-        "benefit_title_size_mobile": 11,
-        "benefit_text_size_desktop": 12,
-        "benefit_text_size_mobile": 10,
-        "icon_size_desktop": 42,
-        "icon_size_mobile": 32,
-        "benefit_gap": 12,
-        "button_margin_top": 36,
-        "button_margin_top_desktop": 56,
-        "image_radius": 0,
-        "background_color": "#f9f9f9",
-        "text_color": "#102443",
-        "description_color": "#102443",
-        "accent_color": "#102443",
-        "button_background": "#102443",
-        "button_text_color": "#ffffff",
-        "button_border_color": "#102443",
-        "padding_top": 0,
-        "padding_bottom": 0
+        "heading": "Performance",
+        "heading_outline": "Pilot shirt",
+        "text": "The lightest pilot shirt ever created, built for long days in the air.",
+        "button_label": "Shop the shirt",
+        "button_link": "shopify://collections/all"
       }
     },
-    "dev_benefits_NPA6eK": {
-      "type": "dev-benefits",
+    "locations": {
+      "type": "jl-locations",
       "blocks": {
-        "benefit_gRVxmD": {
-          "type": "benefit",
-          "settings": {
-            "svg_code": "",
-            "title": "Performance",
-            "description": "<p>Engineered for all-day comfort.</p>"
-          }
-        },
-        "benefit_7cdzKX": {
-          "type": "benefit",
-          "settings": {
-            "svg_code": "",
-            "title": "Premium materials",
-            "description": "<p>High quality fabrics designed to last.</p>"
-          }
-        },
-        "benefit_PyM7nh": {
-          "type": "benefit",
-          "settings": {
-            "svg_code": "",
-            "title": "Modern design",
-            "description": "<p>Professional aviation styling and fit.</p>"
-          }
-        },
-        "benefit_Up9pgx": {
-          "type": "benefit",
-          "settings": {
-            "svg_code": "",
-            "title": "Trusted worldwide",
-            "description": "<p>Used by aviation professionals globally.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "benefit_gRVxmD",
-        "benefit_7cdzKX",
-        "benefit_PyM7nh",
-        "benefit_Up9pgx"
-      ],
-      "name": "Dev - Benefits",
-      "settings": {
-        "columns_desktop": "4",
-        "columns_mobile": "2",
-        "max_width": 1600,
-        "icon_size_desktop": 48,
-        "icon_size_mobile": 40,
-        "title_size_desktop": 15,
-        "title_size_mobile": 12,
-        "description_size_desktop": 13,
-        "description_size_mobile": 11,
-        "column_gap": 24,
-        "item_gap_desktop": 16,
-        "item_gap_mobile": 12,
-        "card_padding_desktop": 16,
-        "card_padding_mobile": 12,
-        "card_radius": 0,
-        "background_color": "#f9f9f9",
-        "text_color": "#102443",
-        "accent_color": "#102443",
-        "divider_color": "#e5e7eb",
-        "divider_width": 1,
-        "title_weight": "600",
-        "description_weight": "400",
-        "padding_inline_desktop": 40,
-        "padding_inline_mobile": 16,
-        "padding_top": 24,
-        "padding_bottom": 24,
-        "margin_top_desktop": 60,
-        "margin_bottom_desktop": 40,
-        "margin_top_mobile": 60,
-        "margin_bottom_mobile": 32
-      }
-    },
-    "dev_locations_4BDAE7": {
-      "type": "dev-locations",
-      "blocks": {
-        "location_7CthPX": {
+        "location_1": {
           "type": "location",
           "settings": {
-            "svg_code": "",
+            "label": "Headquarters",
             "title": "Jetline Apparel Headquarters",
-            "address": "<p>West Building<br>6355 NW 36th Street, Suite 506<br>Miami, Florida 33166<br>United States</p>",
-            "hours": "<p>Monday - Friday<br>9:00 AM - 5:00 PM</p>",
-            "button_label": "Get directions",
-            "button_link": ""
+            "address": "<p>West Building · 6355 NW 36th Street, Suite 506<br/>Miami, Florida 33166, United States</p>"
           }
         },
-        "location_pCUWBq": {
+        "location_2": {
           "type": "location",
           "settings": {
-            "svg_code": "",
-            "title": "Pan Am Apparel & Accessories Showroom",
-            "address": "<p>Located inside the Pan Am Building<br>5000 NW 36th Street<br>Miami, Florida 33166<br>United States</p>",
-            "hours": "<p>Monday - Friday<br>9:00 AM - 5:00 PM</p>",
-            "button_label": "Get directions",
-            "button_link": ""
+            "label": "Showroom",
+            "title": "Pan Am Apparel & Accessories",
+            "address": "<p>Inside the Pan Am Building · 5000 NW 36th Street<br/>Miami, Florida 33166, United States</p>"
           }
         }
       },
       "block_order": [
-        "location_7CthPX",
-        "location_pCUWBq"
+        "location_1",
+        "location_2"
       ],
-      "name": "Dev - Locations",
       "settings": {
+        "eyebrow": "Miami, Florida",
         "heading": "Our locations",
-        "columns_desktop": "2",
-        "columns_mobile": "1",
-        "full_width": false,
-        "section_max_width": 1440,
-        "padding_inline_desktop": 80,
-        "padding_inline_mobile": 24,
-        "heading_size_desktop": 28,
-        "heading_size_mobile": 24,
-        "title_size_desktop": 18,
-        "title_size_mobile": 16,
-        "body_size_desktop": 14,
-        "body_size_mobile": 13,
-        "heading_weight": "700",
-        "title_weight": "700",
-        "body_weight": "400",
-        "button_weight": "700",
-        "icon_size_desktop": 48,
-        "icon_size_mobile": 40,
-        "card_gap": 20,
-        "card_padding": 28,
-        "card_padding_desktop": 28,
-        "card_padding_mobile": 20,
-        "card_radius": 4,
-        "background_color": "#ffffff",
-        "card_background_color": "#fafafa",
-        "text_color": "#102443",
-        "muted_text_color": "#102443",
-        "accent_color": "#102443",
-        "button_background": "#ffffff",
-        "button_text_color": "#102443",
-        "button_border_color": "#102443",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "link_label": "Get directions",
+        "text": "Try on the full range and get fitted by our team. Monday – Friday, 9:00 AM – 5:00 PM."
       }
     },
-    "dev_benefits_4UP8XL": {
-      "type": "dev-benefits",
+    "services": {
+      "type": "jl-features",
       "blocks": {
-        "benefit_RiiJcW": {
-          "type": "benefit",
+        "feature_1": {
+          "type": "feature",
           "settings": {
-            "svg_code": "",
-            "title": "Performance",
-            "description": "<p>Engineered for all-day comfort.</p>"
+            "icon": "none",
+            "title": "Designed by pilots",
+            "text": "For pilots, by pilots."
           }
         },
-        "benefit_JwrdWk": {
-          "type": "benefit",
+        "feature_2": {
+          "type": "feature",
           "settings": {
-            "svg_code": "",
-            "title": "Premium materials",
-            "description": "<p>High quality fabrics designed to last.</p>"
+            "icon": "none",
+            "title": "Fast shipping",
+            "text": "Free shipping on orders $150+."
           }
         },
-        "benefit_7MQQKA": {
-          "type": "benefit",
+        "feature_3": {
+          "type": "feature",
           "settings": {
-            "svg_code": "",
-            "title": "Modern design",
-            "description": "<p>Professional aviation styling and fit.</p>"
+            "icon": "none",
+            "title": "Dedicated support",
+            "text": "Our team is here to help you."
           }
         },
-        "benefit_waA9rC": {
-          "type": "benefit",
+        "feature_4": {
+          "type": "feature",
           "settings": {
-            "svg_code": "",
-            "title": "Trusted worldwide",
-            "description": "<p>Used by aviation professionals globally.</p>"
+            "icon": "none",
+            "title": "Secure payments",
+            "text": "Safe & secure checkout experience."
           }
         }
       },
       "block_order": [
-        "benefit_RiiJcW",
-        "benefit_JwrdWk",
-        "benefit_7MQQKA",
-        "benefit_waA9rC"
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4"
       ],
-      "name": "Dev - Benefits",
       "settings": {
-        "columns_desktop": "4",
-        "columns_mobile": "2",
-        "max_width": 1600,
-        "icon_size_desktop": 48,
-        "icon_size_mobile": 40,
-        "title_size_desktop": 15,
-        "title_size_mobile": 12,
-        "description_size_desktop": 13,
-        "description_size_mobile": 11,
-        "column_gap": 24,
-        "item_gap_desktop": 16,
-        "item_gap_mobile": 12,
-        "card_padding_desktop": 16,
-        "card_padding_mobile": 12,
-        "card_radius": 0,
-        "background_color": "#f9f9f9",
-        "text_color": "#102443",
-        "accent_color": "#102443",
-        "divider_color": "#e5e7eb",
-        "divider_width": 1,
-        "title_weight": "600",
-        "description_weight": "400",
-        "padding_inline_desktop": 40,
-        "padding_inline_mobile": 16,
-        "padding_top": 24,
-        "padding_bottom": 24,
-        "margin_top_desktop": 60,
-        "margin_bottom_desktop": 40,
-        "margin_top_mobile": 60,
-        "margin_bottom_mobile": 32
+        "label": "Services",
+        "style": "outline",
+        "icon_circle": false
       }
     }
   },
   "order": [
-    "dev_banner_7hEdde",
-    "dev_collection_carousel_6Y6pVV",
-    "dev_product_feature_QFUWUE",
-    "dev_benefits_NPA6eK",
-    "dev_locations_4BDAE7",
-    "dev_benefits_4UP8XL"
+    "hero",
+    "categories",
+    "why",
+    "best_seller",
+    "locations",
+    "services"
   ]
 }

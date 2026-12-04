@@ -1,0 +1,251 @@
+{%- liquid
+  assign style = section.settings.style
+-%}
+<section
+  class="jl jl-feat jl-feat--{{ style }}{% if section.settings.icon_circle %} jl-feat--circle{% endif %}"
+  {% if section.settings.label != blank %}
+    aria-label="{{ section.settings.label | escape }}"
+  {% endif %}
+>
+  <ul class="jl-wrap jl-feat__grid jl-list" role="list">
+    {%- for block in section.blocks -%}
+      <li class="jl-feat__item" {{ block.shopify_attributes }}>
+        {%- if block.settings.icon != 'none' -%}
+          <span class="jl-feat__icon">{%- render 'jl-icon', name: block.settings.icon -%}</span>
+        {%- endif -%}
+        <div class="jl-feat__copy">
+          <h3 class="jl-feat__title">{{ block.settings.title }}</h3>
+          {%- if block.settings.text != blank -%}
+            <p class="jl-feat__text">{{ block.settings.text }}</p>
+          {%- endif -%}
+        </div>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% stylesheet %}
+  .jl-feat--dark {
+    background: var(--jl-navy);
+    color: var(--jl-white);
+  }
+
+  .jl-feat--light {
+    background: var(--jl-paper);
+  }
+
+  .jl-feat--outline {
+    background: var(--jl-white);
+    border-top: 1px solid var(--jl-line);
+    border-bottom: 1px solid var(--jl-line);
+  }
+
+  .jl-feat__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.6rem 1.6rem;
+    padding-top: 3.4rem;
+    padding-bottom: 3.4rem;
+  }
+
+  .jl-feat__item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .jl-feat__icon {
+    display: inline-flex;
+    color: var(--jl-subtle);
+  }
+
+  .jl-feat__icon .jl-icon {
+    width: 3.2rem;
+    height: 3.2rem;
+    stroke-width: 1.3;
+  }
+
+  .jl-feat--circle .jl-feat__icon {
+    align-items: center;
+    justify-content: center;
+    width: 4.8rem;
+    height: 4.8rem;
+    border-radius: 50%;
+    background: var(--jl-white);
+    color: var(--jl-navy);
+  }
+
+  .jl-feat--circle .jl-feat__icon .jl-icon {
+    width: 2.2rem;
+    height: 2.2rem;
+    stroke-width: 1.6;
+  }
+
+  .jl-feat--dark.jl-feat--circle .jl-feat__icon {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--jl-white);
+  }
+
+  .jl-feat__title {
+    margin: 0;
+    font-family: var(--jl-font-cn);
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: inherit;
+  }
+
+  .jl-feat__text {
+    margin: 0.4rem 0 0;
+    font-size: 1.3rem;
+    line-height: 1.45;
+    color: var(--jl-muted);
+  }
+
+  .jl-feat--dark .jl-feat__text {
+    color: #b7c1ce;
+  }
+
+  .jl-feat--outline .jl-feat__grid {
+    padding-top: 2.8rem;
+    padding-bottom: 2.8rem;
+  }
+
+  .jl-feat--outline .jl-feat__title {
+    font-family: var(--jl-font-body);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .jl-feat--outline .jl-feat__text {
+    color: #4a5462;
+  }
+
+  @media screen and (min-width: 750px) {
+    .jl-feat__grid {
+      gap: 3.2rem;
+    }
+
+    .jl-feat__item {
+      flex-direction: row;
+      align-items: center;
+      gap: 1.6rem;
+    }
+
+    .jl-feat--circle .jl-feat__item {
+      align-items: flex-start;
+    }
+
+    .jl-feat--circle .jl-feat__icon {
+      width: 5.6rem;
+      height: 5.6rem;
+    }
+
+    .jl-feat--circle .jl-feat__icon .jl-icon {
+      width: 2.4rem;
+      height: 2.4rem;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .jl-feat__grid {
+      grid-template-columns: repeat(var(--jl-feat-cols, 4), minmax(0, 1fr));
+    }
+
+    .jl-feat--dark .jl-feat__grid {
+      padding-top: 4rem;
+      padding-bottom: 4rem;
+    }
+
+    .jl-feat--dark .jl-feat__title {
+      font-family: var(--jl-font-body);
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .jl-feat--light .jl-feat__grid {
+      padding-top: 4.4rem;
+      padding-bottom: 4.4rem;
+    }
+
+    .jl-feat--light .jl-feat__title {
+      font-size: 2.2rem;
+      letter-spacing: 0;
+      margin-top: 0.4rem;
+    }
+
+    .jl-feat--light .jl-feat__text {
+      font-size: 1.5rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "JL - Features row",
+  "tag": "div",
+  "class": "section jl-section",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Accessible label", "default": "Why Jetline" },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        { "value": "dark", "label": "Dark" },
+        { "value": "light", "label": "Light" },
+        { "value": "outline", "label": "Outline (text strip)" }
+      ],
+      "default": "dark"
+    },
+    { "type": "checkbox", "id": "icon_circle", "label": "Icons inside circles", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "layers", "label": "Layers" },
+            { "value": "shirt", "label": "Shirt" },
+            { "value": "globe", "label": "Globe" },
+            { "value": "feather", "label": "Feather" },
+            { "value": "vents", "label": "Vents" },
+            { "value": "sun", "label": "Sun" },
+            { "value": "drop", "label": "Drop" },
+            { "value": "waves", "label": "Waves" },
+            { "value": "drops", "label": "Drops" },
+            { "value": "truck", "label": "Truck" },
+            { "value": "return", "label": "Return" },
+            { "value": "lock", "label": "Lock" },
+            { "value": "plane", "label": "Plane" },
+            { "value": "support", "label": "Support" },
+            { "value": "pin", "label": "Pin" }
+          ],
+          "default": "shield"
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Feature" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "JL - Features row",
+      "blocks": [{ "type": "feature" }, { "type": "feature" }, { "type": "feature" }, { "type": "feature" }]
+    }
+  ]
+}
+{% endschema %}

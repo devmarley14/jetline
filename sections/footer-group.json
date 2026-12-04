@@ -73,7 +73,8 @@
         "margin_bottom_desktop": 0,
         "margin_top_mobile": 0,
         "margin_bottom_mobile": 0
-      }
+      },
+      "disabled": true
     },
     "footer": {
       "type": "footer",
@@ -92,9 +93,57 @@
         "padding_top": 36,
         "padding_bottom": 36
       }
+    },
+    "jl_footer": {
+      "type": "jl-footer",
+      "blocks": {
+        "links_1": {
+          "type": "links",
+          "settings": {
+            "heading": "Shop",
+            "label_1": "All products",
+            "url_1": "shopify://collections/all",
+            "label_2": "Collections",
+            "url_2": "/collections",
+            "label_3": "Search",
+            "url_3": "/search"
+          }
+        },
+        "links_2": {
+          "type": "links",
+          "settings": {
+            "heading": "Help",
+            "label_1": "Contact",
+            "url_1": "shopify://pages/contact",
+            "label_2": "Privacy policy",
+            "url_2": "/policies/privacy-policy"
+          }
+        },
+        "newsletter_3": {
+          "type": "newsletter",
+          "settings": {
+            "heading": "Newsletter",
+            "text": "Be first to hear about new gear and offers.",
+            "placeholder": "Your email",
+            "button_label": "Subscribe"
+          }
+        }
+      },
+      "block_order": [
+        "links_1",
+        "links_2",
+        "newsletter_3"
+      ],
+      "settings": {
+        "brand_name": "Jetline",
+        "description": "Performance aviation apparel engineered for pilots, crew and aviation professionals around the world.",
+        "copyright": "Jetline Apparel. All rights reserved.",
+        "show_payment_icons": true
+      }
     }
   },
   "order": [
+    "jl_footer",
     "dev_footer_wDiwDy",
     "footer"
   ]
