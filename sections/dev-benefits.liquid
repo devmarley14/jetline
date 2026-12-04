@@ -42,7 +42,7 @@
             {%- elsif block.settings.icon_image != blank -%}
               {{ block.settings.icon_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '' }}
             {%- else -%}
-              {{ 'icon-star' | inline_asset_content }}
+              {{ 'icon-star.svg' | inline_asset_content }}
             {%- endif -%}
           </div>
           <div class="dev-benefits__content">
@@ -170,6 +170,25 @@
 
     #DevBenefits-{{ section.id }} .dev-benefits__description {
       font-size: var(--dev-benefits-description-size-desktop);
+    }
+  }
+
+  /* Tablets: the side-by-side icon leaves too little room for the uppercase titles. */
+  @media screen and (min-width: 750px) and (max-width: 1199px) {
+    #DevBenefits-{{ section.id }} .dev-benefits__item {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+  }
+
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    #DevBenefits-{{ section.id }} .dev-benefits__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #DevBenefits-{{ section.id }} .dev-benefits__item:nth-child(odd) {
+      border-left: 0;
     }
   }
 

@@ -51,7 +51,7 @@
             {%- elsif block.settings.icon_image != blank -%}
               {{ block.settings.icon_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '' }}
             {%- else -%}
-              {{ 'icon-map-pin' | inline_asset_content }}
+              {{ 'icon-map-pin.svg' | inline_asset_content }}
             {%- endif -%}
           </div>
 

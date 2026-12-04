@@ -408,6 +408,23 @@
     }
   }
 
+  {%- if desktop_columns > 3 -%}
+    /* Tablets in portrait: more than three cards squeeze the titles into broken words. */
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      #DevCollectionCarousel-{{ section.id }} {
+        --dev-category-columns-desktop: 3;
+      }
+    }
+  {%- endif -%}
+
+  {%- if desktop_columns > 4 -%}
+    @media screen and (min-width: 990px) and (max-width: 1199px) {
+      #DevCollectionCarousel-{{ section.id }} {
+        --dev-category-columns-desktop: 4;
+      }
+    }
+  {%- endif -%}
+
   @media (prefers-reduced-motion: reduce) {
     #DevCollectionCarousel-{{ section.id }} .dev-category-carousel__track,
     #DevCollectionCarousel-{{ section.id }} .dev-category-card__media img,

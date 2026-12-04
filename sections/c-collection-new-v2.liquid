@@ -1021,13 +1021,13 @@
   #c-col-new-{{ section_id }} .c-col-new__sidebar {
     width: 100%;
     position: static;
-    padding-right: 20px;
+    padding-right: 0;
   }
 
   #c-col-new-{{ section_id }} .c-col-new__main {
     margin-top: 20px;
-    margin-left: 30px;
-    margin-right: 40px;
+    margin-left: 0;
+    margin-right: 0;
   }
 
   #c-col-new-{{ section_id }} .c-col-new__search-box {
@@ -1109,6 +1109,13 @@
 
   #c-col-new-{{ section_id }} .c-col-new__image-box {
     height: {{ section.settings.image_height_mobile }}px;
+  }
+}
+
+/* Small tablets get the stacked mobile layout, but a single full-width card is far too wide there. */
+@media (min-width: 600px) and (max-width: 768px) {
+  #c-col-new-{{ section_id }} .c-col-new__grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 </style>

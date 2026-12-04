@@ -109,6 +109,13 @@
     #AnnouncementBar-{{ section.id }} .announcement-bar-slider .slider-button {
       display: none;
     }
+
+    /* Every message is visible side by side here, so the rotation's fade would only blank them out. */
+    #AnnouncementBar-{{ section.id }} .announcement-bar-slider .announcement-bar__message {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
   }
 
   @media screen and (max-width: 749px) {

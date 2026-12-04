@@ -76,7 +76,7 @@
               {%- elsif block.settings.icon_image != blank -%}
                 {{ block.settings.icon_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '' }}
               {%- else -%}
-                {{ 'icon-star' | inline_asset_content }}
+                {{ 'icon-star.svg' | inline_asset_content }}
               {%- endif -%}
             </div>
             <div class="dev-product-feature__benefit-copy">
@@ -185,6 +185,7 @@
   #DevProductFeature-{{ section.id }} .dev-product-feature__benefits {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     margin: 2.4rem 0 0;
     padding: 0;
     list-style: none;
@@ -201,7 +202,8 @@
     text-align: center;
   }
 
-  #DevProductFeature-{{ section.id }} .dev-product-feature__benefit:nth-child(3n) {
+  #DevProductFeature-{{ section.id }} .dev-product-feature__benefit:nth-child(3n),
+  #DevProductFeature-{{ section.id }} .dev-product-feature__benefit:last-child {
     border-right: 0;
   }
 
@@ -229,6 +231,7 @@
     font-weight: var(--dev-feature-benefit-title-weight);
     line-height: 1.2;
     text-transform: uppercase;
+    hyphens: auto;
   }
 
   #DevProductFeature-{{ section.id }} .dev-product-feature__benefit-copy .rte {
@@ -270,14 +273,6 @@
       margin-right: auto;
       margin-left: auto;
     }
-
-    #DevProductFeature-{{ section.id }} .dev-product-feature__benefit:nth-child(4) {
-      margin-left: 16.666%;
-    }
-
-    #DevProductFeature-{{ section.id }} .dev-product-feature__benefit:nth-child(5) {
-      border-right: 0;
-    }
   }
 
   @media screen and (min-width: 750px) {
@@ -287,8 +282,6 @@
         var(--dev-feature-section-max-width)
       );
       max-width: var(--dev-feature-section-max-width);
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 5rem;
     }
 
     #DevProductFeature-{{ section.id }} .dev-product-feature__inner--full-width {
@@ -302,16 +295,6 @@
       width: 100%;
       max-width: none;
       margin: 0;
-    }
-
-    #DevProductFeature-{{ section.id }} .dev-product-feature__media--right {
-      grid-column: 2;
-      grid-row: 1;
-    }
-
-    #DevProductFeature-{{ section.id }} .dev-product-feature__media--right + .dev-product-feature__content {
-      grid-column: 1;
-      grid-row: 1;
     }
 
     #DevProductFeature-{{ section.id }} .dev-product-feature__eyebrow {
@@ -332,14 +315,8 @@
     }
 
     #DevProductFeature-{{ section.id }} .dev-product-feature__benefit {
-      width: calc(100% / var(--dev-feature-benefits-columns));
       gap: 1.2rem;
-      padding: 0 1.2rem;
-      border-right: 1px solid color-mix(in srgb, var(--dev-feature-text) 18%, transparent);
-    }
-
-    #DevProductFeature-{{ section.id }} .dev-product-feature__benefit:last-child {
-      border-right: 0;
+      padding: 0.8rem 1.2rem;
     }
 
     #DevProductFeature-{{ section.id }} .dev-product-feature__icon {
@@ -358,6 +335,41 @@
     #DevProductFeature-{{ section.id }} .dev-product-feature__button {
       font-size: var(--dev-feature-body-desktop);
       margin-top: var(--dev-feature-button-margin-top-desktop);
+    }
+  }
+
+  /* Side by side only from laptops up: on tablets each half is too narrow for the benefit columns. */
+  @media screen and (min-width: 990px) {
+    #DevProductFeature-{{ section.id }} .dev-product-feature__inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 5rem;
+    }
+
+    #DevProductFeature-{{ section.id }} .dev-product-feature__media--right {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    #DevProductFeature-{{ section.id }} .dev-product-feature__media--right + .dev-product-feature__content {
+      grid-column: 1;
+      grid-row: 1;
+    }
+  }
+
+  /* The configured column count only fits once the half-width content column is wide enough. */
+  @media screen and (min-width: 1440px) {
+    #DevProductFeature-{{ section.id }} .dev-product-feature__benefit {
+      width: calc(100% / var(--dev-feature-benefits-columns));
+      padding: 0 1.2rem;
+    }
+
+    #DevProductFeature-{{ section.id }} .dev-product-feature__benefit:nth-child(3n) {
+      border-right: 1px solid color-mix(in srgb, var(--dev-feature-text) 18%, transparent);
+    }
+
+    #DevProductFeature-{{ section.id }} .dev-product-feature__benefit:nth-child({{ section.settings.columns_desktop }}n),
+    #DevProductFeature-{{ section.id }} .dev-product-feature__benefit:last-child {
+      border-right: 0;
     }
   }
 {%- endstyle -%}

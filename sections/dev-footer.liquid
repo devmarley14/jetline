@@ -258,7 +258,7 @@
     }
 
     #DevFooter-{{ section.id }} .dev-footer__main {
-      grid-template-columns: minmax(20rem, 1.2fr) repeat(2, minmax(14rem, 1fr)) minmax(22rem, 1.4fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--dev-footer-column-gap-desktop);
     }
 
@@ -279,6 +279,13 @@
     #DevFooter-{{ section.id }} .dev-footer__column h2 {
       font-size: var(--dev-footer-heading-desktop);
       font-weight: var(--dev-footer-heading-weight);
+    }
+  }
+
+  /* The four columns need ~70rem of minimum width, which tablets in portrait do not have. */
+  @media screen and (min-width: 990px) {
+    #DevFooter-{{ section.id }} .dev-footer__main {
+      grid-template-columns: minmax(20rem, 1.2fr) repeat(2, minmax(14rem, 1fr)) minmax(22rem, 1.4fr);
     }
   }
 {% endstyle %}

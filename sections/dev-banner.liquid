@@ -259,13 +259,34 @@
     }
 
     #DevBanner-{{ section.id }} .dev-banner__heading {
-      font-size: var(--dev-banner-heading-size-desktop);
+      font-size: min(var(--dev-banner-heading-size-desktop), 6.5vw);
     }
 
     #DevBanner-{{ section.id }} .dev-banner__text {
       font-size: var(--dev-banner-text-size-desktop);
     }
   }
+
+  {%- assign heading_brightness = section.settings.heading_color | color_brightness -%}
+  {%- if heading_brightness < 128 -%}
+    /* Phones and tablets: the copy sits over the subject of the photo, so dark text needs a light
+       scrim behind it and is anchored to the top of the image, where the background is calmer. */
+    @media screen and (max-width: 989px) {
+      #DevBanner-{{ section.id }} .dev-banner__media::after {
+        background: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.85) 0%,
+            rgba(255, 255, 255, 0.65) 45%,
+            rgba(255, 255, 255, 0) 80%
+          ),
+          var(--dev-banner-overlay);
+      }
+
+      #DevBanner-{{ section.id }} .dev-banner__content {
+        align-items: flex-start;
+      }
+    }
+  {%- endif -%}
 
   @media screen and (min-width: 750px) {
     #DevBanner-{{ section.id }}.dev-banner:not(.dev-banner--full-width) {
