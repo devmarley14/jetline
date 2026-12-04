@@ -1,0 +1,198 @@
+{%- liquid
+  assign rating = product.metafields.reviews.rating.value
+  assign eyebrow = section.settings.eyebrow
+  if rating != blank
+    assign eyebrow = '★ ' | append: rating.rating | append: ' · ' | append: section.settings.eyebrow
+  endif
+  assign write_link = section.settings.button_link | default: '/pages/contact'
+-%}
+<section class="jl jl-rev" id="{{ section.settings.anchor | default: 'reviews' }}">
+  <div class="jl-wrap jl-wrap--wide">
+    <div class="jl-rev__head">
+      <div>
+        {%- if eyebrow != blank -%}
+          <p class="jl-eyebrow">{{ eyebrow }}</p>
+        {%- endif -%}
+        <h2 class="jl-h2">{{ section.settings.heading }}</h2>
+      </div>
+      {%- if section.settings.button_label != blank -%}
+        <a class="jl-btn jl-btn--outline jl-rev__write jl-rev__write--top" href="{{ write_link }}">{{ section.settings.button_label }}</a>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <ul class="jl-rev__list jl-list" role="list">
+        {%- for block in section.blocks -%}
+          <li class="jl-rev__card" {{ block.shopify_attributes }}>
+            <div class="jl-rev__stars" role="img" aria-label="{{ block.settings.stars }} out of 5 stars">
+              {%- for i in (1..5) -%}
+                <span{% if i > block.settings.stars %} class="jl-rev__star--off"{% endif %} aria-hidden="true">★</span>
+              {%- endfor -%}
+            </div>
+            <p class="jl-rev__quote">“{{ block.settings.quote }}”</p>
+            {%- if block.settings.author != blank -%}
+              <p class="jl-rev__author">{{ block.settings.author }}</p>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- if section.settings.button_label != blank -%}
+      <a class="jl-btn jl-btn--outline jl-rev__write jl-rev__write--bottom" href="{{ write_link }}">{{ section.settings.button_label }}</a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .jl-rev {
+    padding: 4.4rem 0;
+  }
+
+  .jl-rev__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2.4rem;
+    margin-bottom: 2rem;
+  }
+
+  .jl-rev__head .jl-h2 {
+    font-size: clamp(4.4rem, 11vw, 6rem);
+    line-height: 0.9;
+  }
+
+  .jl-rev__write {
+    min-height: 5.2rem;
+    padding: 0 2.6rem;
+    font-size: 1.6rem;
+  }
+
+  .jl-rev__write--top {
+    display: none;
+  }
+
+  .jl-rev__write--bottom {
+    width: 100%;
+    margin-top: 2rem;
+  }
+
+  .jl-rev__list {
+    display: flex;
+    gap: 1.2rem;
+    margin: 0 -1.6rem;
+    padding: 0 1.6rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .jl-rev__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .jl-rev__card {
+    flex: 0 0 min(28rem, 80%);
+    scroll-snap-align: start;
+    padding: 2.2rem;
+    border: 1px solid #e1e3e7;
+    border-radius: 8px;
+  }
+
+  .jl-rev__stars {
+    color: var(--jl-navy);
+    letter-spacing: 3px;
+  }
+
+  .jl-rev__star--off {
+    color: var(--jl-line-2);
+  }
+
+  .jl-rev__quote {
+    margin: 1.4rem 0 1rem;
+    font-family: var(--jl-font-cn);
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .jl-rev__author {
+    margin: 0;
+    font-size: 1.3rem;
+    color: #6b7380;
+  }
+
+  @media screen and (min-width: 750px) {
+    .jl-rev {
+      padding: 0 0 8.8rem;
+    }
+
+    .jl-rev__head {
+      margin-bottom: 2.8rem;
+    }
+
+    .jl-rev__write--top {
+      display: inline-flex;
+      flex: none;
+    }
+
+    .jl-rev__write--bottom {
+      display: none;
+    }
+
+    .jl-rev__list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.6rem;
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+    }
+
+    .jl-rev__card {
+      padding: 2.6rem;
+    }
+
+    .jl-rev__quote {
+      font-size: 2.4rem;
+    }
+
+    .jl-rev__author {
+      font-size: 1.4rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "JL - Reviews",
+  "tag": "div",
+  "class": "section jl-section",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor id", "default": "reviews" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Reviews", "info": "The product rating (reviews.rating metafield) is added in front when it exists." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What pilots say" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Write a review" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "limit": 6,
+      "settings": [
+        { "type": "range", "id": "stars", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "text", "id": "quote", "label": "Quote", "default": "Great fit" },
+        { "type": "text", "id": "author", "label": "Author" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "JL - Reviews",
+      "blocks": [{ "type": "review" }, { "type": "review" }, { "type": "review" }]
+    }
+  ]
+}
+{% endschema %}

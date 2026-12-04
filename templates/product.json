@@ -46,9 +46,10 @@
         "highlight": "Designed by pilots for long duty days",
         "size_guide_label": "Size guide",
         "show_dynamic_checkout": true,
-        "show_description": true,
+        "show_description": false,
         "description_label": "Details",
-        "reviews_anchor": "reviews"
+        "reviews_anchor": "reviews",
+        "buy_now_label": "Buy it now"
       }
     },
     "features": {
@@ -161,7 +162,8 @@
         "text": "Cool on the ramp, crisp in the cockpit. Engineered by pilots for long duty days.",
         "button_label": "Choose my size",
         "watermark": "Fly",
-        "badge_label": "Only"
+        "badge_label": "Only",
+        "pill": "Sizes S – 3XL"
       }
     },
     "help": {
@@ -241,7 +243,7 @@
         "eyebrow": "Complete the look",
         "heading": "Pair it with",
         "collection": "all",
-        "card_label": "Shop",
+        "card_label": "+ Add",
         "view_all_label": "View all",
         "view_all_link": "shopify://collections/all"
       }
@@ -256,6 +258,47 @@
         "padding_top": 36,
         "padding_bottom": 0
       }
+    },
+    "reviews": {
+      "type": "jl-reviews",
+      "settings": {
+        "anchor": "reviews",
+        "eyebrow": "Reviews",
+        "heading": "What pilots say",
+        "button_label": "Write a review",
+        "button_link": "shopify://pages/contact"
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "Light and cool on long duty days",
+            "author": "Sample review"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "Stays sharp from briefing to shutdown",
+            "author": "Sample review"
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "Great fit, epaulettes sit flat",
+            "author": "Sample review"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3"
+      ]
     }
   },
   "order": [
@@ -263,6 +306,7 @@
     "features",
     "detail",
     "promo",
+    "reviews",
     "help",
     "pair",
     "disclosures"

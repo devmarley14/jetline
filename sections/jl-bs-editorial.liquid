@@ -1,0 +1,422 @@
+{%- liquid
+  assign product = section.settings.product
+  assign image = section.settings.image | default: product.featured_image
+  assign link = section.settings.button_link | default: product.url | default: routes.all_products_collection_url
+-%}
+<section class="jl jl-ed" aria-labelledby="JlEdTitle-{{ section.id }}">
+  <div class="jl-wrap jl-ed__inner">
+    <div class="jl-ed__media">
+      <span class="jl-ed__frame" aria-hidden="true"></span>
+      {%- if image != blank -%}
+        {{
+          image
+          | image_url: width: 1200
+          | image_tag:
+            class: 'jl-ed__img',
+            widths: '400, 600, 800, 1200',
+            sizes: '(min-width: 990px) 560px, 100vw',
+            loading: 'lazy',
+            alt: section.settings.image_alt
+        }}
+      {%- else -%}
+        {{ 'product-apparel-1' | placeholder_svg_tag: 'jl-ed__img' }}
+      {%- endif -%}
+      {%- if section.settings.seal_text != blank -%}
+        <a class="jl-ed__seal" href="{{ link }}" aria-label="{{ section.settings.seal_label | escape }}">
+          <svg class="jl-ed__ring" viewBox="0 0 132 132" aria-hidden="true">
+            <defs><path id="JlEdRing-{{ section.id }}" d="M66,66 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/></defs>
+            <text fill="#FFFFFF" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" letter-spacing="3.2">
+              <textPath href="#JlEdRing-{{ section.id }}">{{ section.settings.seal_text | upcase }} · {{ section.settings.seal_text | upcase }} · </textPath>
+            </text>
+          </svg>
+          <svg class="jl-ed__arrow" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+      {%- endif -%}
+    </div>
+
+    <div class="jl-ed__copy">
+      {%- if section.settings.watermark != blank -%}
+        <span class="jl-ed__mark" aria-hidden="true">{{ section.settings.watermark }}</span>
+      {%- endif -%}
+      <h2 class="jl-ed__title" id="JlEdTitle-{{ section.id }}">{{ section.settings.heading | newline_to_br }}</h2>
+      <span class="jl-ed__rule" aria-hidden="true"></span>
+      {%- if section.settings.text != blank -%}
+        <p class="jl-ed__text">{{ section.settings.text }}</p>
+      {%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        <ul class="jl-ed__grid jl-list" role="list">
+          {%- for block in section.blocks -%}
+            <li class="jl-ed__item" {{ block.shopify_attributes }}>
+              <span class="jl-ed__icon">{%- render 'jl-icon', name: block.settings.icon -%}</span>
+              <div>
+                <div class="jl-ed__item-title">{{ block.settings.title }}</div>
+                {%- if block.settings.text != blank -%}
+                  <div class="jl-ed__item-text">{{ block.settings.text }}</div>
+                {%- endif -%}
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="jl-ed__marquee" aria-hidden="true">
+      <div class="jl-ed__track">
+        {%- for n in (1..2) -%}
+          {%- for block in section.blocks -%}
+            <span>{{ block.settings.title }}</span><span class="jl-ed__star">✦</span>
+          {%- endfor -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% stylesheet %}
+  .jl-ed {
+    background: var(--jl-mist);
+    font-family: Inter, var(--jl-font-body);
+    overflow: hidden;
+  }
+
+  .jl-ed__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 6.4rem;
+    padding-top: 5.6rem;
+    padding-bottom: 6.4rem;
+  }
+
+  .jl-ed__media {
+    position: relative;
+    margin-right: 2.8rem;
+  }
+
+  .jl-ed__frame {
+    position: absolute;
+    inset: 2rem -2rem -2rem 2rem;
+    border: 1px solid var(--jl-navy);
+  }
+
+  .jl-ed__img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 560 / 620;
+    object-fit: cover;
+    box-shadow: 0 40px 80px rgba(11, 26, 46, 0.18);
+    animation: jlEdRise 1.1s var(--jl-ease) both;
+  }
+
+  @keyframes jlEdRise {
+    from {
+      opacity: 0;
+      transform: translateY(50px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .jl-ed__seal {
+    position: absolute;
+    right: -3.6rem;
+    bottom: 3.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 10.4rem;
+    height: 10.4rem;
+    border-radius: 50%;
+    background: var(--jl-navy);
+    transition: transform 0.5s var(--jl-ease);
+  }
+
+  .jl-ed__seal:hover {
+    transform: scale(1.08);
+  }
+
+  .jl-ed__ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    animation: jlEdSpin 18s linear infinite;
+  }
+
+  @keyframes jlEdSpin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .jl-ed__arrow {
+    width: 2.2rem;
+    height: 2.2rem;
+  }
+
+  .jl-ed__copy {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .jl-ed__mark {
+    position: absolute;
+    top: -4.8rem;
+    left: -0.8rem;
+    font-family: var(--jl-font-cn);
+    font-size: 16rem;
+    font-weight: 700;
+    line-height: 0.8;
+    color: transparent;
+    -webkit-text-stroke: 1.2px #d3d6dc;
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .jl-ed__title {
+    position: relative;
+    margin: 0;
+    font-family: var(--jl-font-cn);
+    font-size: clamp(5.6rem, 14vw, 9.6rem);
+    font-weight: 700;
+    line-height: 0.86;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--jl-ink);
+  }
+
+  .jl-ed__rule {
+    display: block;
+    width: 6.4rem;
+    height: 3px;
+    margin: 2.6rem 0 2.2rem;
+    background: var(--jl-navy);
+  }
+
+  .jl-ed__text {
+    position: relative;
+    margin: 0;
+    max-width: 46rem;
+    font-size: 1.5rem;
+    line-height: 1.75;
+    color: #4a5462;
+  }
+
+  .jl-ed__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    margin-top: 3.6rem;
+  }
+
+  .jl-ed__item {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+  }
+
+  .jl-ed__icon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 5.6rem;
+    height: 5.6rem;
+    border-radius: 50%;
+    background: var(--jl-white);
+    border: 1px solid #dadde2;
+    box-shadow: 0 10px 24px rgba(11, 26, 46, 0.08);
+    color: var(--jl-navy);
+    transition: transform 0.4s var(--jl-ease), border-color 0.4s;
+  }
+
+  .jl-ed__item:hover .jl-ed__icon {
+    transform: translateY(-4px);
+    border-color: var(--jl-navy);
+  }
+
+  .jl-ed__icon .jl-icon {
+    stroke-width: 1.3;
+  }
+
+  .jl-ed__item-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  .jl-ed__item-text {
+    margin-top: 0.3rem;
+    font-size: 1.3rem;
+    line-height: 1.5;
+    color: #4a5462;
+  }
+
+  .jl-ed__marquee {
+    padding: 2rem 0;
+    background: var(--jl-navy);
+    color: var(--jl-white);
+    overflow: hidden;
+  }
+
+  .jl-ed__track {
+    display: flex;
+    gap: 4.8rem;
+    width: max-content;
+    font-family: var(--jl-font-cn);
+    font-size: 2.2rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    animation: jlEdSlide 28s linear infinite;
+  }
+
+  .jl-ed__star {
+    color: #d9b44a;
+  }
+
+  @keyframes jlEdSlide {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media screen and (min-width: 750px) {
+    .jl-ed__inner {
+      padding-top: 8rem;
+      padding-bottom: 8rem;
+    }
+
+    .jl-ed__media {
+      max-width: 56rem;
+    }
+
+    .jl-ed__frame {
+      inset: 2.8rem -2.8rem -2.8rem 2.8rem;
+    }
+
+    .jl-ed__seal {
+      right: -6.6rem;
+      bottom: 5.6rem;
+      width: 13.2rem;
+      height: 13.2rem;
+    }
+
+    .jl-ed__arrow {
+      width: 2.6rem;
+      height: 2.6rem;
+    }
+
+    .jl-ed__mark {
+      top: -7rem;
+      left: -1.2rem;
+      font-size: 26rem;
+    }
+
+    .jl-ed__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 3rem 3.2rem;
+      margin-top: 4.4rem;
+    }
+
+    .jl-ed__text {
+      font-size: 1.6rem;
+    }
+
+    .jl-ed__track {
+      font-size: 2.6rem;
+    }
+
+    .jl-ed__marquee {
+      padding: 2.2rem 0;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .jl-ed__inner {
+      flex-direction: row;
+      align-items: center;
+      gap: 9.6rem;
+      padding-top: 12rem;
+      padding-bottom: 12rem;
+    }
+
+    .jl-ed__media {
+      flex: 0 1 56rem;
+      margin-right: 0;
+    }
+
+    .jl-ed__copy {
+      flex: 1 1 46rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .jl-ed__img,
+    .jl-ed__ring,
+    .jl-ed__track {
+      animation: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "JL - Best seller C",
+  "tag": "div",
+  "class": "section jl-section",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text" },
+    { "type": "text", "id": "watermark", "label": "Watermark word", "default": "Pilot" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Performance\npilot shirt" },
+    { "type": "text", "id": "text", "label": "Text", "default": "The lightest pilot shirt ever created. Engineered for comfort, built for performance and made to look sharp from pre-flight to the last leg." },
+    { "type": "text", "id": "seal_text", "label": "Seal text", "default": "Shop the shirt" },
+    { "type": "text", "id": "seal_label", "label": "Seal accessible label", "default": "Shop the pilot shirt" },
+    { "type": "url", "id": "button_link", "label": "Seal link" }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "feather", "label": "Feather" },
+            { "value": "vents", "label": "Vents" },
+            { "value": "drop", "label": "Drop" },
+            { "value": "sun", "label": "Sun" },
+            { "value": "waves", "label": "Waves" },
+            { "value": "drops", "label": "Drops" },
+            { "value": "shirt", "label": "Shirt" },
+            { "value": "shield", "label": "Shield" }
+          ],
+          "default": "feather"
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Ultra light fabric" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "JL - Best seller C",
+      "blocks": [{ "type": "feature" }, { "type": "feature" }, { "type": "feature" }, { "type": "feature" }]
+    }
+  ]
+}
+{% endschema %}

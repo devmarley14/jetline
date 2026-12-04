@@ -8,6 +8,7 @@ if (!customElements.get('jl-gallery')) {
       this.prevButton = this.querySelector('[data-jl-prev]');
       this.nextButton = this.querySelector('[data-jl-next]');
       this.label = this.querySelector('[data-jl-label]');
+      this.zoom = this.querySelector('[data-jl-zoom]');
 
       this.prevButton?.addEventListener('click', () => this.goTo(this.current - 1));
       this.nextButton?.addEventListener('click', () => this.goTo(this.current + 1));
@@ -50,6 +51,7 @@ if (!customElements.get('jl-gallery')) {
       const total = this.slides.length;
       const pad = (n) => String(n).padStart(2, '0');
       if (this.label) this.label.textContent = `${pad(index + 1)} / ${pad(total)}`;
+      if (this.zoom && this.slides[index]?.dataset.full) this.zoom.href = this.slides[index].dataset.full;
       if (this.prevButton) this.prevButton.disabled = index === 0;
       if (this.nextButton) this.nextButton.disabled = index === total - 1;
       this.thumbs.forEach((thumb, i) => {
@@ -83,6 +85,9 @@ if (!customElements.get('jl-product')) {
       if (this.addButton && !this.addButton.disabled) this.labels.add = this.addLabel.textContent.trim();
 
       this.selects.forEach((select) => select.addEventListener('change', () => this.onChange()));
+
+      this.buyNow = this.querySelector('[data-jl-buy-now]');
+      this.buyNow?.addEventListener('click', () => this.onBuyNow());
     }
 
     onChange() {
@@ -126,11 +131,34 @@ if (!customElements.get('jl-product')) {
       window.history.replaceState({}, '', url.toString());
     }
 
+    async onBuyNow() {
+      const form = this.querySelector('form[data-type="add-to-cart-form"]');
+      if (!form || this.buyNow.disabled) return;
+      this.buyNow.disabled = true;
+      try {
+        const response = await fetch(`${window.routes?.cart_add_url || '/cart/add'}.js`, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(form),
+        });
+        if (!response.ok) throw new Error((await response.json()).description || 'Error');
+        window.location.href = '/checkout';
+      } catch (error) {
+        const wrapper = this.querySelector('.product-form__error-message-wrapper');
+        if (wrapper) {
+          wrapper.hidden = false;
+          wrapper.querySelector('.product-form__error-message').textContent = error.message;
+        }
+        this.buyNow.disabled = false;
+      }
+    }
+
     setButton(enabled, label) {
       if (!this.addButton) return;
       this.addButton.disabled = !enabled;
       this.addButton.removeAttribute('aria-disabled');
       if (this.addLabel) this.addLabel.textContent = label;
+      if (this.buyNow) this.buyNow.disabled = !enabled;
     }
   }
 

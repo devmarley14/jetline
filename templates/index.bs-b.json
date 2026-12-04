@@ -1,0 +1,317 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "jl-hero",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "image": "shopify://shop_images/Gemini_Generated_Image_8lx4sq8lx4sq8lx4.jpg",
+        "mobile_image": "shopify://shop_images/Gemini_Generated_Image_el4znwel4znwel4z.jpg",
+        "image_position": "center 25%",
+        "background": "#F1F2F4",
+        "eyebrow": "Performance aviation apparel",
+        "heading": "Built for\nthose who\nfly higher.",
+        "text": "Performance aviation apparel engineered for pilots, crew and aviation professionals around the world.",
+        "button_label_1": "Shop pilot shirts",
+        "button_label_1_mobile": "Shop now",
+        "button_link_1": "shopify://collections/all",
+        "button_label_2": "Explore collection",
+        "button_label_2_mobile": "Explore",
+        "button_link_2": "shopify://collections/all"
+      }
+    },
+    "categories": {
+      "type": "jl-categories",
+      "blocks": {
+        "category_1": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_5z8kes5z8kes5z8k.jpg",
+            "title": "Pilot shirts",
+            "link": "shopify://collections/all",
+            "dark": false
+          }
+        },
+        "category_2": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_q9ggmpq9ggmpq9gg.jpg",
+            "title": "Outerwear",
+            "link": "shopify://collections/all",
+            "dark": false
+          }
+        },
+        "category_3": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_iu6iy0iu6iy0iu6i.jpg",
+            "title": "Flight attendant",
+            "link": "shopify://collections/all",
+            "dark": false
+          }
+        },
+        "category_4": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_l1u6e8l1u6e8l1u6.jpg",
+            "title": "Accessories",
+            "link": "shopify://collections/all",
+            "dark": false
+          }
+        },
+        "category_5": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_5mesgr5mesgr5mes.jpg",
+            "title": "Aviation apparel",
+            "link": "shopify://collections/all",
+            "dark": false
+          }
+        },
+        "category_6": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_62ea9d62ea9d62ea.jpg",
+            "title": "Corporate uniforms",
+            "link": "shopify://collections/all",
+            "dark": true
+          }
+        }
+      },
+      "block_order": [
+        "category_1",
+        "category_2",
+        "category_3",
+        "category_4",
+        "category_5",
+        "category_6"
+      ],
+      "settings": {
+        "eyebrow": "The collection",
+        "heading": "Shop by category",
+        "card_cta": "Shop now"
+      }
+    },
+    "why": {
+      "type": "jl-features",
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon": "shield",
+            "title": "Performance",
+            "text": "Engineered for all-day comfort."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon": "layers",
+            "title": "Premium materials",
+            "text": "High quality fabrics designed to last."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon": "shirt",
+            "title": "Modern design",
+            "text": "Professional aviation styling and fit."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon": "globe",
+            "title": "Trusted worldwide",
+            "text": "Used by aviation professionals globally."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4"
+      ],
+      "settings": {
+        "label": "Why Jetline",
+        "style": "dark",
+        "icon_circle": false
+      }
+    },
+    "best_seller": {
+      "type": "jl-bs-departures",
+      "settings": {
+        "image": "shopify://shop_images/Gemini_Generated_Image_rt0md7rt0md7rt0m.jpg",
+        "image_alt": "Folded white Jetline pilot shirt with four-bar epaulettes and black tie",
+        "status": "Now boarding · Best seller",
+        "heading": "Performance\npilot shirt",
+        "text": "The lightest pilot shirt ever created. Every technology on board, cleared for departure.",
+        "col_no": "No.",
+        "col_feature": "Feature",
+        "col_status": "Status",
+        "code_prefix": "JL",
+        "button_label": "Proceed to gate",
+        "button_link": "shopify://collections/all",
+        "caption_left": "Flight JL 001",
+        "caption_right": "Gate · All day"
+      },
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "title": "Ultra light fabric",
+            "status": "On time",
+            "highlight": false
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "title": "Laser cut ventilation",
+            "status": "On time",
+            "highlight": false
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "title": "Stain release",
+            "status": "On time",
+            "highlight": false
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "title": "UPF 40 protection",
+            "status": "On time",
+            "highlight": false
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "title": "Wrinkle resistant",
+            "status": "On time",
+            "highlight": false
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "title": "Moisture wicking",
+            "status": "Boarding",
+            "highlight": true
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6"
+      ]
+    },
+    "locations": {
+      "type": "jl-locations",
+      "blocks": {
+        "location_1": {
+          "type": "location",
+          "settings": {
+            "label": "Headquarters",
+            "title": "Jetline Apparel Headquarters",
+            "address": "<p>West Building · 6355 NW 36th Street, Suite 506<br/>Miami, Florida 33166, United States</p>"
+          }
+        },
+        "location_2": {
+          "type": "location",
+          "settings": {
+            "label": "Showroom",
+            "title": "Pan Am Apparel & Accessories",
+            "address": "<p>Inside the Pan Am Building · 5000 NW 36th Street<br/>Miami, Florida 33166, United States</p>"
+          }
+        }
+      },
+      "block_order": [
+        "location_1",
+        "location_2"
+      ],
+      "settings": {
+        "eyebrow": "Miami, Florida",
+        "heading": "Our locations",
+        "link_label": "Get directions",
+        "text": "Try on the full range and get fitted by our team. Monday – Friday, 9:00 AM – 5:00 PM.",
+        "hours": "Monday – Friday · 9:00 AM – 5:00 PM"
+      }
+    },
+    "services": {
+      "type": "jl-features",
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon": "none",
+            "title": "Designed by pilots",
+            "text": "For pilots, by pilots."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon": "none",
+            "title": "Fast shipping",
+            "text": "Free shipping on orders $150+."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon": "none",
+            "title": "Dedicated support",
+            "text": "Our team is here to help you."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon": "none",
+            "title": "Secure payments",
+            "text": "Safe & secure checkout experience."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4"
+      ],
+      "settings": {
+        "label": "Services",
+        "style": "outline",
+        "icon_circle": false
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "categories",
+    "why",
+    "best_seller",
+    "locations",
+    "services"
+  ]
+}

@@ -10,8 +10,9 @@
   <div class="jl-wrap jl-wrap--wide">
     <div class="jl-promo__card">
       <div class="jl-promo__copy">
-        {%- if section.settings.eyebrow != blank -%}
-          <p class="jl-eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- assign promo_eyebrow = section.settings.eyebrow | default: product.title -%}
+        {%- if promo_eyebrow != blank -%}
+          <p class="jl-eyebrow">{{ promo_eyebrow }}</p>
         {%- endif -%}
         <h2 class="jl-h2 jl-promo__title">
           {{- section.settings.heading -}}
@@ -304,7 +305,7 @@
   "tag": "div",
   "class": "section jl-section",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "info": "Uses the product title if empty." },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Built for the flight deck." },
     { "type": "text", "id": "heading_muted", "label": "Heading (muted line)", "default": "Designed to stand out." },
     { "type": "text", "id": "text", "label": "Text", "default": "Cool on the ramp, crisp in the cockpit. Engineered by pilots for long duty days." },

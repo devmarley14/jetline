@@ -41,7 +41,7 @@
                 assign loading = 'eager'
               endif
             -%}
-            <li class="jl-pdp__slide" data-media-id="{{ media.id }}">
+            <li class="jl-pdp__slide" data-media-id="{{ media.id }}" data-full="{{ media.preview_image | image_url: width: 2400 }}">
               {{
                 media.preview_image
                 | image_url: width: 1600
@@ -59,6 +59,18 @@
         </ul>
         {%- if section.settings.badge != blank -%}
           <span class="jl-pdp__badge">{{ section.settings.badge }}</span>
+        {%- endif -%}
+        {%- if media_count > 0 -%}
+          <a
+            class="jl-pdp__zoom"
+            data-jl-zoom
+            href="{{ product.media.first.preview_image | image_url: width: 2400 }}"
+            target="_blank"
+            rel="noopener"
+            aria-label="Zoom image (opens in a new tab)"
+          >
+            {%- render 'jl-icon', name: 'zoom' -%}
+          </a>
         {%- endif -%}
         {%- if media_count > 1 -%}
           <span class="jl-pdp__counter" data-jl-label aria-hidden="true"></span>
@@ -234,7 +246,16 @@
             {%- render 'loading-spinner' -%}
           </button>
           {%- if section.settings.show_dynamic_checkout -%}
-            <div class="jl-pdp__dynamic">{{ form | payment_button }}</div>
+            <button
+              type="button"
+              class="jl-btn jl-btn--outline jl-pdp__buy"
+              data-jl-buy-now
+              {% unless current_variant.available %}
+                disabled
+              {% endunless %}
+            >
+              {{ section.settings.buy_now_label }}
+            </button>
           {%- endif -%}
         {%- endform -%}
       </product-form>
@@ -345,6 +366,38 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
     pointer-events: none;
+  }
+
+  .jl-pdp__zoom {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    border-radius: 50%;
+    background: var(--jl-white);
+    color: var(--jl-navy);
+    box-shadow: 0 4px 14px rgba(11, 26, 46, 0.12);
+  }
+
+  .jl-pdp__zoom .jl-icon {
+    width: 1.8rem;
+    height: 1.8rem;
+    stroke-width: 1.8;
+  }
+
+  .jl-pdp__buy {
+    width: 100%;
+    background: var(--jl-white);
+    font-size: 1.7rem;
+  }
+
+  .jl-pdp__buy[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 
   .jl-pdp__counter {
@@ -905,7 +958,8 @@
     { "type": "text", "id": "highlight", "label": "Highlight line", "default": "Designed by pilots for long duty days" },
     { "type": "url", "id": "size_guide_url", "label": "Size guide link" },
     { "type": "text", "id": "size_guide_label", "label": "Size guide label", "default": "Size guide" },
-    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show dynamic checkout button", "default": true },
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show Buy it now button", "info": "Adds the item and goes straight to checkout.", "default": true },
+    { "type": "text", "id": "buy_now_label", "label": "Buy it now label", "default": "Buy it now" },
     { "type": "checkbox", "id": "show_description", "label": "Show description", "default": true },
     { "type": "text", "id": "description_label", "label": "Description label", "default": "Details" },
     { "type": "text", "id": "reviews_anchor", "label": "Reviews anchor id", "default": "reviews" }

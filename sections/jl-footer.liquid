@@ -172,14 +172,15 @@
     color: var(--jl-white);
   }
 
+  /* Row rhythm comes from link padding so each link is a bigger tap target */
   .jl-foot__links {
     display: flex;
     flex-direction: column;
-    gap: 0.9rem;
   }
 
   .jl-foot__links a {
     display: inline-block;
+    padding: 0.5rem 0;
     font-size: 1.4rem;
     line-height: 1.4;
     color: #b7c1ce;
@@ -338,10 +339,6 @@
       font-size: 1.2rem;
       font-weight: 600;
       letter-spacing: 0.1em;
-    }
-
-    .jl-foot__links {
-      gap: 1rem;
     }
 
     .jl-foot__links a {

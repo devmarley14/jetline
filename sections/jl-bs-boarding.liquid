@@ -1,0 +1,508 @@
+{%- liquid
+  assign product = section.settings.product
+  assign image = section.settings.image | default: product.featured_image
+  assign link = section.settings.button_link | default: product.url | default: routes.all_products_collection_url
+-%}
+<section class="jl jl-bp" aria-labelledby="JlBpTitle-{{ section.id }}">
+  <div class="jl-wrap jl-bp__inner">
+    <div class="jl-bp__media">
+      {%- if image != blank -%}
+        {{
+          image
+          | image_url: width: 1200
+          | image_tag:
+            class: 'jl-bp__img',
+            widths: '400, 600, 800, 1200',
+            sizes: '(min-width: 990px) 560px, 100vw',
+            loading: 'lazy',
+            alt: section.settings.image_alt
+        }}
+      {%- else -%}
+        {{ 'product-apparel-1' | placeholder_svg_tag: 'jl-bp__img' }}
+      {%- endif -%}
+      {%- if section.settings.tag != blank -%}
+        <span class="jl-bp__tag">{{ section.settings.tag }}</span>
+      {%- endif -%}
+    </div>
+
+    <div class="jl-bp__ticket">
+      <div class="jl-bp__main">
+        <div class="jl-bp__top">
+          <span>{{ section.settings.brand }}</span><span>{{ section.settings.ticket_label }}</span>
+        </div>
+
+        <div class="jl-bp__route">
+          <div>
+            <div class="jl-bp__code">{{ section.settings.from_code }}</div>
+            <div class="jl-bp__city">{{ section.settings.from_city }}</div>
+          </div>
+          <div class="jl-bp__path" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 00-3 0V8.5l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
+            <span></span>
+          </div>
+          <div class="jl-bp__to">
+            <div class="jl-bp__code">{{ section.settings.to_code }}</div>
+            <div class="jl-bp__city">{{ section.settings.to_city }}</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="jl-bp__label">{{ section.settings.item_label }}</div>
+          <h2 class="jl-bp__title" id="JlBpTitle-{{ section.id }}">{{ section.settings.heading }}</h2>
+        </div>
+
+        <dl class="jl-bp__data">
+          {%- for i in (1..4) -%}
+            {%- liquid
+              assign k = 'field_label_' | append: i
+              assign v = 'field_value_' | append: i
+            -%}
+            {%- if section.settings[k] != blank -%}
+              <div>
+                <dt class="jl-bp__label">{{ section.settings[k] }}</dt>
+                <dd class="jl-bp__value">{{ section.settings[v] }}</dd>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </dl>
+
+        {%- if section.blocks.size > 0 -%}
+          <div>
+            <div class="jl-bp__label jl-bp__label--list">{{ section.settings.list_label }}</div>
+            <ul class="jl-bp__list jl-list" role="list">
+              {%- for block in section.blocks -%}
+                <li {{ block.shopify_attributes }}><span aria-hidden="true">✓</span> {{ block.settings.text }}</li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="jl-bp__tear" aria-hidden="true"><span></span><span></span></div>
+
+      <div class="jl-bp__stub">
+        <div class="jl-bp__stub-code">{{ section.settings.field_value_1 }}</div>
+        <div class="jl-bp__barcode" aria-hidden="true"></div>
+        {%- if section.settings.button_label != blank -%}
+          <a class="jl-bp__cta" href="{{ link }}">{{ section.settings.button_label }} →</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .jl-bp {
+    --jl-bp-bg: #efebe3;
+    background: var(--jl-bp-bg);
+    font-family: Inter, var(--jl-font-body);
+    overflow-x: clip;
+  }
+
+  .jl-bp__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 3.2rem;
+    padding-top: 4.8rem;
+    padding-bottom: 5.6rem;
+  }
+
+  .jl-bp__media {
+    position: relative;
+  }
+
+  .jl-bp__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 560 / 600;
+    object-fit: cover;
+  }
+
+  .jl-bp__tag {
+    position: absolute;
+    top: 1.6rem;
+    left: 1.6rem;
+    padding: 0.8rem 1.2rem;
+    background: var(--jl-white);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1.1rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .jl-bp__ticket {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--jl-white);
+    border-radius: 18px;
+    box-shadow: 0 40px 80px rgba(11, 26, 46, 0.16);
+    transform: rotate(-1.2deg);
+    transition: transform 0.5s var(--jl-ease);
+    animation: jlBpIn 1s var(--jl-ease) both;
+  }
+
+  .jl-bp__ticket:hover {
+    transform: rotate(0) translateY(-6px);
+  }
+
+  @keyframes jlBpIn {
+    from {
+      opacity: 0;
+      transform: translateY(40px) rotate(-2deg);
+    }
+    to {
+      opacity: 1;
+      transform: rotate(-1.2deg);
+    }
+  }
+
+  .jl-bp__main {
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+    padding: 2.8rem 2.4rem;
+    min-width: 0;
+  }
+
+  .jl-bp__top {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1.1rem;
+    letter-spacing: 0.2em;
+    color: #4a5462;
+    text-transform: uppercase;
+  }
+
+  .jl-bp__route {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+  }
+
+  .jl-bp__code {
+    font-family: var(--jl-font-cn);
+    font-size: 4.8rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .jl-bp__city {
+    font-size: 1.1rem;
+    letter-spacing: 0.14em;
+    color: #4a5462;
+    text-transform: uppercase;
+  }
+
+  .jl-bp__to {
+    text-align: right;
+  }
+
+  .jl-bp__path {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: #a8811a;
+  }
+
+  .jl-bp__path span {
+    flex: 1;
+    border-top: 1px dashed #c9a227;
+  }
+
+  .jl-bp__path svg {
+    width: 2.6rem;
+    height: 2.6rem;
+    transform: rotate(90deg);
+  }
+
+  .jl-bp__label {
+    margin: 0 0 0.6rem;
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    color: #4a5462;
+    text-transform: uppercase;
+  }
+
+  .jl-bp__label--list {
+    margin-bottom: 1.2rem;
+  }
+
+  .jl-bp__title {
+    margin: 0;
+    font-family: var(--jl-font-cn);
+    font-size: 3.4rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: var(--jl-ink);
+  }
+
+  .jl-bp__data {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem;
+    margin: 0;
+    padding: 1.8rem 0;
+    border-top: 1px solid #e6e2d8;
+    border-bottom: 1px solid #e6e2d8;
+  }
+
+  .jl-bp__data dd {
+    margin: 0;
+  }
+
+  .jl-bp__data .jl-bp__label {
+    margin-bottom: 0.4rem;
+  }
+
+  .jl-bp__value {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+
+  .jl-bp__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem 2rem;
+    font-size: 1.4rem;
+    font-weight: 500;
+  }
+
+  .jl-bp__tear {
+    position: relative;
+    height: 0;
+    margin: 0 2.4rem;
+    border-top: 2px dashed #d9d4c8;
+  }
+
+  .jl-bp__tear span {
+    position: absolute;
+    top: -1.9rem;
+    width: 3.6rem;
+    height: 3.6rem;
+    border-radius: 50%;
+    background: var(--jl-bp-bg);
+  }
+
+  .jl-bp__tear span:first-child {
+    left: -4.2rem;
+  }
+
+  .jl-bp__tear span:last-child {
+    right: -4.2rem;
+  }
+
+  .jl-bp__stub {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.6rem;
+    padding: 2.4rem;
+  }
+
+  .jl-bp__stub-code {
+    text-transform: uppercase;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1.1rem;
+    letter-spacing: 0.2em;
+    color: #4a5462;
+  }
+
+  /* display set explicitly: Dawn hides empty divs */
+  .jl-bp .jl-bp__barcode {
+    display: block;
+    flex: 1;
+    max-width: 14rem;
+    height: 5.2rem;
+    background: repeating-linear-gradient(90deg, #0b1a2e 0 3px, transparent 3px 5px, #0b1a2e 5px 6px, transparent 6px 10px, #0b1a2e 10px 14px, transparent 14px 16px);
+  }
+
+  .jl .jl-bp__cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 12rem;
+    height: 5.2rem;
+    padding: 0 1.6rem;
+    background: var(--jl-navy);
+    color: var(--jl-white);
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    transition: background 0.3s;
+  }
+
+  .jl .jl-bp__cta:hover {
+    background: var(--jl-navy-2);
+  }
+
+  @media screen and (min-width: 750px) {
+    .jl-bp__main {
+      padding: 4rem 4.4rem;
+      gap: 2.8rem;
+    }
+
+    .jl-bp__code {
+      font-size: 6.4rem;
+    }
+
+    .jl-bp__title {
+      font-size: 4.4rem;
+    }
+
+    .jl-bp__data {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .jl-bp__value {
+      font-size: 1.8rem;
+    }
+
+    .jl-bp__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .jl-bp__img {
+      aspect-ratio: 16 / 11;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .jl-bp__inner {
+      flex-direction: row;
+      align-items: center;
+      gap: 7.2rem;
+      padding-top: 12rem;
+      padding-bottom: 12rem;
+    }
+
+    .jl-bp__media {
+      flex: 0 0 min(56rem, 42%);
+    }
+
+    .jl-bp__img {
+      aspect-ratio: 560 / 600;
+    }
+
+    .jl-bp__tag {
+      top: 2.4rem;
+      left: 2.4rem;
+    }
+
+    .jl-bp__ticket {
+      flex: 1;
+      flex-direction: row;
+      min-width: 0;
+    }
+
+    .jl-bp__data {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .jl-bp__main {
+      flex: 1;
+    }
+
+    .jl-bp__tear {
+      width: 0;
+      height: auto;
+      margin: 2.4rem 0;
+      border-top: 0;
+      border-left: 2px dashed #d9d4c8;
+    }
+
+    .jl-bp__tear span {
+      left: -1.9rem;
+    }
+
+    .jl-bp__tear span:first-child {
+      top: -4.2rem;
+      left: -1.9rem;
+    }
+
+    .jl-bp__tear span:last-child {
+      top: auto;
+      right: auto;
+      bottom: -4.2rem;
+      left: -1.9rem;
+    }
+
+    .jl-bp__stub {
+      flex: 0 0 17rem;
+      flex-direction: column;
+      padding: 4rem 2.8rem;
+    }
+
+    .jl-bp .jl-bp__barcode {
+      flex: none;
+      width: 10rem;
+      max-width: none;
+      height: 19rem;
+      background: repeating-linear-gradient(0deg, #0b1a2e 0 3px, transparent 3px 5px, #0b1a2e 5px 6px, transparent 6px 10px, #0b1a2e 10px 14px, transparent 14px 16px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .jl-bp__ticket {
+      animation: none;
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "JL - Best seller A",
+  "tag": "div",
+  "class": "section jl-section",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text" },
+    { "type": "text", "id": "tag", "label": "Image tag", "default": "Now boarding · Best seller" },
+    { "type": "text", "id": "brand", "label": "Ticket brand", "default": "Jetline Apparel" },
+    { "type": "text", "id": "ticket_label", "label": "Ticket label", "default": "Boarding pass" },
+    { "type": "text", "id": "from_code", "label": "From code", "default": "MIA" },
+    { "type": "text", "id": "from_city", "label": "From city", "default": "Miami" },
+    { "type": "text", "id": "to_code", "label": "To code", "default": "ANY" },
+    { "type": "text", "id": "to_city", "label": "To city", "default": "Where you fly" },
+    { "type": "text", "id": "item_label", "label": "Item label", "default": "Passenger item" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Performance pilot shirt" },
+    { "type": "text", "id": "field_label_1", "label": "Field 1 label", "default": "Flight" },
+    { "type": "text", "id": "field_value_1", "label": "Field 1 value", "default": "JL 001" },
+    { "type": "text", "id": "field_label_2", "label": "Field 2 label", "default": "Class" },
+    { "type": "text", "id": "field_value_2", "label": "Field 2 value", "default": "Performance" },
+    { "type": "text", "id": "field_label_3", "label": "Field 3 label", "default": "Gate" },
+    { "type": "text", "id": "field_value_3", "label": "Field 3 value", "default": "All day" },
+    { "type": "text", "id": "field_label_4", "label": "Field 4 label", "default": "Seat" },
+    { "type": "text", "id": "field_value_4", "label": "Field 4 value", "default": "Captain" },
+    { "type": "text", "id": "list_label", "label": "List label", "default": "On board" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Board" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "limit": 6,
+      "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "Ultra light fabric" }]
+    }
+  ],
+  "presets": [
+    {
+      "name": "JL - Best seller A",
+      "blocks": [{ "type": "feature" }, { "type": "feature" }, { "type": "feature" }]
+    }
+  ]
+}
+{% endschema %}
