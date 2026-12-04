@@ -17,44 +17,26 @@
         "announcement-bar-0": {
           "type": "announcement",
           "settings": {
-            "text": "The lightest pilot shirt in the world",
-            "svg_code": "",
-            "link": ""
-          }
-        },
-        "announcement-bar-1": {
-          "type": "announcement",
-          "settings": {
-            "text": "Free shipping on orders $150+",
-            "svg_code": "",
-            "link": ""
-          }
-        },
-        "announcement-bar-2": {
-          "type": "announcement",
-          "settings": {
-            "text": "Trusted by pilots worldwide",
+            "text": "Free shipping on orders $150+ · Designed by pilots",
             "svg_code": "",
             "link": ""
           }
         }
       },
       "block_order": [
-        "announcement-bar-0",
-        "announcement-bar-1",
-        "announcement-bar-2"
+        "announcement-bar-0"
       ],
       "settings": {
-        "auto_rotate": true,
+        "auto_rotate": false,
         "change_slides_speed": 5,
-        "bar_height": 36,
-        "text_size": 13,
+        "bar_height": 34,
+        "text_size": 14,
         "icon_size": 16,
         "background_color": "#0b1a2e",
         "text_color": "#ffffff",
         "divider_color": "#22344d",
         "color_scheme": "scheme-1",
-        "show_line_separator": true,
+        "show_line_separator": false,
         "show_social": false,
         "enable_country_selector": false,
         "enable_language_selector": false
@@ -72,28 +54,28 @@
         "header_background": "#ffffff",
         "header_foreground": "#0b1a2e",
         "header_border": "#e6e7ea",
-        "max_width": 1440,
-        "header_icon_size_desktop": 24,
-        "header_icon_size_mobile": 22,
+        "max_width": 1280,
+        "header_icon_size_desktop": 21,
+        "header_icon_size_mobile": 21,
         "header_menu_size_desktop": 16,
         "header_menu_size_mobile": 13,
-        "header_logo_width_desktop": 180,
-        "header_logo_width_mobile": 150,
+        "header_logo_width_desktop": 230,
+        "header_logo_width_mobile": 175,
         "heading_weight": "700",
         "menu_weight": "700",
         "menu_uppercase": true,
         "icon_weight": "400",
         "color_scheme": "scheme-1",
         "menu_color_scheme": "scheme-1",
-        "enable_country_selector": true,
-        "enable_language_selector": true,
-        "padding_inline_desktop": 40,
+        "enable_country_selector": false,
+        "enable_language_selector": false,
+        "padding_inline_desktop": 32,
         "padding_inline_mobile": 16,
         "margin_bottom": 0,
-        "padding_top": 20,
-        "padding_bottom": 20,
-        "padding_top_mobile": 12,
-        "padding_bottom_mobile": 12
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 8,
+        "padding_bottom_mobile": 8
       }
     }
   },

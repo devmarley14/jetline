@@ -41,7 +41,7 @@
 }
 
 .jl-wrap {
-  max-width: 1440px;
+  max-width: 1280px;
   margin: 0 auto;
   padding-left: 1.6rem;
   padding-right: 1.6rem;
@@ -54,8 +54,13 @@
   }
 }
 
+/* Product page sections follow the wider 1440px grid of the design */
+.jl-wrap--wide {
+  max-width: 1440px;
+}
+
 @media screen and (min-width: 1200px) {
-  .jl-wrap {
+  .jl-wrap--wide {
     padding-left: 4rem;
     padding-right: 4rem;
   }
@@ -309,4 +314,58 @@ jl-hotspots {
 .section-header .menu-drawer__menu-item {
   font-size: 2.2rem;
   letter-spacing: 0.06em;
+}
+
+/* Header to match the design: no active underline, no account icon, 76px bar */
+.section-header .header__active-menu-item {
+  text-decoration: none;
+}
+
+.section-header .header__menu-item:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.6rem;
+}
+
+.section-header .header__icon--account {
+  display: none !important;
+}
+
+.section-header .header__inline-menu .list-menu {
+  gap: 1.6rem;
+}
+
+.announcement-bar-section .announcement-bar__message,
+.announcement-bar-section .announcement-bar__message * {
+  font-size: 1.4rem;
+}
+
+@media screen and (min-width: 990px) {
+  .section-header .header {
+    min-height: 7.6rem;
+    align-items: center;
+  }
+}
+
+@media screen and (max-width: 989px) {
+  /* Mobile header per design: menu left, logo center, search + cart right */
+  /* !important: Dawn places it with .header--has-account.header--has-menu:not(...) > .header__search */
+  .section-header .header > .header__search {
+    display: none !important;
+  }
+
+  .section-header .header__icons .header__search {
+    display: inline-flex !important;
+  }
+
+  .announcement-bar-section .announcement-bar__message,
+  .announcement-bar-section .announcement-bar__message * {
+    font-size: 1.2rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  .announcement-bar-section .announcement-bar__message {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }

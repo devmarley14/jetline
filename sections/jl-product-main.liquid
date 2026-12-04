@@ -21,7 +21,7 @@
 
 <section class="jl jl-pdp" id="JlProduct-{{ section.id }}">
   {%- if section.settings.show_breadcrumb -%}
-    <nav class="jl-wrap jl-pdp__crumbs" aria-label="Breadcrumb">
+    <nav class="jl-wrap jl-wrap--wide jl-pdp__crumbs" aria-label="Breadcrumb">
       <a href="{{ routes.root_url }}">Home</a>
       {%- if breadcrumb_collection != blank %}
         <span aria-hidden="true">/</span> <a href="{{ breadcrumb_collection.url }}">{{ breadcrumb_collection.title }}</a>
@@ -30,7 +30,7 @@
     </nav>
   {%- endif -%}
 
-  <jl-product class="jl-wrap jl-pdp__layout" data-section="{{ section.id }}" data-url="{{ product.url }}">
+  <jl-product class="jl-wrap jl-wrap--wide jl-pdp__layout" data-section="{{ section.id }}" data-url="{{ product.url }}">
     <jl-gallery class="jl-pdp__gallery">
       <div class="jl-pdp__stage">
         <ul class="jl-track jl-pdp__slides jl-list" data-jl-track role="list">

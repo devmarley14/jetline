@@ -66,6 +66,18 @@
 </section>
 
 {% stylesheet %}
+  .jl-hero .jl-eyebrow {
+    font-family: Inter, var(--jl-font-body);
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    color: var(--jl-muted);
+  }
+
+  .jl-hero__text {
+    font-family: Inter, var(--jl-font-body);
+  }
+
   .jl-hero {
     position: relative;
     background: #fff;
@@ -214,6 +226,7 @@
 
     .jl-hero__title {
       font-size: clamp(5.6rem, 7vw, 10rem);
+      font-weight: 700;
       line-height: 0.92;
     }
 
@@ -237,7 +250,11 @@
     .jl-hero__buttons .jl-btn {
       min-height: 5.4rem;
       padding: 0 3rem;
-      font-size: 1.6rem;
+      border-radius: 0;
+      font-family: Inter, var(--jl-font-body);
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
     }
 
     .jl-hero__label--desktop {
@@ -266,7 +283,7 @@
     }
 
     .jl-hero__content {
-      max-width: 44rem;
+      max-width: 46rem;
     }
   }
 
