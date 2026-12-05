@@ -42,19 +42,21 @@
       <span class="jl-card__badge">{{ badge }}</span>
     {%- endif -%}
   </a>
-  {%- if card_product.available == false -%}
-    <a class="jl-card__add" href="{{ card_product.url }}">Notify me</a>
-  {%- elsif card_product.has_only_default_variant -%}
+  {%- if card_product.available -%}
     <button
       type="button"
       class="jl-card__add"
-      data-jl-upsell="{{ card_product.selected_or_first_available_variant.id }}"
+      data-jl-quick-add="{{ card_product.handle }}"
+      {% if card_product.has_only_default_variant %}
+        data-jl-variant="{{ card_product.selected_or_first_available_variant.id }}"
+      {% endif %}
+      aria-haspopup="{% if card_product.has_only_default_variant %}false{% else %}dialog{% endif %}"
       aria-label="Add {{ card_product.title | escape }} to cart"
     >
-      + Add
+      <span data-jl-add-text>Add to cart</span>
     </button>
   {%- else -%}
-    <a class="jl-card__add" href="{{ card_product.url }}" aria-label="Choose options for {{ card_product.title | escape }}">+ Add</a>
+    <button type="button" class="jl-card__add" disabled>Sold out</button>
   {%- endif -%}
   <a class="jl-card__name" href="{{ card_product.url }}">{{ card_product.title }}</a>
   {%- if card_product.type != blank -%}

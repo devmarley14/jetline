@@ -1409,3 +1409,336 @@ jl-hotspots {
     box-shadow: none;
   }
 }
+
+/* ---------- Product images never crop (cards, search, cart, gallery) ---------- */
+html body .jl-card__img,
+html body .jl-search__card-img,
+html body .jl-cartp__img,
+html body .jl-cd__up-img,
+html body .cart-drawer .cart-item__image,
+html body .jl-pdp__img,
+html body .jl-pdp__thumb-img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.jl-card__media,
+.jl-search__card-media,
+.jl-cartp__img,
+.jl-cd__up-img,
+.cart-drawer .cart-item__image {
+  background: var(--jl-cloud);
+}
+
+.jl-card:hover .jl-card__img {
+  transform: scale(1.03);
+  transform-origin: center;
+}
+
+/* Card button: "Add to cart" pill, "Added" state */
+.jl-card__add {
+  min-width: 13rem;
+}
+
+.jl-card__add.is-added,
+.jl-qa__add.is-added {
+  background: var(--jl-navy);
+  color: var(--jl-white);
+}
+
+.jl-card__add[disabled] {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* ---------- Quick add dialog ---------- */
+.jl-qa {
+  width: min(92rem, calc(100vw - 3.2rem));
+  max-width: none;
+  max-height: calc(100vh - 3.2rem);
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--jl-white);
+  color: var(--jl-ink);
+  box-shadow: 0 30px 80px rgba(11, 26, 46, 0.35);
+  overflow: auto;
+}
+
+.jl-qa::backdrop {
+  background: rgba(11, 26, 46, 0.55);
+}
+
+.jl-qa[open] {
+  animation: jlUp 0.35s var(--jl-ease) both;
+}
+
+.jl-qa__box {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.jl-qa__close {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  padding: 0;
+  border: 1px solid #e1e3e7;
+  border-radius: 50%;
+  background: var(--jl-white);
+  color: var(--jl-navy);
+  cursor: pointer;
+}
+
+.jl-qa__close svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.jl-qa__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  max-height: 34vh;
+  background: var(--jl-cloud);
+}
+
+.jl-qa__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.jl-qa__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding: 2.4rem 2rem 2.8rem;
+}
+
+.jl-qa__eyebrow {
+  margin: 0;
+  font-family: var(--jl-font-cn);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--jl-muted);
+}
+
+.jl-qa__eyebrow:empty {
+  display: none;
+}
+
+.jl-qa__title {
+  margin: 0;
+  padding-right: 4.4rem;
+  font-family: var(--jl-font-cn);
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--jl-ink);
+}
+
+.jl-qa__price {
+  margin: 0;
+  font-family: var(--jl-font-cn);
+  font-size: 2.6rem;
+  font-weight: 700;
+}
+
+.jl-qa__options {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.jl-qa__fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.jl-qa__legend {
+  margin-bottom: 0.8rem;
+  padding: 0;
+  font-family: var(--jl-font-cn);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.jl-qa__legend span {
+  font-weight: 600;
+  color: var(--jl-text);
+}
+
+.jl-qa__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.jl-qa__chip {
+  min-width: 5.2rem;
+  min-height: 4.4rem;
+  padding: 0 1.4rem;
+  border: 1px solid #c9cdd4;
+  border-radius: 4px;
+  background: var(--jl-white);
+  color: var(--jl-ink);
+  font-family: var(--jl-font-cn);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.jl-qa__chip:hover:not([disabled]) {
+  border-color: var(--jl-navy);
+}
+
+.jl-qa__chip.is-active {
+  border-color: var(--jl-navy);
+  background: var(--jl-navy);
+  color: var(--jl-white);
+}
+
+.jl-qa__chip.is-unavailable {
+  color: #a3aab5;
+  text-decoration: line-through;
+}
+
+.jl-qa__chip.is-unavailable.is-active {
+  color: var(--jl-white);
+}
+
+.jl-qa__chip[disabled] {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.jl-qa__row {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.4rem;
+}
+
+.jl-qa__qty {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #c9cdd4;
+  border-radius: 4px;
+}
+
+.jl-qa__qty button {
+  width: 4.2rem;
+  height: 5.4rem;
+  border: 0;
+  background: none;
+  color: var(--jl-ink);
+  font: 600 1.8rem var(--jl-font-body);
+  cursor: pointer;
+}
+
+.jl-qa__qty input {
+  width: 3.2rem;
+  border: 0;
+  background: none;
+  text-align: center;
+  font: 700 1.7rem var(--jl-font-cn);
+  color: var(--jl-ink);
+  -moz-appearance: textfield;
+}
+
+.jl-qa__qty input::-webkit-outer-spin-button,
+.jl-qa__qty input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.jl-qa__add {
+  flex: 1;
+  min-height: 5.6rem;
+  font-size: 1.8rem;
+}
+
+.jl-qa__add[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.jl-qa__error {
+  margin: 0;
+  padding: 1rem 1.2rem;
+  border-radius: 4px;
+  background: #fdecec;
+  color: #8a1c1c;
+  font-size: 1.4rem;
+}
+
+.jl-qa__error[hidden] {
+  display: none;
+}
+
+.jl .jl-qa__link {
+  align-self: flex-start;
+  font-family: var(--jl-font-cn);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--jl-navy);
+}
+
+@media screen and (min-width: 750px) {
+  .jl-qa__box {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .jl-qa__media {
+    aspect-ratio: auto;
+    max-height: none;
+    min-height: 52rem;
+  }
+
+  .jl-qa__body {
+    justify-content: center;
+    padding: 4.8rem 4rem;
+  }
+
+  .jl-qa__title {
+    font-size: 4.4rem;
+  }
+}
+
+/* White product-photo backgrounds blend into the grey frames (no visible bands) */
+html body .jl-card__img,
+html body .jl-search__card-img,
+html body .jl-qa__img,
+html body .jl-cartp__img,
+html body .jl-cd__up-img,
+html body .cart-drawer .cart-item__image,
+html body .jl-pdp__img,
+html body .jl-pdp__thumb-img {
+  mix-blend-mode: multiply;
+}
+
+.jl-qa__media {
+  overflow: hidden;
+}
