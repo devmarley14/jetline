@@ -1742,3 +1742,51 @@ html body .jl-pdp__thumb-img {
 .jl-qa__media {
   overflow: hidden;
 }
+
+/* Frames take the photo's own background (jl-image-bg.js); white until sampled */
+html body .jl-card__img,
+html body .jl-search__card-img,
+html body .jl-qa__img,
+html body .jl-cartp__img,
+html body .jl-cd__up-img,
+html body .cart-drawer .cart-item__image,
+html body .jl-pdp__img,
+html body .jl-pdp__thumb-img {
+  mix-blend-mode: normal;
+}
+
+.jl-card__media,
+.jl-search__card-media,
+.jl-qa__media,
+html body .jl-cartp__img,
+html body .jl-cd__up-img,
+html body .cart-drawer .cart-item__image {
+  background-color: #fafafa;
+  transition: background-color 0.3s;
+}
+
+/* Product name: more room under the image, two balanced lines, larger */
+.jl-card__add {
+  margin-bottom: 0;
+}
+
+.jl-card__name {
+  display: block;
+  max-width: 21ch;
+  min-height: 2.1em;
+  margin-top: 1.8rem;
+  font-size: 2rem;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+@media screen and (min-width: 750px) {
+  .jl-card__name {
+    margin-top: 2.2rem;
+    font-size: 2.3rem;
+  }
+}
+
+.jl-card__price {
+  margin-top: 0.6rem;
+}
