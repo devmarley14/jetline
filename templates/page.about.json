@@ -1,0 +1,35 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "jl-about",
+      "settings": {
+        "hero_image": "shopify://shop_images/Gemini_Generated_Image_el4znwel4znwel4z.jpg",
+        "hero_alt": "Jetline pilots and crew in front of a jet",
+        "title_solid": "Built for\naviation.",
+        "title_outline": "Designed for\nperformance.",
+        "intro": "At Jetline Apparel, we believe aviation professionals deserve uniforms that perform as hard as they do. That’s why we create premium pilot apparel that combines modern technology, lightweight comfort, and timeless professional style.",
+        "split_image": "shopify://shop_images/Gemini_Generated_Image_5z8kes5z8kes5z8k.jpg",
+        "split_alt": "Pilot wearing the Jetline Performance Pilot Shirt",
+        "story": "<p>Designed by pilots and inspired by the demands of everyday flight operations, our garments feature innovative performance fabrics, advanced ventilation systems, and functional details that enhance comfort from preflight to touchdown.</p><p>Every product is engineered to deliver a clean, professional appearance while providing superior breathability, durability, and all-day performance. Whether you’re flying regional routes, international long-haul, or corporate aviation, Jetline Apparel is built to keep you looking sharp and feeling comfortable in every environment.</p>",
+        "detail_1": "shopify://shop_images/Gemini_Generated_Image_q9ggmpq9ggmpq9gg.jpg",
+        "detail_2": "shopify://shop_images/Gemini_Generated_Image_iu6iy0iu6iy0iu6i.jpg",
+        "detail_3": "shopify://shop_images/Gemini_Generated_Image_l1u6e8l1u6e8l1u6.jpg",
+        "mission_solid": "Our mission is simple:\nto redefine aviation uniforms through",
+        "mission_outline": "innovation, quality, and performance.",
+        "claims": "Designed by pilots. | Engineered for performance. | Built for flight."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

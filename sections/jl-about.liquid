@@ -1,0 +1,491 @@
+{%- liquid
+  assign logo = section.settings.logo | default: settings.logo
+-%}
+<div class="jl jl-about">
+  <section class="jl-about__hero">
+    <div class="jl-about__hero-media">
+      {%- if section.settings.hero_image != blank -%}
+        {{
+          section.settings.hero_image
+          | image_url: width: 2400
+          | image_tag:
+            class: 'jl-about__hero-img',
+            widths: '600, 900, 1200, 1800, 2400',
+            sizes: '100vw',
+            loading: 'eager',
+            fetchpriority: 'high',
+            alt: section.settings.hero_alt
+        }}
+      {%- endif -%}
+      <span class="jl-about__hero-shade" aria-hidden="true"></span>
+    </div>
+    <div class="jl-wrap jl-about__hero-inner">
+      <nav class="jl-crumbs jl-about__crumbs" aria-label="Breadcrumb">
+        <a href="{{ routes.root_url }}">Home</a> / <span aria-current="page">{{ page.title | default: 'About' }}</span>
+      </nav>
+      <h1 class="jl-h1 jl-about__title">
+        {{- section.settings.title_solid | newline_to_br -}}
+        {%- if section.settings.title_outline != blank -%}
+          <br><span class="jl-about__outline">{{ section.settings.title_outline | newline_to_br }}</span>
+        {%- endif -%}
+      </h1>
+    </div>
+  </section>
+
+  <section class="jl-wrap jl-about__intro">
+    {%- if logo != blank -%}
+      {{ logo | image_url: width: 600 | image_tag: class: 'jl-about__logo', loading: 'lazy', alt: shop.name, widths: '300, 600', sizes: '300px' }}
+    {%- endif -%}
+    <p class="jl-about__lead">{{ section.settings.intro }}</p>
+  </section>
+
+  <section class="jl-about__split">
+    <div class="jl-about__split-media">
+      {%- if section.settings.split_image != blank -%}
+        {{
+          section.settings.split_image
+          | image_url: width: 1600
+          | image_tag:
+            class: 'jl-about__split-img',
+            widths: '500, 800, 1100, 1600',
+            sizes: '(min-width: 990px) 50vw, 100vw',
+            loading: 'lazy',
+            alt: section.settings.split_alt
+        }}
+      {%- endif -%}
+      <span class="jl-about__split-shade" aria-hidden="true"></span>
+    </div>
+    <div class="jl-about__split-copy">
+      <span class="jl-about__rule" aria-hidden="true"></span>
+      <div class="jl-about__rte">{{ section.settings.story }}</div>
+    </div>
+  </section>
+
+  {%- if section.settings.detail_1 != blank or section.settings.detail_2 != blank or section.settings.detail_3 != blank -%}
+    <section class="jl-about__details" aria-label="Details">
+      {%- for i in (1..3) -%}
+        {%- liquid
+          assign key = 'detail_' | append: i
+          assign img = section.settings[key]
+        -%}
+        {%- if img != blank -%}
+          {{ img | image_url: width: 1000 | image_tag: class: 'jl-about__detail', loading: 'lazy', alt: img.alt, widths: '300, 500, 800, 1000', sizes: '33vw' }}
+        {%- endif -%}
+      {%- endfor -%}
+    </section>
+  {%- endif -%}
+
+  <section class="jl-about__mission">
+    <div class="jl-wrap">
+      <p class="jl-about__mission-text">
+        {{- section.settings.mission_solid | newline_to_br -}}
+        {%- if section.settings.mission_outline != blank %}
+          <span class="jl-about__outline">{{ section.settings.mission_outline }}</span>
+        {%- endif -%}
+      </p>
+    </div>
+  </section>
+
+  <section class="jl-about__sign">
+    <div class="jl-wrap jl-about__sign-inner">
+      {%- if logo != blank -%}
+        {{ logo | image_url: width: 600 | image_tag: class: 'jl-about__sign-logo', loading: 'lazy', alt: shop.name, widths: '300, 600', sizes: '300px' }}
+      {%- endif -%}
+      <ul class="jl-list jl-about__claims" role="list">
+        {%- assign claims = section.settings.claims | split: '|' -%}
+        {%- for claim in claims -%}
+          <li>{{ claim | strip }}</li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+</div>
+
+{% stylesheet %}
+  .jl-about__hero {
+    position: relative;
+    background: var(--jl-navy);
+    color: var(--jl-white);
+  }
+
+  .jl-about__hero-media {
+    position: relative;
+  }
+
+  .jl-about__hero-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1092 / 752;
+    object-fit: cover;
+    object-position: 50% 35%;
+  }
+
+  .jl-about__hero-shade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 60%;
+    background: linear-gradient(180deg, rgba(11, 26, 46, 0) 0%, rgba(11, 26, 46, 0.7) 55%, var(--jl-navy) 100%);
+  }
+
+  .jl-about__hero-inner {
+    position: relative;
+    margin-top: -4rem;
+    padding-bottom: 4.8rem;
+  }
+
+  .jl-about__crumbs,
+  .jl-about__crumbs a {
+    color: #b7c1ce;
+  }
+
+  .jl-about__crumbs [aria-current] {
+    color: var(--jl-white);
+  }
+
+  .jl-about__title {
+    margin-top: 0.4rem;
+    font-size: 5.8rem;
+    line-height: 0.86;
+    color: var(--jl-white);
+  }
+
+  .jl-about__outline {
+    color: transparent;
+    -webkit-text-stroke: 1.4px currentColor;
+  }
+
+  .jl-about__title .jl-about__outline {
+    -webkit-text-stroke-color: var(--jl-white);
+  }
+
+  .jl-about__intro {
+    padding-top: 5.6rem;
+    padding-bottom: 5.6rem;
+  }
+
+  .jl-about__logo {
+    display: block;
+    width: auto;
+    height: 4rem;
+    margin-bottom: 2.4rem;
+  }
+
+  .jl-about__lead {
+    margin: 0;
+    font-size: 2.3rem;
+    font-weight: 500;
+    line-height: 1.42;
+    letter-spacing: -0.005em;
+  }
+
+  .jl-about__split {
+    background: var(--jl-mist);
+  }
+
+  .jl-about__split-media {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .jl-about__split-img {
+    display: block;
+    width: 100%;
+    height: 44rem;
+    object-fit: cover;
+    object-position: 50% 25%;
+  }
+
+  .jl-about__split-shade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 45%;
+    background: linear-gradient(180deg, rgba(236, 237, 239, 0) 0%, rgba(236, 237, 239, 0.75) 60%, var(--jl-mist) 100%);
+  }
+
+  .jl-about__split-copy {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-top: -2rem;
+    padding: 0 1.6rem 5.2rem;
+    font-size: 1.7rem;
+    line-height: 1.65;
+    color: var(--jl-text);
+  }
+
+  .jl-about__rule {
+    display: block;
+    width: 5.2rem;
+    height: 3px;
+    background: var(--jl-navy);
+  }
+
+  .jl-about__rte p {
+    margin: 0 0 2rem;
+  }
+
+  .jl-about__rte p:last-child {
+    margin-bottom: 0;
+  }
+
+  .jl-about__details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  .jl-about__detail {
+    display: block;
+    width: 100%;
+    height: 15rem;
+    object-fit: cover;
+  }
+
+  .jl-about__mission {
+    background: var(--jl-navy);
+    color: var(--jl-white);
+  }
+
+  .jl-about__mission .jl-wrap {
+    padding-top: 7.2rem;
+    padding-bottom: 7.2rem;
+  }
+
+  .jl-about__mission-text {
+    margin: 0;
+    font-family: var(--jl-font-cn);
+    font-size: 4.2rem;
+    font-weight: 800;
+    line-height: 0.98;
+    text-transform: uppercase;
+  }
+
+  .jl-about__mission-text .jl-about__outline {
+    -webkit-text-stroke: 1.2px var(--jl-white);
+  }
+
+  .jl-about__sign {
+    background: var(--jl-mist);
+  }
+
+  .jl-about__sign-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.8rem;
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+    text-align: center;
+  }
+
+  .jl-about__sign-logo {
+    display: block;
+    width: auto;
+    height: 4.8rem;
+    mix-blend-mode: multiply;
+  }
+
+  .jl-about__claims {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    font-family: var(--jl-font-cn);
+    font-size: 2.4rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  @media screen and (min-width: 750px) {
+    .jl-about__hero {
+      height: 72rem;
+      overflow: hidden;
+    }
+
+    .jl-about__hero-media {
+      position: absolute;
+      inset: 0;
+    }
+
+    .jl-about__hero-img {
+      height: 100%;
+      aspect-ratio: auto;
+    }
+
+    .jl-about__hero-shade {
+      inset: 0;
+      height: auto;
+      background:
+        linear-gradient(90deg, rgba(11, 26, 46, 0.94) 0%, rgba(11, 26, 46, 0.78) 38%, rgba(11, 26, 46, 0.1) 72%),
+        linear-gradient(0deg, rgba(11, 26, 46, 0.6) 0%, rgba(11, 26, 46, 0) 40%);
+    }
+
+    .jl-about__hero-inner {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      height: 100%;
+      margin-top: 0;
+      padding-bottom: 8rem;
+    }
+
+    .jl-about__crumbs {
+      margin-bottom: 1.4rem;
+    }
+
+    .jl-about__title {
+      font-size: clamp(8rem, 8.9vw, 12.8rem);
+      line-height: 0.84;
+      letter-spacing: -0.005em;
+    }
+
+    .jl-about__title .jl-about__outline {
+      -webkit-text-stroke-width: 2px;
+    }
+
+    .jl-about__intro {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 6.4rem;
+      align-items: start;
+      padding-top: 12rem;
+      padding-bottom: 12rem;
+    }
+
+    .jl-about__logo {
+      height: 6.4rem;
+      margin: 1rem 0 0;
+    }
+
+    .jl-about__lead {
+      font-size: clamp(2.8rem, 2.5vw, 3.6rem);
+      line-height: 1.35;
+    }
+
+    .jl-about__details {
+      gap: 4px;
+    }
+
+    .jl-about__detail {
+      height: clamp(24rem, 30vw, 44rem);
+    }
+
+    .jl-about__mission .jl-wrap {
+      padding-top: 13rem;
+      padding-bottom: 13rem;
+    }
+
+    .jl-about__mission-text {
+      max-width: 118rem;
+      margin: 0 auto;
+      font-size: clamp(5.2rem, 5.3vw, 7.6rem);
+      text-align: center;
+    }
+
+    .jl-about__mission-text .jl-about__outline {
+      -webkit-text-stroke-width: 1.5px;
+    }
+
+    .jl-about__sign-inner {
+      gap: 2.6rem;
+      padding-top: 10rem;
+      padding-bottom: 10rem;
+    }
+
+    .jl-about__sign-logo {
+      height: 7.2rem;
+    }
+
+    .jl-about__claims {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0;
+      font-size: clamp(2.2rem, 2.1vw, 3rem);
+    }
+
+    .jl-about__claims li {
+      padding: 0 2.8rem;
+    }
+
+    .jl-about__claims li + li {
+      border-left: 1px solid #c9cdd4;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .jl-about__split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 76rem;
+    }
+
+    .jl-about__split-img {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      object-position: 50% 30%;
+    }
+
+    .jl-about__split-shade {
+      inset: 0;
+      height: auto;
+      background: linear-gradient(270deg, var(--jl-mist) 0%, rgba(236, 237, 239, 0.75) 12%, rgba(236, 237, 239, 0) 38%);
+    }
+
+    .jl-about__split-copy {
+      justify-content: center;
+      gap: 2.8rem;
+      margin-top: 0;
+      padding: 9.6rem max(4rem, calc((100vw - 1280px) / 2 + 3.2rem)) 9.6rem 5.6rem;
+      font-size: 2rem;
+      line-height: 1.7;
+    }
+
+    .jl-about__rule {
+      width: 6.4rem;
+    }
+
+    .jl-about__rte p {
+      margin-bottom: 2.8rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "JL - About",
+  "tag": "div",
+  "class": "section jl-section",
+  "settings": [
+    { "type": "header", "content": "Hero" },
+    { "type": "image_picker", "id": "hero_image", "label": "Image" },
+    { "type": "text", "id": "hero_alt", "label": "Image alt text", "default": "Jetline pilots and crew in front of a jet" },
+    { "type": "textarea", "id": "title_solid", "label": "Title (solid)", "default": "Built for\naviation." },
+    { "type": "textarea", "id": "title_outline", "label": "Title (outlined)", "default": "Designed for\nperformance." },
+    { "type": "header", "content": "Intro" },
+    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Uses the theme logo if empty." },
+    { "type": "textarea", "id": "intro", "label": "Intro text" },
+    { "type": "header", "content": "Story" },
+    { "type": "image_picker", "id": "split_image", "label": "Image" },
+    { "type": "text", "id": "split_alt", "label": "Image alt text" },
+    { "type": "richtext", "id": "story", "label": "Text" },
+    { "type": "header", "content": "Detail strip" },
+    { "type": "image_picker", "id": "detail_1", "label": "Image 1" },
+    { "type": "image_picker", "id": "detail_2", "label": "Image 2" },
+    { "type": "image_picker", "id": "detail_3", "label": "Image 3" },
+    { "type": "header", "content": "Mission" },
+    { "type": "textarea", "id": "mission_solid", "label": "Mission (solid)" },
+    { "type": "text", "id": "mission_outline", "label": "Mission (outlined)" },
+    { "type": "header", "content": "Sign-off" },
+    { "type": "text", "id": "claims", "label": "Claims", "info": "Separate with |" }
+  ],
+  "presets": [{ "name": "JL - About" }]
+}
+{% endschema %}
