@@ -1,0 +1,672 @@
+{%- liquid
+  assign sort_by = search.sort_by | default: search.default_sort_by
+  assign related = section.settings.related | split: ','
+  assign terms = search.terms | escape
+-%}
+<script src="{{ 'jl-store.js' | asset_url }}" defer="defer"></script>
+
+<section class="jl jl-sr" id="JlSearch-{{ section.id }}">
+  <div class="jl-sr__hero">
+    <div class="jl-wrap jl-wrap--wide jl-sr__hero-inner">
+      <nav class="jl-crumbs jl-sr__crumbs" aria-label="Breadcrumb">
+        <a href="{{ routes.root_url }}">Home</a> / <span aria-current="page">Search</span>
+      </nav>
+      <div class="jl-sr__title-row">
+        <div class="jl-sr__title-wrap">
+          {%- if search.performed -%}
+            <p class="jl-sr__total">
+              {{- search.results_count }}
+              {% if search.results_count == 1 %}result{% else %}results{% endif %} for
+            </p>
+            <h1 class="jl-h1 jl-sr__title">“{{ terms }}”</h1>
+          {%- else -%}
+            <h1 class="jl-h1 jl-sr__title">{{ 'general.search.search' | t }}</h1>
+          {%- endif -%}
+        </div>
+        <form action="{{ routes.search_url }}" method="get" role="search" class="jl-sr__form">
+          {%- render 'jl-icon', name: 'search', class: 'jl-sr__form-icon' -%}
+          <label class="visually-hidden" for="JlSearchInput-{{ section.id }}">{{ 'general.search.search' | t }}</label>
+          <input
+            id="JlSearchInput-{{ section.id }}"
+            type="search"
+            name="q"
+            value="{{ terms }}"
+            placeholder="Search Jetline"
+            autocomplete="off"
+          >
+          <input type="hidden" name="options[prefix]" value="last">
+          <button type="submit" class="jl-sr__submit">
+            <span class="jl-sr__submit-text">Search</span>
+            <span class="jl-sr__submit-icon">{%- render 'jl-icon', name: 'search' -%}</span>
+          </button>
+        </form>
+      </div>
+      {%- if related.size > 0 -%}
+        <div class="jl-sr__related">
+          <span class="jl-sr__related-label">Related:</span>
+          <ul class="jl-list jl-sr__related-list jl-noscroll" role="list">
+            {%- for term in related -%}
+              {%- assign t = term | strip -%}
+              {%- if t != blank -%}
+                <li><a class="jl-chip jl-chip--light" href="{{ routes.search_url }}?q={{ t | url_encode }}">{{ t }}</a></li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if search.performed -%}
+    {%- paginate search.results by section.settings.per_page -%}
+      {%- liquid
+        assign product_count = 0
+        assign page_count = 0
+        for item in search.results
+          if item.object_type == 'product'
+            assign product_count = product_count | plus: 1
+          else
+            assign page_count = page_count | plus: 1
+          endif
+        endfor
+      -%}
+      <div class="jl-wrap jl-wrap--wide jl-sr__body">
+        {%- if search.results_count == 0 -%}
+          <div class="jl-sr__none">
+            <p class="jl-sr__none-title">No results for “{{ terms }}”</p>
+            <p>Check the spelling or try a broader term like “shirt” or “jacket”.</p>
+            {%- if related.size > 0 -%}
+              <ul class="jl-list jl-sr__none-chips" role="list">
+                {%- for term in related -%}
+                  {%- assign t = term | strip -%}
+                  {%- if t != blank -%}
+                    <li><a class="jl-chip jl-chip--light" href="{{ routes.search_url }}?q={{ t | url_encode }}">{{ t }}</a></li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </div>
+          {%- assign best = section.settings.best_sellers | default: collections.all -%}
+          <h2 class="jl-h2 jl-sr__best-title">{{ section.settings.best_heading }}</h2>
+          <ul class="jl-grid jl-grid--4 jl-list" role="list">
+            {%- for product in best.products limit: 4 -%}
+              <li>{%- render 'jl-product-card', card_product: product, sizes: '(min-width: 990px) 25vw, 50vw' -%}</li>
+            {%- endfor -%}
+          </ul>
+        {%- else -%}
+          <jl-tabs class="jl-sr__tabs-wrap">
+            <div class="jl-sr__tabs" role="tablist" aria-label="Result type">
+              <button type="button" role="tab" id="JlTabP-{{ section.id }}" aria-controls="JlPanelP-{{ section.id }}" aria-selected="true" class="jl-sr__tab">
+                Products <span>({{ product_count }})</span>
+              </button>
+              <button type="button" role="tab" id="JlTabG-{{ section.id }}" aria-controls="JlPanelG-{{ section.id }}" aria-selected="false" class="jl-sr__tab" tabindex="-1">
+                Pages &amp; guides <span>({{ page_count }})</span>
+              </button>
+            </div>
+
+            <div role="tabpanel" id="JlPanelP-{{ section.id }}" aria-labelledby="JlTabP-{{ section.id }}" class="jl-sr__panel">
+              <div class="jl-sr__tools">
+                <button
+                  type="button"
+                  class="jl-col__filters-btn"
+                  aria-expanded="false"
+                  aria-controls="JlFilters-{{ section.id }}"
+                  data-jl-filters-toggle
+                >
+                  {%- render 'jl-icon', name: 'layers' -%}
+                  <span data-jl-filters-label>Filters</span>
+                </button>
+                <div class="jl-select jl-sr__sort">
+                  <label class="visually-hidden" for="JlSort-{{ section.id }}">Sort by</label>
+                  <select id="JlSort-{{ section.id }}" data-jl-sort>
+                    {%- for option in search.sort_options -%}
+                      <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>
+                        {%- if forloop.first %}Sort: {% endif %}{{ option.name -}}
+                      </option>
+                    {%- endfor -%}
+                  </select>
+                  {%- render 'jl-icon', name: 'chevron-down' -%}
+                </div>
+              </div>
+              <div class="jl-sr__layout">
+                {%- capture clear_url -%}{{ routes.search_url }}?q={{ search.terms | url_encode }}&options%5Bprefix%5D=last{%- endcapture -%}
+                {%- render 'jl-filters',
+                  results: search,
+                  section_id: section.id,
+                  clear_url: clear_url,
+                  sort_by: sort_by,
+                  size_guide_url: section.settings.size_guide_url,
+                  heading: 'Refine'
+                -%}
+                <div>
+                  <p class="jl-sr__showing">
+                    <span>Showing <strong>{{ product_count }} {% if product_count == 1 %}product{% else %}products{% endif %}</strong> for “{{ terms }}”</span>
+                  </p>
+                  {%- if product_count == 0 -%}
+                    <div class="jl-col__empty">
+                      <p>No products match these filters</p>
+                      <a class="jl-btn" href="{{ clear_url }}">Clear filters</a>
+                    </div>
+                  {%- else -%}
+                    <ul class="jl-grid jl-list" role="list" data-jl-grid>
+                      {%- for item in search.results -%}
+                        {%- if item.object_type == 'product' -%}
+                          <li>
+                            {%- render 'jl-product-card',
+                              card_product: item,
+                              sizes: '(min-width: 990px) 26vw, (min-width: 750px) 33vw, 50vw',
+                              eager: forloop.first
+                            -%}
+                          </li>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </ul>
+                  {%- endif -%}
+                  {%- if paginate.next -%}
+                    <div class="jl-col__more">
+                      <a class="jl-btn jl-btn--outline" href="{{ paginate.next.url }}">Next page</a>
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
+            </div>
+
+            <div role="tabpanel" id="JlPanelG-{{ section.id }}" aria-labelledby="JlTabG-{{ section.id }}" class="jl-sr__panel" hidden>
+              {%- if page_count == 0 -%}
+                <p class="jl-sr__no-pages">No pages or guides match “{{ terms }}”.</p>
+              {%- else -%}
+                <ul class="jl-list jl-sr__pages" role="list">
+                  {%- for item in search.results -%}
+                    {%- if item.object_type != 'product' -%}
+                      <li>
+                        <a class="jl-sr__page" href="{{ item.url }}">
+                          <span class="jl-sr__page-type">{% if item.object_type == 'article' %}Guide{% else %}Page{% endif %}</span>
+                          <span class="jl-sr__page-title">{{ item.title }}</span>
+                          <span class="jl-sr__page-text">{{ item.content | strip_html | truncatewords: 22 }}</span>
+                          <span class="jl-sr__page-more">Read more →</span>
+                        </a>
+                      </li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </div>
+          </jl-tabs>
+        {%- endif -%}
+      </div>
+    {%- endpaginate -%}
+  {%- endif -%}
+</section>
+
+{% javascript %}
+  if (!customElements.get('jl-tabs')) {
+    customElements.define(
+      'jl-tabs',
+      class extends HTMLElement {
+        connectedCallback() {
+          this.tabs = Array.from(this.querySelectorAll('[role="tab"]'));
+          this.tabs.forEach((tab, index) => {
+            tab.addEventListener('click', () => this.select(index));
+            tab.addEventListener('keydown', (event) => {
+              if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+              const next = (index + (event.key === 'ArrowRight' ? 1 : -1) + this.tabs.length) % this.tabs.length;
+              this.select(next);
+              this.tabs[next].focus();
+            });
+          });
+        }
+
+        select(index) {
+          this.tabs.forEach((tab, i) => {
+            const on = i === index;
+            tab.setAttribute('aria-selected', String(on));
+            tab.tabIndex = on ? 0 : -1;
+            const panel = document.getElementById(tab.getAttribute('aria-controls'));
+            if (panel) panel.hidden = !on;
+          });
+        }
+      }
+    );
+  }
+{% endjavascript %}
+
+{% stylesheet %}
+  .jl-sr {
+    padding-bottom: 4.4rem;
+  }
+
+  .jl-sr__hero {
+    background: var(--jl-paper);
+  }
+
+  .jl-sr__hero-inner {
+    padding-top: 1.8rem;
+    padding-bottom: 2.2rem;
+  }
+
+  .jl-sr__crumbs {
+    display: none;
+  }
+
+  .jl-sr__title-row {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 2rem;
+  }
+
+  .jl-sr__total {
+    margin: 0 0 0.6rem;
+    font-family: var(--jl-font-cn);
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--jl-muted);
+  }
+
+  .jl-sr__title {
+    font-size: 5rem;
+    line-height: 0.88;
+    overflow-wrap: anywhere;
+  }
+
+  .jl-sr__form {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 5rem;
+    padding: 0 0.6rem 0 1.4rem;
+    border: 1px solid #c9cdd4;
+    border-radius: 999px;
+    background: var(--jl-white);
+  }
+
+  .jl-sr__form:focus-within {
+    border-color: var(--jl-navy);
+  }
+
+  .jl-sr__form-icon {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .jl-sr__form input[type='search'] {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--jl-ink);
+    font: 1.6rem var(--jl-font-body);
+  }
+
+  .jl-sr__submit {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 4rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--jl-navy);
+    color: var(--jl-white);
+    font-family: var(--jl-font-cn);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .jl-sr__submit-text {
+    display: none;
+  }
+
+  .jl-sr__submit-icon .jl-icon {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+
+  .jl-sr__related {
+    display: none;
+  }
+
+  .jl-sr__body {
+    padding-top: 0.6rem;
+  }
+
+  .jl-sr__tabs {
+    display: flex;
+    gap: 2.6rem;
+    border-bottom: 1px solid #e1e3e7;
+  }
+
+  .jl-sr__tab {
+    min-height: 5.2rem;
+    padding: 0;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: none;
+    color: #a3aab5;
+    font-family: var(--jl-font-cn);
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .jl-sr__tab span {
+    font-weight: 600;
+  }
+
+  .jl-sr__tab[aria-selected='true'] {
+    border-bottom-color: var(--jl-navy);
+    color: var(--jl-ink);
+  }
+
+  .jl-sr__tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    padding: 1.6rem 0 1.8rem;
+  }
+
+  .jl-sr__sort select {
+    font-size: 1.5rem;
+  }
+
+  .jl-sr__showing {
+    display: none;
+    margin: 0;
+    font-size: 1.5rem;
+    color: var(--jl-muted);
+  }
+
+  .jl-sr__showing strong {
+    color: var(--jl-ink);
+  }
+
+  .jl-sr .jl-grid {
+    gap: 2.6rem 1rem;
+  }
+
+  .jl-sr__none {
+    margin-top: 2rem;
+    padding: 2.6rem 1.8rem;
+    border-radius: 8px;
+    background: var(--jl-paper);
+    text-align: center;
+    font-size: 1.4rem;
+    color: #4a5462;
+  }
+
+  .jl-sr__none-title {
+    margin: 0 0 0.6rem;
+    font-family: var(--jl-font-cn);
+    font-size: 2.8rem;
+    font-weight: 800;
+    line-height: 0.95;
+    text-transform: uppercase;
+    color: var(--jl-ink);
+  }
+
+  .jl-sr__none-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-top: 1.6rem;
+  }
+
+  .jl-sr__best-title {
+    margin: 3.4rem 0 1.6rem;
+    font-size: 3.8rem;
+    line-height: 0.9;
+  }
+
+  .jl-sr__no-pages {
+    padding: 3rem 0;
+    text-align: center;
+    color: var(--jl-muted);
+  }
+
+  .jl-sr__pages {
+    display: grid;
+    gap: 1.2rem;
+    padding-top: 2rem;
+  }
+
+  .jl .jl-sr__page {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-height: 17rem;
+    padding: 2.2rem;
+    border-radius: 8px;
+    background: var(--jl-paper);
+  }
+
+  .jl-sr__page-type {
+    font-family: var(--jl-font-cn);
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--jl-muted);
+  }
+
+  .jl-sr__page-title {
+    font-family: var(--jl-font-cn);
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .jl-sr__page-text {
+    font-size: 1.5rem;
+    line-height: 1.55;
+    color: #4a5462;
+  }
+
+  .jl-sr__page-more {
+    margin-top: auto;
+    font-family: var(--jl-font-cn);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  @media screen and (min-width: 750px) {
+    .jl-sr__hero-inner {
+      padding-top: 1.8rem;
+      padding-bottom: 4rem;
+    }
+
+    .jl-sr__crumbs {
+      display: block;
+    }
+
+    .jl-sr__title-row {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 4rem;
+      margin-top: 0.4rem;
+    }
+
+    .jl-sr__title-wrap {
+      min-width: 0;
+    }
+
+    .jl-sr__total {
+      margin-bottom: 0.8rem;
+      font-size: 1.6rem;
+    }
+
+    .jl-sr__title {
+      font-size: clamp(6rem, 6vw, 8.4rem);
+      line-height: 0.86;
+    }
+
+    .jl-sr__form {
+      flex: 0 1 52rem;
+      height: 6rem;
+      gap: 1.2rem;
+      padding: 0 0.8rem 0 2rem;
+    }
+
+    .jl-sr__form input[type='search'] {
+      font-size: 1.7rem;
+    }
+
+    .jl-sr__submit {
+      width: auto;
+      height: 4.6rem;
+      padding: 0 2.4rem;
+    }
+
+    .jl-sr__submit-text {
+      display: inline;
+    }
+
+    .jl-sr__submit-icon {
+      display: none;
+    }
+
+    .jl-sr__related {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 2.4rem;
+    }
+
+    .jl-sr__related-label {
+      flex: none;
+      font-family: var(--jl-font-cn);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--jl-muted);
+    }
+
+    .jl-sr__related-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .jl-sr__body {
+      padding-top: 2.6rem;
+    }
+
+    .jl-sr__tabs {
+      gap: 3.6rem;
+    }
+
+    .jl-sr__tab {
+      font-size: 1.8rem;
+    }
+
+    .jl-sr .jl-grid {
+      gap: 4rem 2rem;
+    }
+
+    .jl-sr__none {
+      margin-top: 3.6rem;
+      padding: 5.6rem 4rem;
+      border-radius: 10px;
+      font-size: 1.6rem;
+    }
+
+    .jl-sr__none-title {
+      font-size: 4.4rem;
+    }
+
+    .jl-sr__best-title {
+      margin: 5.6rem 0 2.2rem;
+      font-size: 4.4rem;
+    }
+
+    .jl-sr__pages {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem;
+      padding-top: 3rem;
+    }
+
+    .jl .jl-sr__page {
+      padding: 2.6rem;
+    }
+
+    .jl-sr__page-title {
+      font-size: 2.8rem;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .jl-sr {
+      padding-bottom: 9.6rem;
+    }
+
+    /* Sort sits on the right of the 'Showing N products' row */
+    .jl-sr__tools {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-start;
+      height: 0;
+      padding: 0;
+      overflow: visible;
+    }
+
+    .jl-sr__sort {
+      width: 23rem;
+      margin-top: 3rem;
+    }
+
+    .jl-sr__sort select {
+      font-size: 1.6rem;
+    }
+
+    .jl-sr__layout {
+      display: grid;
+      grid-template-columns: 27rem minmax(0, 1fr);
+      gap: 4.8rem;
+      padding-top: 3rem;
+      align-items: start;
+    }
+
+    .jl-sr__showing {
+      display: flex;
+      align-items: center;
+      min-height: 5rem;
+      margin-bottom: 2.4rem;
+      padding-right: 25rem;
+    }
+
+    .jl-sr__layout .jl-filters {
+      position: relative;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "JL - Search results",
+  "tag": "div",
+  "class": "section jl-section",
+  "settings": [
+    { "type": "text", "id": "related", "label": "Related searches", "info": "Comma separated.", "default": "pilot shirt, long sleeve, epaulettes, flight jacket" },
+    { "type": "range", "id": "per_page", "label": "Results per page", "min": 12, "max": 48, "step": 4, "default": 24 },
+    { "type": "url", "id": "size_guide_url", "label": "Size guide link" },
+    { "type": "collection", "id": "best_sellers", "label": "No results: best sellers collection", "info": "Uses all products if empty." },
+    { "type": "text", "id": "best_heading", "label": "No results: heading", "default": "Best sellers" }
+  ]
+}
+{% endschema %}
