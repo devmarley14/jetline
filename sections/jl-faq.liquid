@@ -1,0 +1,184 @@
+<section class="jl jl-faq">
+  <div class="jl-wrap jl-faq__inner">
+    <div class="jl-faq__head">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="jl-eyebrow jl-eyebrow--home">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2 class="jl-h2">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p class="jl-faq__text">{{ section.settings.text }}</p>
+      {%- endif -%}
+    </div>
+    <div class="jl-faq__list">
+      {%- for block in section.blocks -%}
+        <details class="jl-faq__item" {% if forloop.first and section.settings.open_first %}open{% endif %} {{ block.shopify_attributes }}>
+          <summary class="jl-faq__q">
+            <span>{{ block.settings.question }}</span>
+            <span class="jl-faq__toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="jl-faq__a">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .jl-faq {
+    background: var(--jl-white);
+    border-top: 1px solid var(--jl-line);
+  }
+
+  .jl-faq__inner {
+    display: grid;
+    gap: 2.4rem;
+    padding-top: 5.6rem;
+    padding-bottom: 5.6rem;
+  }
+
+  .jl-faq__head .jl-eyebrow {
+    margin-bottom: 0.8rem;
+  }
+
+  .jl-faq__head .jl-h2 {
+    font-size: clamp(4.2rem, 11vw, 6rem);
+    line-height: 0.92;
+  }
+
+  .jl-faq__text {
+    margin: 1.4rem 0 0;
+    max-width: 36rem;
+    font-size: 1.5rem;
+    line-height: 1.6;
+    color: #4a5462;
+  }
+
+  .jl-faq__list {
+    border-top: 1.5px solid var(--jl-navy);
+  }
+
+  .jl-faq__item {
+    border-bottom: 1px solid #e1e3e7;
+  }
+
+  .jl-faq__q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.6rem;
+    min-height: 6.4rem;
+    padding: 1.4rem 0;
+    font-family: var(--jl-font-cn);
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1.05;
+    text-transform: uppercase;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .jl-faq__q::-webkit-details-marker {
+    display: none;
+  }
+
+  .jl-faq__toggle {
+    position: relative;
+    flex: none;
+    width: 3.6rem;
+    height: 3.6rem;
+    border: 1px solid #c9cdd4;
+    border-radius: 50%;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .jl-faq__toggle::before,
+  .jl-faq__toggle::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1.2rem;
+    height: 1.5px;
+    background: currentColor;
+    transform: translate(-50%, -50%);
+    transition: transform 0.25s;
+  }
+
+  .jl-faq__toggle::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  .jl-faq__item[open] .jl-faq__toggle {
+    border-color: var(--jl-navy);
+    background: var(--jl-navy);
+    color: var(--jl-white);
+  }
+
+  .jl-faq__item[open] .jl-faq__toggle::after {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  .jl-faq__a {
+    padding: 0 5.2rem 2.2rem 0;
+    font-size: 1.5rem;
+    line-height: 1.65;
+    color: var(--jl-text);
+  }
+
+  .jl-faq__a p {
+    margin: 0 0 1rem;
+  }
+
+  .jl-faq__a p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media screen and (min-width: 990px) {
+    .jl-faq__inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+      gap: 6.4rem;
+      padding-top: 9.6rem;
+      padding-bottom: 9.6rem;
+      align-items: start;
+    }
+
+    .jl-faq__head {
+      position: sticky;
+      top: 2.4rem;
+    }
+
+    .jl-faq__q {
+      min-height: 7.6rem;
+      font-size: 2.8rem;
+    }
+
+    .jl-faq__a {
+      font-size: 1.6rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "JL - FAQ",
+  "tag": "div",
+  "class": "section jl-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Quick help" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Frequently asked questions" },
+    { "type": "text", "id": "text", "label": "Text" },
+    { "type": "checkbox", "id": "open_first", "label": "Open the first question", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Question" },
+        { "type": "richtext", "id": "answer", "label": "Answer" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "JL - FAQ", "blocks": [{ "type": "faq" }, { "type": "faq" }, { "type": "faq" }] }]
+}
+{% endschema %}

@@ -1,25 +1,149 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
-    "main": {
-      "type": "main-page",
+    "contact": {
+      "type": "jl-contact",
       "settings": {
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
+        "image": "shopify://shop_images/Gemini_Generated_Image_8lx4sq8lx4sq8lx4.jpg",
+        "image_alt": "Jetline pilots and a flight attendant in front of a jet",
+        "eyebrow": "Contact",
+        "heading": "Let's talk.",
+        "heading_outline": "We're on it.",
+        "text": "Questions about sizing, an order or uniforms for your crew? Reach us however you prefer.",
+        "hours_label": "Hours",
+        "hours": "<p>Monday – Friday<br/>9:00 AM – 5:00 PM</p>",
+        "form_title": "Send us a message",
+        "form_intro": "Fill in the form and our crew will get back to you.",
+        "topics_label": "How can we help?",
+        "topics": "Sizing, My order, Corporate uniforms, Other",
+        "message_placeholder": "Tell us more. If it is about an order, include the order number.",
+        "button_label": "Send message",
+        "form_fine": "We reply by email.",
+        "success_text": "Thanks for reaching out. Our crew will get back to you soon."
+      },
+      "blocks": {
+        "channel_1": {
+          "type": "channel",
+          "settings": {
+            "icon": "chat",
+            "dark": true,
+            "label": "Email",
+            "use_shop_email": true,
+            "value": "",
+            "text": "<p>Orders, sizing and corporate programs.</p>",
+            "link_label": "Send an email",
+            "link": ""
+          }
+        },
+        "channel_2": {
+          "type": "channel",
+          "settings": {
+            "icon": "pin",
+            "dark": false,
+            "label": "Headquarters",
+            "use_shop_email": false,
+            "value": "Miami, Florida",
+            "text": "<p>West Building · 6355 NW 36th Street, Suite 506<br/>Miami, Florida 33166</p>",
+            "link_label": "Get directions",
+            "link": "https://www.google.com/maps/search/?api=1&query=Jetline%20Apparel%206355%20NW%2036th%20Street%20Suite%20506%20Miami%20FL%2033166"
+          }
+        },
+        "channel_3": {
+          "type": "channel",
+          "settings": {
+            "icon": "store",
+            "dark": false,
+            "label": "Showroom",
+            "use_shop_email": false,
+            "value": "Pan Am Building",
+            "text": "<p>5000 NW 36th Street<br/>Miami, Florida 33166</p>",
+            "link_label": "Get directions",
+            "link": "https://www.google.com/maps/search/?api=1&query=Pan%20Am%20Building%205000%20NW%2036th%20Street%20Miami%20FL%2033166"
+          }
+        }
+      },
+      "block_order": [
+        "channel_1",
+        "channel_2",
+        "channel_3"
+      ]
     },
-    "form": {
-      "type": "contact-form",
+    "faq": {
+      "type": "jl-faq",
       "settings": {
-        "heading": "",
-        "heading_size": "h1",
-        "color_scheme": "scheme-1",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "eyebrow": "Quick help",
+        "heading": "Frequently asked questions",
+        "text": "Can’t find your answer? Send us a message and our crew will help.",
+        "open_first": true
+      },
+      "blocks": {
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you offer free shipping?",
+            "answer": "<p>Yes. Shipping is free on orders over $150.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "What size should I order?",
+            "answer": "<p>Check the size guide on each product. If you are between sizes, send us your measurements and we will recommend the right fit.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I try the range in person?",
+            "answer": "<p>Yes. Visit our headquarters or the Pan Am showroom in Miami, Monday – Friday, 9:00 AM – 5:00 PM.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you make uniforms for airlines and flight schools?",
+            "answer": "<p>Yes. Choose “Corporate uniforms” in the form, tell us about your crew and we will prepare a proposal.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I track my order?",
+            "answer": "<p>Once your order ships you will receive an email with the tracking link.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5"
+      ]
+    },
+    "crew": {
+      "type": "jl-help-cta",
+      "settings": {
+        "image": "shopify://shop_images/Gemini_Generated_Image_62ea9d62ea9d62ea.jpg",
+        "heading": "Uniforms for your whole crew?",
+        "heading_outline": "We make them.",
+        "text": "Corporate programs for airlines, charters and flight schools.",
+        "button_label": "Corporate uniforms",
+        "button_link": "shopify://collections/all"
       }
     }
   },
   "order": [
-    "main",
-    "form"
+    "contact",
+    "faq",
+    "crew"
   ]
 }
