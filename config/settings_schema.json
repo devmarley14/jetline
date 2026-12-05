@@ -223,6 +223,30 @@
         "default": "<strong>In stock</strong> and ready to ship"
       },
       {
+        "type": "text",
+        "id": "jl_t_next",
+        "label": "Next image (screen readers)",
+        "default": "Next image"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_prev",
+        "label": "Previous image (screen readers)",
+        "default": "Previous image"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_close",
+        "label": "Close button (screen readers)",
+        "default": "Close"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_zoom",
+        "label": "Gallery: zoom button (screen readers)",
+        "default": "Open image gallery"
+      },
+      {
         "type": "header",
         "content": "Collection & filters"
       },

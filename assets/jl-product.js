@@ -9,6 +9,13 @@ if (!customElements.get('jl-gallery')) {
       this.nextButton = this.querySelector('[data-jl-next]');
       this.label = this.querySelector('[data-jl-label]');
       this.zoom = this.querySelector('[data-jl-zoom]');
+      this.zoom?.addEventListener('click', () => this.openLightbox(this.current));
+      this.slides.forEach((slide, i) => {
+        const img = slide.querySelector('img');
+        if (!img) return;
+        img.style.cursor = 'zoom-in';
+        img.addEventListener('click', () => this.openLightbox(i));
+      });
 
       this.prevButton?.addEventListener('click', () => this.goTo(this.current - 1));
       this.nextButton?.addEventListener('click', () => this.goTo(this.current + 1));
@@ -36,6 +43,82 @@ if (!customElements.get('jl-gallery')) {
       this.setCurrent(target);
     }
 
+    // Full-screen gallery popup with every product image (no navigation away from the page).
+    openLightbox(start = 0) {
+      const L = Object.assign({ close: 'Close', prev: 'Previous image', next: 'Next image', zoom: 'Image gallery' }, window.jlStrings || {});
+      const images = this.slides
+        .map((slide) => ({ src: slide.dataset.full, alt: slide.querySelector('img')?.alt || '' }))
+        .filter((img) => img.src);
+      if (!images.length) return;
+      const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+      const lb = document.createElement('dialog');
+      lb.className = 'jl jl-lb';
+      lb.setAttribute('aria-label', L.zoom);
+      lb.innerHTML = `
+        <div class="jl-lb__top">
+          <span class="jl-lb__counter" aria-live="polite" data-lb-counter></span>
+          <button type="button" class="jl-lb__close" data-lb-close aria-label="${esc(L.close)}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="jl-lb__stage">
+          <button type="button" class="jl-lb__nav jl-lb__nav--prev" data-lb-prev aria-label="${esc(L.prev)}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <ul class="jl-lb__track jl-track" data-lb-track>
+            ${images.map((img) => `<li class="jl-lb__slide"><img src="${esc(img.src)}" alt="${esc(img.alt)}" loading="lazy" class="jl-lb__img"></li>`).join('')}
+          </ul>
+          <button type="button" class="jl-lb__nav jl-lb__nav--next" data-lb-next aria-label="${esc(L.next)}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        ${images.length > 1 ? `<div class="jl-lb__thumbs jl-noscroll">${images.map((img, i) => `<button type="button" class="jl-lb__thumb" data-lb-thumb="${i}" aria-label="${i + 1} / ${images.length}"><img src="${esc(img.src.replace(/width=\d+/, 'width=200'))}" alt=""></button>`).join('')}</div>` : ''}`;
+      document.body.appendChild(lb);
+
+      const track = lb.querySelector('[data-lb-track]');
+      const counter = lb.querySelector('[data-lb-counter]');
+      const thumbs = Array.from(lb.querySelectorAll('[data-lb-thumb]'));
+      const prev = lb.querySelector('[data-lb-prev]');
+      const next = lb.querySelector('[data-lb-next]');
+      let index = start;
+      const pad = (n) => String(n).padStart(2, '0');
+      const update = (i) => {
+        index = Math.min(images.length - 1, Math.max(0, i));
+        counter.textContent = `${pad(index + 1)} / ${pad(images.length)}`;
+        prev.disabled = index === 0;
+        next.disabled = index === images.length - 1;
+        thumbs.forEach((t, n) => {
+          t.setAttribute('aria-current', String(n === index));
+          if (n === index) t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        });
+      };
+      const go = (i, smooth = true) => {
+        update(i);
+        track.scrollTo({ left: index * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+      };
+      track.addEventListener('scroll', () => {
+        cancelAnimationFrame(lb._raf);
+        lb._raf = requestAnimationFrame(() => update(Math.round(track.scrollLeft / (track.clientWidth || 1))));
+      }, { passive: true });
+      lb.addEventListener('click', (e) => {
+        if (e.target.closest('[data-lb-close]')) lb.close();
+        else if (e.target.closest('[data-lb-prev]')) go(index - 1);
+        else if (e.target.closest('[data-lb-next]')) go(index + 1);
+        else if (e.target.closest('[data-lb-thumb]')) go(Number(e.target.closest('[data-lb-thumb]').dataset.lbThumb));
+      });
+      lb.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); }
+      });
+      lb.addEventListener('close', () => {
+        this.goTo(index);
+        lb.remove();
+        this.zoom?.focus();
+      });
+      lb.showModal();
+      requestAnimationFrame(() => go(start, false));
+    }
+
     goToMedia(mediaId) {
       const index = this.slides.findIndex((slide) => slide.dataset.mediaId === String(mediaId));
       if (index > -1) this.goTo(index);
@@ -51,7 +134,6 @@ if (!customElements.get('jl-gallery')) {
       const total = this.slides.length;
       const pad = (n) => String(n).padStart(2, '0');
       if (this.label) this.label.textContent = `${pad(index + 1)} / ${pad(total)}`;
-      if (this.zoom && this.slides[index]?.dataset.full) this.zoom.href = this.slides[index].dataset.full;
       if (this.prevButton) this.prevButton.disabled = index === 0;
       if (this.nextButton) this.nextButton.disabled = index === total - 1;
       this.thumbs.forEach((thumb, i) => {

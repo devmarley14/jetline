@@ -61,16 +61,9 @@
           <span class="jl-pdp__badge">{{ section.settings.badge }}</span>
         {%- endif -%}
         {%- if media_count > 0 -%}
-          <a
-            class="jl-pdp__zoom"
-            data-jl-zoom
-            href="{{ product.media.first.preview_image | image_url: width: 2400 }}"
-            target="_blank"
-            rel="noopener"
-            aria-label="Zoom image (opens in a new tab)"
-          >
+          <button type="button" class="jl-pdp__zoom" data-jl-zoom aria-haspopup="dialog" aria-label="{{ settings.jl_t_zoom }}">
             {%- render 'jl-icon', name: 'zoom' -%}
-          </a>
+          </button>
         {%- endif -%}
         {%- if media_count > 1 -%}
           <span class="jl-pdp__counter" data-jl-label aria-hidden="true"></span>

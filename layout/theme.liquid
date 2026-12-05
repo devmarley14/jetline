@@ -451,7 +451,11 @@
         showing: {{ settings.jl_t_showing | json }},
         resultsFor: {{ settings.jl_t_results_for | json }},
         resultFor: {{ settings.jl_t_result_for | json }},
-        noResults: {{ settings.jl_t_no_results | json }}
+        noResults: {{ settings.jl_t_no_results | json }},
+        zoom: {{ settings.jl_t_zoom | json }},
+        close: {{ settings.jl_t_close | json }},
+        prev: {{ settings.jl_t_prev | json }},
+        next: {{ settings.jl_t_next | json }}
       };
     </script>
     <script src="{{ 'jl-quick-add.js' | asset_url }}" defer="defer"></script>
