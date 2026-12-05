@@ -15,7 +15,7 @@
       "block_order": [],
       "settings": {
         "image": "shopify://shop_images/Gemini_Generated_Image_8lx4sq8lx4sq8lx4.jpg",
-        "mobile_image": "shopify://shop_images/Gemini_Generated_Image_el4znwel4znwel4z.jpg",
+        "mobile_image": "",
         "image_position": "center 25%",
         "background": "#F1F2F4",
         "eyebrow": "Performance aviation apparel",
@@ -26,7 +26,8 @@
         "button_link_1": "shopify://collections/all",
         "button_label_2": "Explore collection",
         "button_label_2_mobile": "Explore",
-        "button_link_2": "shopify://collections/all"
+        "button_link_2": "shopify://collections/all",
+        "text_mobile": "Apparel engineered for pilots, crew and aviation professionals."
       }
     },
     "categories": {
@@ -258,7 +259,7 @@
         "feature_1": {
           "type": "feature",
           "settings": {
-            "icon": "none",
+            "icon": "jet",
             "title": "Designed by pilots",
             "text": "For pilots, by pilots."
           }
@@ -266,7 +267,7 @@
         "feature_2": {
           "type": "feature",
           "settings": {
-            "icon": "none",
+            "icon": "truck",
             "title": "Fast shipping",
             "text": "Free shipping on orders $150+."
           }
@@ -274,7 +275,7 @@
         "feature_3": {
           "type": "feature",
           "settings": {
-            "icon": "none",
+            "icon": "support",
             "title": "Dedicated support",
             "text": "Our team is here to help you."
           }
@@ -282,7 +283,7 @@
         "feature_4": {
           "type": "feature",
           "settings": {
-            "icon": "none",
+            "icon": "lock",
             "title": "Secure payments",
             "text": "Safe & secure checkout experience."
           }

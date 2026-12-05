@@ -10,6 +10,31 @@
 
 <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
+{{ 'jl-cart-drawer.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'jl-cart-drawer.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  # Jetline redesign: free shipping progress (threshold in store currency)
+  assign jl_free_threshold = 15000
+  assign jl_left = jl_free_threshold | minus: cart.items_subtotal_price
+  assign jl_progress = cart.items_subtotal_price | times: 100 | divided_by: jl_free_threshold
+  if jl_progress > 100
+    assign jl_progress = 100
+  endif
+  assign jl_cart_ids = cart.items | map: 'product_id' | join: ','
+  assign jl_cart_ids = ',' | append: jl_cart_ids | append: ','
+  assign jl_upsell = nil
+  for candidate in collections.all.products limit: 12
+    assign jl_needle = ',' | append: candidate.id | append: ','
+    if candidate.available and jl_cart_ids contains jl_needle
+      continue
+    endif
+    if candidate.available
+      assign jl_upsell = candidate
+      break
+    endif
+  endfor
+-%}
 
 <style>
   .drawer {
@@ -27,23 +52,42 @@
       aria-label="{{ 'sections.cart.title' | t }}"
       tabindex="-1"
     >
+      <div class="drawer__header jl-cd__header">
+        <h2 class="drawer__heading jl-cd__heading">{{ 'sections.cart.title' | t }} ({{ cart.item_count }})</h2>
+        <button
+          class="drawer__close jl-cd__close"
+          type="button"
+          onclick="this.closest('cart-drawer').close()"
+          aria-label="{{ 'accessibility.close' | t }}"
+        >
+          <span class="svg-wrapper">
+            {{- 'icon-close.svg' | inline_asset_content -}}
+          </span>
+        </button>
+      </div>
+      {%- if cart != empty -%}
+        <div class="jl-cd__ship">
+          <div class="jl-cd__ship-msg">
+            {%- render 'jl-icon', name: 'truck' -%}
+            <strong>
+              {%- if jl_left > 0 -%}
+                You are {{ jl_left | money }} away from free shipping
+              {%- else -%}
+                You unlocked free shipping
+              {%- endif -%}
+            </strong>
+          </div>
+          <div class="jl-cd__ship-bar" aria-hidden="true"><span style="width: {{ jl_progress }}%;"></span></div>
+        </div>
+      {%- endif -%}
       {%- if cart == empty -%}
         <div class="drawer__inner-empty">
           <div class="cart-drawer__warnings center{% if settings.cart_drawer_collection != blank %} cart-drawer__warnings--has-collection{% endif %}">
             <div class="cart-drawer__empty-content">
-              <h2 class="cart__empty-text">{{ 'sections.cart.empty' | t }}</h2>
-              <button
-                class="drawer__close"
-                type="button"
-                onclick="this.closest('cart-drawer').close()"
-                aria-label="{{ 'accessibility.close' | t }}"
-              >
-                <span class="svg-wrapper">
-                  {{- 'icon-close.svg' | inline_asset_content -}}
-                </span>
-              </button>
-              <a href="{{ routes.all_products_collection_url }}" class="button">
-                {{ 'general.continue_shopping' | t }}
+              <h2 class="cart__empty-text jl-cd__empty-title">{{ 'sections.cart.empty' | t }}</h2>
+              <p class="jl-cd__empty-text">Find your next shirt for the flight deck.</p>
+              <a href="{{ routes.all_products_collection_url }}" class="button jl-cd__empty-btn">
+                Shop now
               </a>
 
               {%- if shop.customer_accounts_enabled and customer == null -%}
@@ -61,19 +105,6 @@
           {%- endif -%}
         </div>
       {%- endif -%}
-      <div class="drawer__header">
-        <h2 class="drawer__heading">{{ 'sections.cart.title' | t }}</h2>
-        <button
-          class="drawer__close"
-          type="button"
-          onclick="this.closest('cart-drawer').close()"
-          aria-label="{{ 'accessibility.close' | t }}"
-        >
-          <span class="svg-wrapper">
-            {{- 'icon-close.svg' | inline_asset_content -}}
-          </span>
-        </button>
-      </div>
       <cart-drawer-items
         view-event-payload="{{ cart | standard_event_data: 'view', context: 'dialog' | escape }}"
         view-event-trigger="manual"
@@ -178,10 +209,6 @@
                                 {{ item.final_price | money }}
                               </strong>
                             </div>
-                          {%- else -%}
-                            <div class="product-option">
-                              {{ item.original_price | money }}
-                            </div>
                           {%- endif -%}
 
                           {%- if item.product.has_only_default_variant == false
@@ -190,15 +217,10 @@
                           -%}
                             <dl>
                               {%- if item.product.has_only_default_variant == false -%}
-                                {%- for option in item.options_with_values -%}
-                                  <div class="product-option">
-                                    <dt>{{ option.name }}:</dt>
-                                    <dd>
-                                      {{ option.value -}}
-                                      {%- unless forloop.last %}, {% endunless %}
-                                    </dd>
-                                  </div>
-                                {%- endfor -%}
+                                <div class="product-option jl-cd__variant">
+                                  <dt class="visually-hidden">{{ item.product.options | join: ' / ' }}</dt>
+                                  <dd>{{ item.options_with_values | map: 'value' | join: ' · ' }}</dd>
+                                </div>
                               {%- endif -%}
 
                               {%- for property in item.properties -%}
@@ -370,9 +392,7 @@
                                     class="hidden"
                                   {% endif %}
                                 >
-                                  <span class="svg-wrapper">
-                                    {{- 'icon-remove.svg' | inline_asset_content -}}
-                                  </span>
+                                  <span class="jl-cd__remove">Remove</span>
                                 </button>
                               </cart-remove-button>
                             </div>
@@ -477,6 +497,28 @@
                     {%- endfor -%}
                   </tbody>
                 </table>
+                {%- if jl_upsell != nil -%}
+                  <div class="jl-cd__up">
+                    <p class="jl-cd__up-label">Pair it with</p>
+                    <div class="jl-cd__up-card">
+                      {%- if jl_upsell.featured_image != blank -%}
+                        {{ jl_upsell.featured_image | image_url: width: 160 | image_tag: class: 'jl-cd__up-img', loading: 'lazy', alt: '' }}
+                      {%- endif -%}
+                      <div class="jl-cd__up-copy">
+                        <a href="{{ jl_upsell.url }}" class="jl-cd__up-name">{{ jl_upsell.title }}</a>
+                        <div class="jl-cd__up-price">{{ jl_upsell.price | money }}</div>
+                      </div>
+                      <button
+                        type="button"
+                        class="jl-cd__up-add"
+                        data-jl-upsell="{{ jl_upsell.selected_or_first_available_variant.id }}"
+                        aria-label="Add {{ jl_upsell.title | escape }} to cart"
+                      >
+                        + Add
+                      </button>
+                    </div>
+                  </div>
+                {%- endif -%}
               </div>
             {%- endif -%}
             <p id="CartDrawer-LiveRegionText" class="visually-hidden" role="status"></p>
@@ -526,50 +568,17 @@
             {%- endif -%}
           </div>
 
-          <div class="totals" role="status">
-            <h2 class="totals__total">{{ 'sections.cart.estimated_total' | t }}</h2>
-            <p class="totals__total-value">{{ cart.total_price | money_with_currency }}</p>
+          <div class="totals jl-cd__row" role="status">
+            <h2 class="totals__total">Subtotal</h2>
+            <p class="totals__total-value">{{ cart.items_subtotal_price | money }}</p>
+          </div>
+          <div class="jl-cd__row jl-cd__row--muted">
+            <span>Shipping</span>
+            <span>
+              {%- if jl_left > 0 -%}Calculated at checkout{%- else -%}Free{%- endif -%}
+            </span>
           </div>
 
-          <small class="tax-note caption-large rte">
-            {%- if cart.duties_included and cart.taxes_included -%}
-              {%- if shop.shipping_policy.body == blank -%}
-                {{ 'sections.cart.duties_and_taxes_included_shipping_at_checkout_without_policy' | t }}
-              {%- else -%}
-                {{
-                  'sections.cart.duties_and_taxes_included_shipping_at_checkout_with_policy_html'
-                  | t: link: shop.shipping_policy.url
-                }}
-              {%- endif -%}
-            {%- elsif cart.duties_included == false and cart.taxes_included -%}
-              {%- if shop.shipping_policy.body == blank -%}
-                {{ 'sections.cart.taxes_included_shipping_at_checkout_without_policy' | t }}
-              {%- else -%}
-                {{
-                  'sections.cart.taxes_included_shipping_at_checkout_with_policy_html'
-                  | t: link: shop.shipping_policy.url
-                }}
-              {%- endif -%}
-            {%- elsif cart.duties_included and cart.taxes_included == false -%}
-              {%- if shop.shipping_policy.body == blank -%}
-                {{ 'sections.cart.duties_included_taxes_at_checkout_shipping_at_checkout_without_policy' | t }}
-              {%- else -%}
-                {{
-                  'sections.cart.duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html'
-                  | t: link: shop.shipping_policy.url
-                }}
-              {%- endif -%}
-            {%- elsif cart.duties_included == false and cart.taxes_included == false -%}
-              {%- if shop.shipping_policy.body == blank -%}
-                {{ 'sections.cart.taxes_at_checkout_shipping_at_checkout_without_policy' | t }}
-              {%- else -%}
-                {{
-                  'sections.cart.taxes_at_checkout_shipping_at_checkout_with_policy_html'
-                  | t: link: shop.shipping_policy.url
-                }}
-              {%- endif -%}
-            {%- endif -%}
-          </small>
         </div>
 
         <!-- CTAs -->
@@ -585,8 +594,16 @@
               disabled
             {% endif %}
           >
-            {{ 'sections.cart.checkout' | t }}
+            {{ 'sections.cart.checkout' | t }} · {{ cart.total_price | money }}
           </button>
+          <a href="{{ routes.cart_url }}" class="jl-cd__full">View full cart</a>
+          {%- if shop.enabled_payment_types.size > 0 -%}
+            <p class="jl-cd__pay">
+              {%- for type in shop.enabled_payment_types -%}
+                {{ type | replace: '_', ' ' | capitalize }}{% unless forloop.last %} · {% endunless %}
+              {%- endfor -%}
+            </p>
+          {%- endif -%}
         </div>
       </div>
     </div>

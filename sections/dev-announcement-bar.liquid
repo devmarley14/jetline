@@ -243,7 +243,7 @@
             {%- elsif section.blocks.first.settings.icon_image != blank -%}
               <span class="announcement-bar__icon" aria-hidden="true">{{ section.blocks.first.settings.icon_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}</span>
             {%- endif -%}
-            <span>{{ section.blocks.first.settings.text | escape }}</span>
+            <span>{{ section.blocks.first.settings.text | escape }}{% if section.blocks.first.settings.text_extra != blank %}<span class="jl-ann-extra"> · {{ section.blocks.first.settings.text_extra | escape }}</span>{% endif %}</span>
             {%- if section.blocks.first.settings.link != blank -%}
               {{- 'icon-arrow.svg' | inline_asset_content -}}
             {%- endif -%}
@@ -308,7 +308,7 @@
                       {%- elsif block.settings.icon_image != blank -%}
                         <span class="announcement-bar__icon" aria-hidden="true">{{ block.settings.icon_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}</span>
                       {%- endif -%}
-                      <span>{{ block.settings.text | escape }}</span>
+                      <span>{{ block.settings.text | escape }}{% if block.settings.text_extra != blank %}<span class="jl-ann-extra"> · {{ block.settings.text_extra | escape }}</span>{% endif %}</span>
                       {%- if block.settings.link != blank -%}
                         {{- 'icon-arrow.svg' | inline_asset_content -}}
                       {%- endif -%}
@@ -524,6 +524,12 @@
           "id": "text",
           "default": "t:sections.announcement-bar.blocks.announcement.settings.text.default",
           "label": "t:sections.announcement-bar.blocks.announcement.settings.text.label"
+        },
+        {
+          "type": "text",
+          "id": "text_extra",
+          "label": "Extra text (tablet and desktop)",
+          "info": "Shown after the text with a dot separator from 750px."
         },
         {
           "type": "textarea",

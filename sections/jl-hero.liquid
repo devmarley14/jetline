@@ -43,7 +43,10 @@
         <h1 class="jl-h1 jl-hero__title jl-in jl-d1">{{ section.settings.heading | newline_to_br }}</h1>
       {%- endif -%}
       {%- if section.settings.text != blank -%}
-        <p class="jl-hero__text jl-in jl-d2">{{ section.settings.text }}</p>
+        <p class="jl-hero__text jl-in jl-d2">
+          <span class="jl-hero__label--desktop">{{ section.settings.text }}</span>
+          <span class="jl-hero__label--mobile">{{ section.settings.text_mobile | default: section.settings.text }}</span>
+        </p>
       {%- endif -%}
       {%- if section.settings.button_label_1 != blank or section.settings.button_label_2 != blank -%}
         <div class="jl-hero__buttons jl-in jl-d3">
@@ -316,6 +319,7 @@
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Performance aviation apparel" },
     { "type": "textarea", "id": "heading", "label": "Heading", "default": "Built for\nthose who\nfly higher.", "info": "Line breaks apply on tablet and desktop." },
     { "type": "text", "id": "text", "label": "Text", "default": "Performance aviation apparel engineered for pilots, crew and aviation professionals around the world." },
+    { "type": "text", "id": "text_mobile", "label": "Text (mobile)", "default": "Apparel engineered for pilots, crew and aviation professionals." },
     { "type": "header", "content": "Buttons" },
     { "type": "text", "id": "button_label_1", "label": "Button 1 label", "default": "Shop pilot shirts" },
     { "type": "text", "id": "button_label_1_mobile", "label": "Button 1 label (mobile)", "default": "Shop now" },

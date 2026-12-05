@@ -25,6 +25,29 @@
         <div class="menu-drawer__navigation-container">
           <nav class="menu-drawer__navigation">
             <ul class="menu-drawer__menu has-submenu list-menu" role="list">
+              {%- if section.settings.nav_label_1 != blank -%}
+                {%- for i in (1..4) -%}
+                  {%- liquid
+                    assign nav_label_key = 'nav_label_' | append: i
+                    assign nav_link_key = 'nav_link_' | append: i
+                    assign nav_label = section.settings[nav_label_key]
+                    assign nav_url = section.settings[nav_link_key] | default: '#'
+                  -%}
+                  {%- if nav_label != blank -%}
+                    <li>
+                      <a
+                        href="{{ nav_url }}"
+                        class="menu-drawer__menu-item list-menu__item link link--text focus-inset jl-nav-item"
+                        {% if request.path == nav_url %}
+                          aria-current="page"
+                        {% endif %}
+                      >
+                        {{ nav_label | escape }}
+                      </a>
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- else -%}
               {%- for link in section.settings.menu.links -%}
                 <li>
                   {%- if link.links != blank -%}
@@ -137,6 +160,7 @@
                   {%- endif -%}
                 </li>
               {%- endfor -%}
+              {%- endif -%}
             </ul>
           </nav>
           <div class="menu-drawer__utility-links">

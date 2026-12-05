@@ -370,13 +370,41 @@ jl-hotspots {
 
   .announcement-bar-section .announcement-bar__message,
   .announcement-bar-section .announcement-bar__message * {
-    font-size: 1.2rem;
-    letter-spacing: 0.08em;
+    font-size: 1.3rem;
     white-space: nowrap;
+  }
+
+  .announcement-bar-section .jl-ann-extra {
+    display: none;
   }
 
   .announcement-bar-section .announcement-bar__message {
     overflow: hidden;
     text-overflow: ellipsis;
   }
+}
+
+/* Mobile menu per HomeMobile: big condensed rows with an arrow */
+.section-header .menu-drawer__menu > li > .jl-nav-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.4rem 2rem;
+  border-bottom: 1px solid #eeeff2;
+  font-family: var(--jl-font-cn);
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--jl-ink);
+  background: none;
+}
+
+.section-header .menu-drawer__menu > li:last-child > .jl-nav-item {
+  border-bottom: 0;
+}
+
+.section-header .menu-drawer__menu > li > .jl-nav-item::after {
+  content: '→';
+  font-size: 2rem;
 }

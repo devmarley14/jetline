@@ -34,12 +34,6 @@
     background: var(--jl-paper);
   }
 
-  .jl-feat--outline {
-    background: var(--jl-white);
-    border-top: 1px solid var(--jl-line);
-    border-bottom: 1px solid var(--jl-line);
-  }
-
   .jl-feat__grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -110,22 +104,40 @@
     color: #b7c1ce;
   }
 
-  /* Text strip: only on the desktop artboard, not in HomeMobile */
+  /* Services strip (style: outline): grey band, navy icon circles */
   .jl-feat--outline {
-    display: none;
+    background: var(--jl-mist);
   }
 
   .jl-feat--outline .jl-feat__grid {
-    gap: 2.4rem;
+    gap: 2.2rem 1.4rem;
     padding-top: 3.2rem;
     padding-bottom: 3.2rem;
-    font-family: Inter, var(--jl-font-body);
+  }
+
+  .jl-feat--outline .jl-feat__item {
+    gap: 1rem;
+  }
+
+  .jl-feat--outline .jl-feat__icon {
+    align-items: center;
+    justify-content: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    border-radius: 50%;
+    background: var(--jl-navy);
+    color: var(--jl-white);
+  }
+
+  .jl-feat--outline .jl-feat__icon .jl-icon {
+    width: 2rem;
+    height: 2rem;
+    stroke-width: 1.8;
   }
 
   .jl-feat--outline .jl-feat__title {
-    margin-bottom: 0.4rem;
-    font-family: Inter, var(--jl-font-body);
-    font-size: 1.2rem;
+    margin-bottom: 0.2rem;
+    font-size: 1.5rem;
     font-weight: 700;
     letter-spacing: 0.08em;
   }
@@ -133,12 +145,41 @@
   .jl-feat--outline .jl-feat__text {
     margin: 0;
     font-size: 1.3rem;
+    line-height: 1.45;
     color: #4a5462;
   }
 
   @media screen and (min-width: 750px) {
-    .jl-feat--outline {
-      display: block;
+    .jl-feat--outline .jl-feat__grid {
+      gap: 2.4rem;
+      padding-top: 4.8rem;
+      padding-bottom: 4.8rem;
+      font-family: Inter, var(--jl-font-body);
+    }
+
+    .jl-feat--outline .jl-feat__item {
+      align-items: center;
+      gap: 1.6rem;
+    }
+
+    .jl-feat--outline .jl-feat__icon {
+      width: 5.2rem;
+      height: 5.2rem;
+    }
+
+    .jl-feat--outline .jl-feat__icon .jl-icon {
+      width: 2.4rem;
+      height: 2.4rem;
+    }
+
+    .jl-feat--outline .jl-feat__title {
+      margin-bottom: 0.4rem;
+      font-family: Inter, var(--jl-font-body);
+      font-size: 1.3rem;
+    }
+
+    .jl-feat--outline .jl-feat__text {
+      font-size: 1.4rem;
     }
   }
 
@@ -247,6 +288,7 @@
             { "value": "return", "label": "Return" },
             { "value": "lock", "label": "Lock" },
             { "value": "plane", "label": "Plane" },
+            { "value": "jet", "label": "Jet" },
             { "value": "support", "label": "Support" },
             { "value": "pin", "label": "Pin" }
           ],
