@@ -1,0 +1,451 @@
+{%- comment -%}
+  Size guide popup. Opens from any element with [data-jl-size-guide]. An optional
+  data-jl-size-key (product type, title, collections) picks the matching chart tab.
+  Each block is one chart: rows on separate lines, cells separated by "|", first row = headers.
+{%- endcomment -%}
+<dialog class="jl jl-sg" id="JlSizeGuide" aria-labelledby="JlSizeGuideTitle" data-jl-size-dialog>
+  <div class="jl-sg__box">
+    <button type="button" class="jl-sg__close" data-jl-sg-close aria-label="{{ 'accessibility.close' | t }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="jl-sg__head">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="jl-eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2 class="jl-sg__title" id="JlSizeGuideTitle">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p class="jl-sg__text">{{ section.settings.text }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 1 -%}
+      <div class="jl-sg__tabs jl-noscroll" role="tablist" aria-label="{{ section.settings.heading | escape }}">
+        {%- for block in section.blocks -%}
+          <button
+            type="button"
+            role="tab"
+            class="jl-sg__tab"
+            id="JlSgTab-{{ block.id }}"
+            aria-controls="JlSgPanel-{{ block.id }}"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            {% unless forloop.first %}
+              tabindex="-1"
+            {% endunless %}
+            data-jl-sg-match="{{ block.settings.match | downcase | escape }}"
+          >
+            {{- block.settings.title -}}
+          </button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- for block in section.blocks -%}
+      {%- assign rows = block.settings.table | newline_to_br | split: '<br />' -%}
+      <div
+        class="jl-sg__panel"
+        role="tabpanel"
+        id="JlSgPanel-{{ block.id }}"
+        aria-labelledby="JlSgTab-{{ block.id }}"
+        {% unless forloop.first %}
+          hidden
+        {% endunless %}
+        {{ block.shopify_attributes }}
+      >
+        {%- if section.blocks.size == 1 -%}
+          <h3 class="jl-sg__chart-title">{{ block.settings.title }}</h3>
+        {%- endif -%}
+        <div class="jl-sg__table-wrap" tabindex="0" role="region" aria-label="{{ block.settings.title | escape }} sizes">
+          <table class="jl-sg__table">
+            {%- for row in rows -%}
+              {%- assign line = row | strip -%}
+              {%- if line == blank -%}{%- continue -%}{%- endif -%}
+              {%- assign cells = line | split: '|' -%}
+              {%- if forloop.first -%}
+                <thead>
+                  <tr>
+                    {%- for cell in cells -%}<th scope="col">{{ cell | strip }}</th>{%- endfor -%}
+                  </tr>
+                </thead>
+                <tbody>
+              {%- else -%}
+                <tr>
+                  {%- for cell in cells -%}
+                    {%- if forloop.first -%}<th scope="row">{{ cell | strip }}</th>{%- else -%}<td>{{ cell | strip }}</td>{%- endif -%}
+                  {%- endfor -%}
+                </tr>
+              {%- endif -%}
+              {%- if forloop.last -%}</tbody>{%- endif -%}
+            {%- endfor -%}
+          </table>
+        </div>
+        {%- if block.settings.note != blank -%}
+          <p class="jl-sg__note">{{ block.settings.note }}</p>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+
+    {%- if section.settings.how_to != blank -%}
+      <div class="jl-sg__how">
+        <p class="jl-sg__how-title">{{ section.settings.how_to_title }}</p>
+        <div class="jl-sg__how-text">{{ section.settings.how_to }}</div>
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.help_label != blank -%}
+      <a class="jl-sg__help" href="{{ section.settings.help_link | default: '/pages/contact' }}">{{ section.settings.help_label }} →</a>
+    {%- endif -%}
+  </div>
+</dialog>
+
+{% javascript %}
+  (() => {
+    if (window.jlSizeGuide) return;
+    window.jlSizeGuide = true;
+
+    const dialog = () => document.querySelector('[data-jl-size-dialog]');
+
+    function select(d, tab) {
+      const tabs = Array.from(d.querySelectorAll('.jl-sg__tab'));
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !on;
+      });
+      tab?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+
+    function open(key, trigger) {
+      const d = dialog();
+      if (!d) return false;
+      const tabs = Array.from(d.querySelectorAll('.jl-sg__tab'));
+      if (tabs.length) {
+        const k = (key || '').toLowerCase();
+        const match = k
+          ? tabs.find((t) =>
+              (t.dataset.jlSgMatch || '')
+                .split(',')
+                .map((s) => s.trim())
+                .filter(Boolean)
+                .some((word) => k.includes(word))
+            )
+          : null;
+        select(d, match || tabs[0]);
+      }
+      d._trigger = trigger;
+      d.showModal();
+      return true;
+    }
+
+    document.addEventListener('click', (event) => {
+      const trigger = event.target.closest('[data-jl-size-guide]');
+      if (trigger) {
+        if (open(trigger.dataset.jlSizeKey, trigger)) event.preventDefault();
+        return;
+      }
+      const d = dialog();
+      if (!d || !d.open) return;
+      if (event.target === d || event.target.closest('[data-jl-sg-close]')) d.close();
+      const tab = event.target.closest('.jl-sg__tab');
+      if (tab) select(d, tab);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      const tab = event.target.closest?.('.jl-sg__tab');
+      if (!tab || (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft')) return;
+      const tabs = Array.from(tab.parentElement.children);
+      const next = tabs[(tabs.indexOf(tab) + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+      select(dialog(), next);
+      next.focus();
+    });
+
+    document.addEventListener(
+      'close',
+      (event) => {
+        if (event.target.matches?.('[data-jl-size-dialog]')) event.target._trigger?.focus();
+      },
+      true
+    );
+  })();
+{% endjavascript %}
+
+{% stylesheet %}
+  .jl-sg {
+    width: min(84rem, calc(100vw - 2.4rem));
+    max-width: none;
+    max-height: calc(100vh - 2.4rem);
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: var(--jl-white);
+    color: var(--jl-ink);
+    box-shadow: 0 30px 80px rgba(11, 26, 46, 0.35);
+    overflow: auto;
+  }
+
+  .jl-sg::backdrop {
+    background: rgba(11, 26, 46, 0.55);
+  }
+
+  .jl-sg[open] {
+    animation: jlUp 0.35s var(--jl-ease) both;
+  }
+
+  .jl-sg__box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2.8rem 1.8rem 2.4rem;
+  }
+
+  .jl-sg__close {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    padding: 0;
+    border: 1px solid #e1e3e7;
+    border-radius: 50%;
+    background: var(--jl-white);
+    color: var(--jl-navy);
+    cursor: pointer;
+  }
+
+  .jl-sg__close svg {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+
+  .jl-sg__head .jl-eyebrow {
+    margin-bottom: 0.6rem;
+  }
+
+  .jl-sg__title {
+    margin: 0;
+    padding-right: 5rem;
+    font-family: var(--jl-font-cn);
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: var(--jl-ink);
+  }
+
+  .jl-sg__text {
+    margin: 1rem 0 0;
+    font-size: 1.5rem;
+    line-height: 1.55;
+    color: var(--jl-text);
+  }
+
+  .jl-sg__tabs {
+    display: flex;
+    gap: 0.8rem;
+    margin: 0 -1.8rem;
+    padding: 0 1.8rem;
+    overflow-x: auto;
+  }
+
+  .jl-sg__tab {
+    flex: none;
+    min-height: 4.2rem;
+    padding: 0 1.6rem;
+    border: 1px solid #c9cdd4;
+    border-radius: 999px;
+    background: var(--jl-white);
+    color: var(--jl-ink);
+    font-family: var(--jl-font-cn);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+
+  .jl-sg__tab:hover {
+    border-color: var(--jl-navy);
+  }
+
+  .jl-sg__tab[aria-selected='true'] {
+    border-color: var(--jl-navy);
+    background: var(--jl-navy);
+    color: var(--jl-white);
+  }
+
+  .jl-sg__chart-title {
+    margin: 0 0 1.2rem;
+    font-family: var(--jl-font-cn);
+    font-size: 2.2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .jl-sg__table-wrap {
+    overflow-x: auto;
+    border: 1px solid #e1e3e7;
+    border-radius: 8px;
+  }
+
+  .jl-sg__table-wrap:focus-visible {
+    outline: 2px solid var(--jl-navy);
+    outline-offset: 2px;
+  }
+
+  .jl-sg__table {
+    width: 100%;
+    min-width: 46rem;
+    border-collapse: collapse;
+    font-size: 1.5rem;
+    text-align: center;
+  }
+
+  .jl-sg__table th,
+  .jl-sg__table td {
+    padding: 1.2rem 1rem;
+    border-bottom: 1px solid #e1e3e7;
+    white-space: nowrap;
+  }
+
+  .jl-sg__table thead th {
+    background: var(--jl-navy);
+    color: var(--jl-white);
+    font-family: var(--jl-font-cn);
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .jl-sg__table tbody th {
+    font-family: var(--jl-font-cn);
+    font-size: 1.7rem;
+    font-weight: 800;
+    text-align: left;
+    padding-left: 1.6rem;
+  }
+
+  .jl-sg__table thead th:first-child {
+    text-align: left;
+    padding-left: 1.6rem;
+  }
+
+  .jl-sg__table tbody tr:nth-child(even) {
+    background: var(--jl-paper);
+  }
+
+  .jl-sg__table tbody tr:last-child th,
+  .jl-sg__table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .jl-sg__note {
+    margin: 1rem 0 0;
+    font-size: 1.3rem;
+    color: var(--jl-muted);
+  }
+
+  .jl-sg__how {
+    padding: 1.8rem;
+    border-radius: 8px;
+    background: var(--jl-paper);
+  }
+
+  .jl-sg__how-title {
+    margin: 0 0 0.6rem;
+    font-family: var(--jl-font-cn);
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .jl-sg__how-text,
+  .jl-sg__how-text p {
+    margin: 0;
+    font-size: 1.4rem;
+    line-height: 1.6;
+    color: var(--jl-text);
+  }
+
+  .jl-sg__how-text ul {
+    margin: 0;
+    padding-left: 1.8rem;
+  }
+
+  .jl .jl-sg__help {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 4.4rem;
+    font-family: var(--jl-font-cn);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.6rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .jl-sg__box {
+      gap: 2.4rem;
+      padding: 4.8rem;
+    }
+
+    .jl-sg__title {
+      font-size: 5.6rem;
+    }
+
+    .jl-sg__tabs {
+      flex-wrap: wrap;
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+    }
+
+    .jl-sg__table {
+      min-width: 0;
+      font-size: 1.6rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "JL - Size guide popup",
+  "tag": "div",
+  "class": "jl-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Find your fit" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Size guide" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Measurements are in inches. If you are between sizes, choose the larger one." },
+    { "type": "text", "id": "how_to_title", "label": "How to measure title", "default": "How to measure" },
+    { "type": "richtext", "id": "how_to", "label": "How to measure" },
+    { "type": "text", "id": "help_label", "label": "Help link label", "default": "Still not sure? Ask our crew" },
+    { "type": "url", "id": "help_link", "label": "Help link" }
+  ],
+  "blocks": [
+    {
+      "type": "chart",
+      "name": "Size chart",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Category", "default": "Pilot shirts" },
+        { "type": "text", "id": "match", "label": "Opens for products with these words", "info": "Comma separated. Checked against the product type, title and collections, e.g. shirt, pilot shirts" },
+        { "type": "textarea", "id": "table", "label": "Table", "info": "One row per line, cells separated by |. The first row is the header.", "default": "Size | Collar (in) | Chest (in) | Sleeve (in)\n15 | 15 | 38–40 | 32–33\n16 | 16 | 42–44 | 33–34\n17 | 17 | 46–48 | 34–35" },
+        { "type": "text", "id": "note", "label": "Note" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "JL - Size guide popup", "blocks": [{ "type": "chart" }] }]
+}
+{% endschema %}

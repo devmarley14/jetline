@@ -181,8 +181,13 @@
                 <label class="jl-pdp__label" for="JlOption-{{ section.id }}-{{ forloop.index0 }}">
                   {{- option.name }}: <span data-jl-option-value="{{ forloop.index0 }}">{{ option.selected_value }}</span>
                 </label>
-                {%- if is_size and section.settings.size_guide_url != blank -%}
-                  <a class="jl-pdp__guide" href="{{ section.settings.size_guide_url }}">
+                {%- if is_size and section.settings.size_guide_label != blank -%}
+                  <a
+                    class="jl-pdp__guide"
+                    href="{{ section.settings.size_guide_url | default: '#JlSizeGuide' }}"
+                    data-jl-size-guide
+                    data-jl-size-key="{{ product.type | escape }} {{ product.title | escape }} {{ product.collections | map: 'title' | join: ' ' | escape }}"
+                  >
                     {%- render 'jl-icon', name: 'ruler' -%}
                     {{ section.settings.size_guide_label }}
                   </a>
@@ -956,7 +961,7 @@
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "info": "Uses the collection title or product type if empty." },
     { "type": "text", "id": "badge", "label": "Image badge", "default": "Best seller" },
     { "type": "text", "id": "highlight", "label": "Highlight line", "default": "Designed by pilots for long duty days" },
-    { "type": "url", "id": "size_guide_url", "label": "Size guide link" },
+    { "type": "url", "id": "size_guide_url", "label": "Size guide link", "info": "Optional. Empty opens the size guide popup (Footer > JL - Size guide popup)." },
     { "type": "text", "id": "size_guide_label", "label": "Size guide label", "default": "Size guide" },
     { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show Buy it now button", "info": "Adds the item and goes straight to checkout.", "default": true },
     { "type": "text", "id": "buy_now_label", "label": "Buy it now label", "default": "Buy it now" },

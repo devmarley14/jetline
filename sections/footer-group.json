@@ -166,15 +166,93 @@
       ],
       "settings": {
         "brand_name": "Jetline",
+        "logo_white": true,
         "description": "Performance aviation apparel engineered for pilots, crew and aviation professionals around the world.",
         "copyright": "Jetline Apparel. All rights reserved.",
         "show_payment_icons": false
       }
+    },
+    "jl_size_guide": {
+      "type": "jl-size-guide",
+      "settings": {
+        "eyebrow": "Find your fit",
+        "heading": "Size guide",
+        "text": "Measurements are in inches. If you are between sizes, choose the larger one.",
+        "how_to_title": "How to measure",
+        "how_to": "<ul><li><strong>Collar:</strong> around the base of the neck, leaving room for two fingers.</li><li><strong>Chest:</strong> around the fullest part of the chest, under the arms.</li><li><strong>Sleeve:</strong> from the center back of the neck, over the shoulder, to the wrist.</li></ul>",
+        "help_label": "Still not sure? Ask our crew",
+        "help_link": "shopify://pages/contact"
+      },
+      "blocks": {
+        "chart_1": {
+          "type": "chart",
+          "settings": {
+            "title": "Pilot shirts",
+            "match": "shirt, pilot shirt, pilot shirts, camisa",
+            "table": "Size | Collar (in) | Chest (in) | Sleeve (in)\n14.5 | 14.5 | 36–38 | 32–33\n15 | 15 | 38–40 | 32–33\n15.5 | 15.5 | 40–42 | 33–34\n16 | 16 | 42–44 | 33–34\n16.5 | 16.5 | 44–46 | 34–35\n17 | 17 | 46–48 | 34–35\n17.5 | 17.5 | 48–50 | 35–36\n18 | 18 | 50–52 | 35–36",
+            "note": "Collar size is the main reference for pilot shirts."
+          }
+        },
+        "chart_2": {
+          "type": "chart",
+          "settings": {
+            "title": "Outerwear",
+            "match": "jacket, outerwear, coat, chaqueta",
+            "table": "Size | Chest (in) | Waist (in) | Sleeve (in)\nS | 36–38 | 30–32 | 33\nM | 39–41 | 33–35 | 34\nL | 42–44 | 36–38 | 35\nXL | 45–47 | 39–41 | 36\n2XL | 48–50 | 42–44 | 36.5\n3XL | 51–53 | 45–47 | 37",
+            "note": "Jackets are cut to layer over a uniform shirt."
+          }
+        },
+        "chart_3": {
+          "type": "chart",
+          "settings": {
+            "title": "Flight attendant",
+            "match": "flight attendant, blouse, skirt, crew women",
+            "table": "Size | US | Bust (in) | Waist (in) | Hip (in)\nXS | 0–2 | 31–32 | 24–25 | 34–35\nS | 4–6 | 33–34 | 26–27 | 36–37\nM | 8–10 | 35–36 | 28–29 | 38–39\nL | 12–14 | 37.5–39 | 30.5–32 | 40.5–42\nXL | 16 | 40.5–42 | 33.5–35 | 43.5–45",
+            "note": ""
+          }
+        },
+        "chart_4": {
+          "type": "chart",
+          "settings": {
+            "title": "Aviation apparel",
+            "match": "tee, t-shirt, hoodie, aviation apparel, polo",
+            "table": "Size | Chest (in) | Length (in)\nS | 34–36 | 27\nM | 38–40 | 28\nL | 42–44 | 29\nXL | 46–48 | 30\n2XL | 50–52 | 31",
+            "note": "Unisex fit."
+          }
+        },
+        "chart_5": {
+          "type": "chart",
+          "settings": {
+            "title": "Accessories",
+            "match": "accessories, epaulettes, tie, wings, belt",
+            "table": "Item | Size\nEpaulettes | One size, fits standard shirt loops\nTie | One size\nWings | One size, pin back",
+            "note": ""
+          }
+        },
+        "chart_6": {
+          "type": "chart",
+          "settings": {
+            "title": "Corporate uniforms",
+            "match": "corporate, uniform program",
+            "table": "Program | Sizing\nAirlines & charters | Custom size run per crew\nFlight schools | Standard sizes above",
+            "note": "Contact us for fittings and custom size runs."
+          }
+        }
+      },
+      "block_order": [
+        "chart_1",
+        "chart_2",
+        "chart_3",
+        "chart_4",
+        "chart_5",
+        "chart_6"
+      ]
     }
   },
   "order": [
     "jl_footer",
     "dev_footer_wDiwDy",
-    "footer"
+    "footer",
+    "jl_size_guide"
   ]
 }
