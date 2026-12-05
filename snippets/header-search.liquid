@@ -1,5 +1,5 @@
 {% comment %}
-  Renders a header search modal. Should be used with 'header.liquid'
+  Renders the header search overlay (Jetline redesign). Should be used with the header section.
 
   Accepts:
   - input_id: {String} Id for the search input element (required)
@@ -7,6 +7,11 @@
   Usage:
   {% render 'header-search', input_id: 'My-Id'%}
 {% endcomment %}
+{%- liquid
+  assign trending = section.settings.search_trending | default: 'pilot shirt, long sleeve, epaulettes, flight jacket, flight attendant' | split: ','
+  assign popular = section.settings.search_popular | default: collections.all
+-%}
+<script src="{{ 'jl-search.js' | asset_url }}" defer="defer"></script>
 
 <details-modal class="header__search">
   <details>
@@ -24,84 +29,98 @@
         </span>
       </span>
     </summary>
-    <div
-      class="search-modal modal__content gradient"
-      role="dialog"
-      aria-modal="true"
-      aria-label="{{ 'general.search.search' | t }}"
-    >
-      <div class="modal-overlay"></div>
-      <div
-        class="search-modal__content{% if settings.inputs_shadow_vertical_offset != 0 and settings.inputs_shadow_vertical_offset < 0 %} search-modal__content-top{% else %} search-modal__content-bottom{% endif %}"
-        tabindex="-1"
-      >
-        {%- if settings.predictive_search_enabled -%}
-          <predictive-search class="search-modal__form" data-loading-text="{{ 'accessibility.loading' | t }}">
-        {%- else -%}
-          <search-form class="search-modal__form">
-        {%- endif -%}
-        <form action="{{ routes.search_url }}" method="get" role="search" class="search search-modal__form">
-          <div class="field">
-            <input
-              class="search__input field__input"
-              id="{{ input_id }}"
-              type="search"
-              name="q"
-              value="{{ search.terms | escape }}"
-              placeholder="{{ 'general.search.search' | t }}"
-              {%- if settings.predictive_search_enabled -%}
-                role="combobox"
-                aria-expanded="false"
-                aria-owns="predictive-search-results"
-                aria-controls="predictive-search-results"
-                aria-haspopup="listbox"
-                aria-autocomplete="list"
-                autocorrect="off"
-                autocomplete="off"
-                autocapitalize="off"
-                spellcheck="false"
-              {%- endif -%}
-            >
-            <label class="field__label" for="{{ input_id }}">{{ 'general.search.search' | t }}</label>
-            <input type="hidden" name="options[prefix]" value="last">
-            <button
-              type="reset"
-              class="reset__button field__button{% if search.terms == blank %} hidden{% endif %}"
-              aria-label="{{ 'general.search.reset' | t }}"
-            >
-              <span class="svg-wrapper">
-                {{- 'icon-reset.svg' | inline_asset_content -}}
+    <div class="jl jl-search" role="dialog" aria-modal="true" aria-label="{{ 'general.search.search' | t }}">
+      <div class="modal-overlay jl-search__overlay"></div>
+      <div class="jl-search__panel" tabindex="-1">
+        <jl-search data-currency="{{ cart.currency.iso_code }}" data-locale="{{ request.locale.iso_code }}">
+          <form action="{{ routes.search_url }}" method="get" role="search" class="jl-search__bar">
+            <div class="jl-wrap jl-wrap--wide jl-search__bar-inner">
+              <span class="jl-search__field">
+                {%- render 'jl-icon', name: 'search', class: 'jl-search__icon' -%}
+                <label class="visually-hidden" for="{{ input_id }}">{{ 'general.search.search' | t }}</label>
+                <input
+                  id="{{ input_id }}"
+                  class="jl-search__input"
+                  type="search"
+                  name="q"
+                  value="{{ search.terms | escape }}"
+                  placeholder="{{ section.settings.search_placeholder | default: 'Search shirts, jackets, accessories…' }}"
+                  autocomplete="off"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  data-jl-search-input
+                >
+                <input type="hidden" name="options[prefix]" value="last">
+                <button type="reset" class="jl-search__clear" data-jl-search-clear hidden>
+                  <span class="jl-search__clear-text">Clear</span>
+                  <span class="jl-search__clear-icon" aria-hidden="true">×</span>
+                  <span class="visually-hidden">{{ 'general.search.reset' | t }}</span>
+                </button>
               </span>
-            </button>
-            <button class="search__button field__button" aria-label="{{ 'general.search.search' | t }}">
-              <span class="svg-wrapper">
-                {{- 'icon-search.svg' | inline_asset_content -}}
-              </span>
-            </button>
-          </div>
+              <button type="button" class="jl-search__close" aria-label="{{ 'accessibility.close' | t }}">
+                <span class="jl-search__close-icon">{{- 'icon-close.svg' | inline_asset_content -}}</span>
+                <span class="jl-search__close-text" aria-hidden="true">Cancel</span>
+              </button>
+            </div>
+          </form>
 
-          {%- if settings.predictive_search_enabled -%}
-            <div class="predictive-search predictive-search--header" tabindex="-1" data-predictive-search>
-              {%- render 'loading-spinner', class: 'predictive-search__loading-state' -%}
+          <div class="jl-wrap jl-wrap--wide jl-search__body">
+            <div class="jl-search__side">
+              <p class="jl-search__label">Trending</p>
+              <ul class="jl-list jl-search__chips" role="list">
+                {%- for term in trending -%}
+                  {%- assign t = term | strip -%}
+                  {%- if t != blank -%}
+                    <li><a class="jl-chip jl-chip--light" href="{{ routes.search_url }}?q={{ t | url_encode }}" data-jl-search-term="{{ t | escape }}">{{ t }}</a></li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+              <div class="jl-search__collections">
+                <p class="jl-search__label">Collections</p>
+                <ul class="jl-list" role="list">
+                  {%- if section.settings.search_collections.size > 0 -%}
+                    {%- for c in section.settings.search_collections -%}
+                      <li><a class="jl-search__coll" href="{{ c.url }}">{{ c.title }}<span aria-hidden="true">→</span></a></li>
+                    {%- endfor -%}
+                  {%- else -%}
+                    <li><a class="jl-search__coll" href="{{ routes.all_products_collection_url }}">Shop all<span aria-hidden="true">→</span></a></li>
+                  {%- endif -%}
+                </ul>
+              </div>
             </div>
 
-            <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
-          {%- endif -%}
-        </form>
-        {%- if settings.predictive_search_enabled -%}
-          </predictive-search>
-        {%- else -%}
-          </search-form>
-        {%- endif -%}
-        <button
-          type="button"
-          class="search-modal__close-button modal__close-button link link--text focus-inset"
-          aria-label="{{ 'accessibility.close' | t }}"
-        >
-          <span class="svg-wrapper">
-            {{- 'icon-close.svg' | inline_asset_content -}}
-          </span>
-        </button>
+            <div class="jl-search__results">
+              <div class="jl-search__results-head">
+                <p class="jl-search__label" data-jl-search-label aria-live="polite">Popular right now</p>
+                <a class="jl-search__all" href="{{ routes.search_url }}" data-jl-search-all>View all results →</a>
+              </div>
+              <div class="jl-search__none" data-jl-search-none hidden>
+                <p class="jl-search__none-title">No results for “<span data-jl-search-none-q></span>”</p>
+                <p>Try “pilot shirt” or browse our best sellers.</p>
+              </div>
+              <ul class="jl-list jl-search__grid" role="list" data-jl-search-grid>
+                {%- for product in popular.products limit: 4 -%}
+                  <li>
+                    <a class="jl-search__card" href="{{ product.url }}">
+                      <span class="jl-search__card-media">
+                        {%- if product.featured_image -%}
+                          {{ product.featured_image | image_url: width: 500 | image_tag: loading: 'lazy', alt: '', class: 'jl-search__card-img' }}
+                        {%- endif -%}
+                      </span>
+                      <span class="jl-search__card-copy">
+                        <span class="jl-search__card-name">{{ product.title }}</span>
+                        {%- if product.type != blank -%}<span class="jl-search__card-sub">{{ product.type }}</span>{%- endif -%}
+                      </span>
+                      <span class="jl-search__card-price">{{ product.price | money }}</span>
+                    </a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+              <a class="jl-btn jl-search__all-btn" href="{{ routes.search_url }}" data-jl-search-all>View all results</a>
+            </div>
+          </div>
+        </jl-search>
       </div>
     </div>
   </details>
