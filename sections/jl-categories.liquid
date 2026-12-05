@@ -90,7 +90,7 @@
     font-size: 1.3rem;
     font-weight: 600;
     letter-spacing: 0.08em;
-    color: #4a5462;
+    color: var(--jl-muted);
     margin-right: 1rem;
     font-variant-numeric: tabular-nums;
   }
@@ -127,7 +127,7 @@
     aspect-ratio: 26 / 34;
     overflow: hidden;
     border-radius: 6px;
-    background: #dadde2;
+    background: var(--jl-line-2);
     color: var(--jl-white);
   }
 
@@ -146,7 +146,7 @@
   .jl-cats__shade {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(11, 26, 46, 0.45) 0%, rgba(11, 26, 46, 0) 22%, rgba(11, 26, 46, 0) 45%, rgba(11, 26, 46, 0.88) 100%);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--jl-navy) 45%, transparent) 0%, color-mix(in srgb, var(--jl-navy) 0%, transparent) 22%, color-mix(in srgb, var(--jl-navy) 0%, transparent) 45%, color-mix(in srgb, var(--jl-navy) 88%, transparent) 100%);
   }
 
   .jl-cats__num {

@@ -65,9 +65,38 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    {%- liquid
+      assign jl_f_heading = settings.jl_font_heading | default: 'Barlow Condensed' | strip
+      assign jl_f_body = settings.jl_font_body | default: 'Barlow' | strip
+      assign jl_f_accent = settings.jl_font_accent | default: 'Inter' | strip
+    -%}
+    <link href="https://fonts.googleapis.com/css2?family={{ jl_f_heading | replace: ' ', '+' }}:wght@500;600;700;800&family={{ jl_f_body | replace: ' ', '+' }}:wght@400;500;600;700&family={{ jl_f_accent | replace: ' ', '+' }}:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     {%- comment -%} Loaded before content_for_header so jl-* section stylesheets override these primitives {%- endcomment -%}
     {{ 'jl-base.css' | asset_url | stylesheet_tag }}
+    {%- comment -%} Jetline colours and fonts come from Theme settings > Jetline · Colors & fonts {%- endcomment -%}
+    {% style %}
+      :root {
+        --jl-navy: {{ settings.jl_color_primary | default: '#0b1a2e' }};
+        --jl-navy-2: {{ settings.jl_color_primary_hover | default: '#1d3352' }};
+        --jl-ink: {{ settings.jl_color_heading | default: '#0b1a2e' }};
+        --jl-text: {{ settings.jl_color_text | default: '#3e4754' }};
+        --jl-muted: {{ settings.jl_color_muted | default: '#5c6470' }};
+        --jl-subtle: {{ settings.jl_color_subtle | default: '#9aa6b6' }};
+        --jl-on-dark: {{ settings.jl_color_on_dark | default: '#b7c1ce' }};
+        --jl-white: {{ settings.jl_color_white | default: '#ffffff' }};
+        --jl-mist: {{ settings.jl_color_bg_soft | default: '#ecedef' }};
+        --jl-paper: {{ settings.jl_color_bg_light | default: '#f3f4f6' }};
+        --jl-cloud: {{ settings.jl_color_bg_image | default: '#f1f2f4' }};
+        --jl-line: {{ settings.jl_color_line | default: '#e1e3e7' }};
+        --jl-line-2: {{ settings.jl_color_line_strong | default: '#c9cdd4' }};
+        --jl-dark-line: {{ settings.jl_color_dark_line | default: '#22344d' }};
+        --jl-error: {{ settings.jl_color_error | default: '#8a1c1c' }};
+        --jl-error-bg: {{ settings.jl_color_error_bg | default: '#fdecec' }};
+        --jl-font-cn: '{{ jl_f_heading }}', 'Arial Narrow', sans-serif;
+        --jl-font-body: '{{ jl_f_body }}', system-ui, sans-serif;
+        --jl-font-accent: '{{ jl_f_accent }}', system-ui, sans-serif;
+      }
+    {% endstyle %}
     {{ content_for_header }}
 
     {%- liquid
@@ -406,6 +435,25 @@
     {%- if settings.cart_type == 'drawer' -%}
       <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
+    <script>
+      window.jlStrings = {
+        addToCart: {{ settings.jl_t_add_to_cart | json }},
+        adding: {{ settings.jl_t_adding | json }},
+        added: {{ settings.jl_t_added | json }},
+        soldOut: {{ settings.jl_t_sold_out | json }},
+        unavailable: {{ settings.jl_t_unavailable | json }},
+        viewDetails: {{ settings.jl_t_view_details | json }},
+        quantity: {{ settings.jl_t_quantity | json }},
+        filters: {{ settings.jl_t_filters | json }},
+        hideFilters: {{ settings.jl_t_hide_filters | json }},
+        loadMore: {{ settings.jl_t_load_more | json }},
+        loading: {{ settings.jl_t_loading | json }},
+        showing: {{ settings.jl_t_showing | json }},
+        resultsFor: {{ settings.jl_t_results_for | json }},
+        resultFor: {{ settings.jl_t_result_for | json }},
+        noResults: {{ settings.jl_t_no_results | json }}
+      };
+    </script>
     <script src="{{ 'jl-quick-add.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'jl-image-bg.js' | asset_url }}" defer="defer"></script>
   </body>

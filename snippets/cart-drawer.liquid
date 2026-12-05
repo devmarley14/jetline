@@ -18,6 +18,7 @@
   assign jl_free_threshold = 15000
   assign jl_left = jl_free_threshold | minus: cart.items_subtotal_price
   assign jl_progress = cart.items_subtotal_price | times: 100 | divided_by: jl_free_threshold
+  assign jl_left_money = jl_left | money
   if jl_progress > 100
     assign jl_progress = 100
   endif
@@ -71,9 +72,9 @@
             {%- render 'jl-icon', name: 'truck' -%}
             <strong>
               {%- if jl_left > 0 -%}
-                You are {{ jl_left | money }} away from free shipping
+                {{ settings.jl_t_ship_away | replace: '[amount]', jl_left_money }}
               {%- else -%}
-                You unlocked free shipping
+                {{ settings.jl_t_ship_unlocked }}
               {%- endif -%}
             </strong>
           </div>
@@ -85,9 +86,9 @@
           <div class="cart-drawer__warnings center{% if settings.cart_drawer_collection != blank %} cart-drawer__warnings--has-collection{% endif %}">
             <div class="cart-drawer__empty-content">
               <h2 class="cart__empty-text jl-cd__empty-title">{{ 'sections.cart.empty' | t }}</h2>
-              <p class="jl-cd__empty-text">Find your next shirt for the flight deck.</p>
+              <p class="jl-cd__empty-text">{{ settings.jl_t_empty_text }}</p>
               <a href="{{ routes.all_products_collection_url }}" class="button jl-cd__empty-btn">
-                Shop now
+                {{ settings.jl_t_shop_now }}
               </a>
 
               {%- if shop.customer_accounts_enabled and customer == null -%}
@@ -392,7 +393,7 @@
                                     class="hidden"
                                   {% endif %}
                                 >
-                                  <span class="jl-cd__remove">Remove</span>
+                                  <span class="jl-cd__remove">{{ settings.jl_t_remove }}</span>
                                 </button>
                               </cart-remove-button>
                             </div>
@@ -499,7 +500,7 @@
                 </table>
                 {%- if jl_upsell != nil -%}
                   <div class="jl-cd__up">
-                    <p class="jl-cd__up-label">Pair it with</p>
+                    <p class="jl-cd__up-label">{{ settings.jl_t_pair_it }}</p>
                     <div class="jl-cd__up-card">
                       {%- if jl_upsell.featured_image != blank -%}
                         {{ jl_upsell.featured_image | image_url: width: 160 | image_tag: class: 'jl-cd__up-img', loading: 'lazy', alt: '' }}
@@ -514,7 +515,7 @@
                         data-jl-upsell="{{ jl_upsell.selected_or_first_available_variant.id }}"
                         aria-label="Add {{ jl_upsell.title | escape }} to cart"
                       >
-                        + Add
+                        {{ settings.jl_t_add_short }}
                       </button>
                     </div>
                   </div>
@@ -569,13 +570,13 @@
           </div>
 
           <div class="totals jl-cd__row" role="status">
-            <h2 class="totals__total">Subtotal</h2>
+            <h2 class="totals__total">{{ settings.jl_t_subtotal }}</h2>
             <p class="totals__total-value">{{ cart.items_subtotal_price | money }}</p>
           </div>
           <div class="jl-cd__row jl-cd__row--muted">
-            <span>Shipping</span>
+            <span>{{ settings.jl_t_shipping }}</span>
             <span>
-              {%- if jl_left > 0 -%}Calculated at checkout{%- else -%}Free{%- endif -%}
+              {%- if jl_left > 0 -%}{{ settings.jl_t_calc_checkout }}{%- else -%}{{ settings.jl_t_free }}{%- endif -%}
             </span>
           </div>
 
@@ -596,7 +597,7 @@
           >
             {{ 'sections.cart.checkout' | t }} · {{ cart.total_price | money }}
           </button>
-          <a href="{{ routes.cart_url }}" class="jl-cd__full">View full cart</a>
+          <a href="{{ routes.cart_url }}" class="jl-cd__full">{{ settings.jl_t_view_cart }}</a>
           {%- if shop.enabled_payment_types.size > 0 -%}
             <p class="jl-cd__pay">
               {%- for type in shop.enabled_payment_types -%}

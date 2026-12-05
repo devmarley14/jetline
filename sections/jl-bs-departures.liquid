@@ -3,7 +3,7 @@
   assign image = section.settings.image | default: product.featured_image
   assign link = section.settings.button_link | default: product.url | default: routes.all_products_collection_url
 -%}
-<section class="jl jl-db" aria-labelledby="JlDbTitle-{{ section.id }}">
+<section class="jl jl-db" style="--jl-db-bg: {{ section.settings.bg_color }}; --jl-db-accent: {{ section.settings.accent_color }}; --jl-db-status: {{ section.settings.status_color }};" aria-labelledby="JlDbTitle-{{ section.id }}">
   <div class="jl-wrap jl-db__inner">
     <div class="jl-db__copy">
       {%- if section.settings.status != blank -%}
@@ -68,9 +68,9 @@
 
 {% stylesheet %}
   .jl-db {
-    background: #0a0f18;
+    background: var(--jl-db-bg);
     color: var(--jl-white);
-    font-family: Inter, var(--jl-font-body);
+    font-family: var(--jl-font-accent);
   }
 
   .jl-db__inner {
@@ -96,7 +96,7 @@
     font-family: 'IBM Plex Mono', monospace;
     font-size: 1.2rem;
     letter-spacing: 0.24em;
-    color: #f2c94c;
+    color: var(--jl-db-accent);
     text-transform: uppercase;
   }
 
@@ -104,7 +104,7 @@
     width: 1rem;
     height: 1rem;
     border-radius: 50%;
-    background: #f2c94c;
+    background: var(--jl-db-accent);
     animation: jlDbBlink 1.4s steps(2) infinite;
   }
 
@@ -130,24 +130,24 @@
     max-width: 52rem;
     font-size: 1.5rem;
     line-height: 1.7;
-    color: #9aa6b6;
+    color: var(--jl-subtle);
   }
 
   .jl-db__board {
     width: 100%;
     border-collapse: collapse;
-    border-top: 1px solid #1e2a3c;
+    border-top: 1px solid color-mix(in srgb, var(--jl-db-bg) 82%, var(--jl-white));
     font-family: 'IBM Plex Mono', monospace;
     table-layout: fixed;
   }
 
   .jl-db__board th {
     padding: 1.2rem 0;
-    border-bottom: 1px solid #1e2a3c;
+    border-bottom: 1px solid color-mix(in srgb, var(--jl-db-bg) 82%, var(--jl-white));
     font-size: 1rem;
     font-weight: 500;
     letter-spacing: 0.2em;
-    color: #5f6e84;
+    color: color-mix(in srgb, var(--jl-db-bg) 50%, var(--jl-white));
     text-align: left;
     text-transform: uppercase;
   }
@@ -162,7 +162,7 @@
 
   .jl-db__board td {
     padding: 1rem 0;
-    border-bottom: 1px solid #1e2a3c;
+    border-bottom: 1px solid color-mix(in srgb, var(--jl-db-bg) 82%, var(--jl-white));
     font-size: 1.4rem;
     font-weight: 500;
     vertical-align: middle;
@@ -190,20 +190,20 @@
   }
 
   .jl-db__no {
-    color: #5f6e84;
+    color: color-mix(in srgb, var(--jl-db-bg) 50%, var(--jl-white));
   }
 
   .jl-db__feature {
     display: inline-block;
     padding: 0.6rem 1rem;
-    background: #111a28;
+    background: color-mix(in srgb, var(--jl-db-bg) 93%, var(--jl-white));
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
   .jl-db__state {
     padding-left: 1rem;
-    color: #4ade80;
+    color: var(--jl-db-status);
     font-size: 1.1rem !important;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -211,7 +211,7 @@
 
   .jl-db__state--alt,
   .jl-db__accent {
-    color: #f2c94c;
+    color: var(--jl-db-accent);
   }
 
   .jl .jl-db__cta {
@@ -221,8 +221,8 @@
     justify-content: center;
     min-height: 5.6rem;
     padding: 0 3.2rem;
-    border: 1px solid #f2c94c;
-    color: #f2c94c;
+    border: 1px solid var(--jl-db-accent);
+    color: var(--jl-db-accent);
     font-family: 'IBM Plex Mono', monospace;
     font-size: 1.3rem;
     font-weight: 600;
@@ -232,14 +232,14 @@
   }
 
   .jl .jl-db__cta:hover {
-    background: #f2c94c;
-    color: #0a0f18;
+    background: var(--jl-db-accent);
+    color: var(--jl-db-bg);
   }
 
   .jl-db__media {
     position: relative;
     overflow: hidden;
-    border: 1px solid #1e2a3c;
+    border: 1px solid color-mix(in srgb, var(--jl-db-bg) 82%, var(--jl-white));
   }
 
   .jl-db__img {
@@ -264,7 +264,7 @@
     justify-content: space-between;
     gap: 1rem;
     padding: 1.4rem 1.6rem;
-    background: rgba(10, 15, 24, 0.82);
+    background: color-mix(in srgb, var(--jl-db-bg) 82%, transparent);
     font-family: 'IBM Plex Mono', monospace;
     font-size: 1.1rem;
     letter-spacing: 0.18em;
@@ -359,6 +359,9 @@
   "class": "section jl-section",
   "settings": [
     { "type": "product", "id": "product", "label": "Product" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#0A0F18" },
+    { "type": "color", "id": "accent_color", "label": "Accent", "default": "#F2C94C" },
+    { "type": "color", "id": "status_color", "label": "On time status", "default": "#4ADE80" },
     { "type": "image_picker", "id": "image", "label": "Image" },
     { "type": "text", "id": "image_alt", "label": "Image alt text" },
     { "type": "text", "id": "status", "label": "Status line", "default": "Now boarding · Best seller" },

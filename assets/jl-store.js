@@ -2,6 +2,7 @@
 (() => {
   if (window.jlStoreInit) return;
   window.jlStoreInit = true;
+  const L = Object.assign({ filters: 'Filters', hideFilters: 'Hide filters', loading: 'Loading…', showing: 'Showing [shown] of [total] products' }, window.jlStrings || {});
 
   document.addEventListener('click', (event) => {
     const toggle = event.target.closest('[data-jl-filters-toggle]');
@@ -12,7 +13,7 @@
       panel.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', String(open));
       const label = toggle.querySelector('[data-jl-filters-label]');
-      if (label) label.textContent = open ? 'Hide filters' : 'Filters';
+      if (label) label.textContent = open ? L.hideFilters : L.filters;
       return;
     }
 
@@ -24,7 +25,7 @@
       if (button) {
         button.setAttribute('aria-expanded', 'false');
         const label = button.querySelector('[data-jl-filters-label]');
-        if (label) label.textContent = 'Filters';
+        if (label) label.textContent = L.filters;
         button.focus();
       }
       return;
@@ -50,7 +51,7 @@
     if (button.getAttribute('aria-busy') === 'true') return;
     button.setAttribute('aria-busy', 'true');
     const label = button.textContent;
-    button.textContent = 'Loading…';
+    button.textContent = L.loading;
     try {
       const response = await fetch(button.href);
       const html = await response.text();
@@ -64,7 +65,7 @@
       const shown = grid.children.length;
       const section = button.closest('section');
       const shownLabel = section.querySelector('[data-jl-shown]');
-      if (shownLabel) shownLabel.textContent = `Showing ${shown} of ${total} products`;
+      if (shownLabel) shownLabel.textContent = L.showing.replace('[shown]', shown).replace('[total]', total);
       const bar = section.querySelector('[data-jl-bar]');
       if (bar) bar.style.width = `${Math.round((shown / total) * 100)}%`;
 

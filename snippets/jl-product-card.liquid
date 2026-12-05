@@ -9,13 +9,13 @@
   assign badge = ''
   assign tags = card_product.tags | join: ',' | downcase
   if card_product.available == false
-    assign badge = 'Sold out'
+    assign badge = settings.jl_t_sold_out
   elsif tags contains 'best-seller' or tags contains 'best seller' or tags contains 'bestseller'
-    assign badge = 'Best seller'
+    assign badge = settings.jl_t_badge_best
   elsif tags contains 'new'
-    assign badge = 'New'
+    assign badge = settings.jl_t_badge_new
   elsif card_product.compare_at_price > card_product.price
-    assign badge = 'Sale'
+    assign badge = settings.jl_t_badge_sale
   endif
   assign loading = 'lazy'
   if eager
@@ -53,17 +53,17 @@
       aria-haspopup="{% if card_product.has_only_default_variant %}false{% else %}dialog{% endif %}"
       aria-label="Add {{ card_product.title | escape }} to cart"
     >
-      <span data-jl-add-text>Add to cart</span>
+      <span data-jl-add-text>{{ settings.jl_t_add_to_cart }}</span>
     </button>
   {%- else -%}
-    <button type="button" class="jl-card__add" disabled>Sold out</button>
+    <button type="button" class="jl-card__add" disabled>{{ settings.jl_t_sold_out }}</button>
   {%- endif -%}
   <a class="jl-card__name" href="{{ card_product.url }}">{{ card_product.title }}</a>
   {%- if card_product.type != blank -%}
     <span class="jl-card__sub">{{ card_product.type }}</span>
   {%- endif -%}
   <span class="jl-card__price">
-    {%- if card_product.price_varies -%}From {% endif -%}
+    {%- if card_product.price_varies -%}{{ settings.jl_t_price_from }} {% endif -%}
     {{ card_product.price | money }}
   </span>
 </div>

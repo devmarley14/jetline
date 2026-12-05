@@ -69,7 +69,8 @@ if (!customElements.get('jl-search')) {
 
     render(q, products) {
       const count = products.length;
-      this.label.textContent = count ? `${count} result${count === 1 ? '' : 's'} for “${q.toUpperCase()}”` : '';
+      const L = Object.assign({ resultsFor: '[count] results for', resultFor: '[count] result for' }, window.jlStrings || {});
+      this.label.textContent = count ? `${(count === 1 ? L.resultFor : L.resultsFor).replace('[count]', count)} “${q.toUpperCase()}”` : '';
       this.none.hidden = count > 0;
       this.noneQ.textContent = q;
       this.grid.innerHTML = products

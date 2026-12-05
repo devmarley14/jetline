@@ -84,7 +84,7 @@
 /* Desktop Home artboard sets eyebrows in Inter; mobile keeps the condensed style */
 @media screen and (min-width: 750px) {
   .jl-eyebrow--home {
-    font-family: Inter, var(--jl-font-body);
+    font-family: var(--jl-font-accent);
     font-size: 1.2rem;
     font-weight: 600;
     letter-spacing: 0.28em;
@@ -408,7 +408,7 @@ jl-hotspots {
   justify-content: space-between;
   align-items: center;
   padding: 1.4rem 2rem;
-  border-bottom: 1px solid #eeeff2;
+  border-bottom: 1px solid var(--jl-line);
   font-family: var(--jl-font-cn);
   font-size: 2.2rem;
   font-weight: 700;
@@ -516,7 +516,7 @@ jl-hotspots {
   border-radius: 999px;
   background: var(--jl-white);
   color: var(--jl-navy);
-  box-shadow: 0 6px 18px rgba(11, 26, 46, 0.15);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--jl-navy) 15%, transparent);
   font-family: var(--jl-font-cn);
   font-size: 1.4rem;
   font-weight: 700;
@@ -551,7 +551,7 @@ jl-hotspots {
 .jl-card__sub {
   margin-top: 0.2rem;
   font-size: 1.3rem;
-  color: #6b7380;
+  color: var(--jl-muted);
 }
 
 .jl-card__price {
@@ -579,7 +579,7 @@ jl-hotspots {
   justify-content: center;
   min-height: 4.2rem;
   padding: 0 1.8rem;
-  border: 1px solid #c9cdd4;
+  border: 1px solid var(--jl-line-2);
   border-radius: 999px;
   background: var(--jl-white);
   color: var(--jl-ink);
@@ -626,7 +626,7 @@ jl-hotspots {
   width: 100%;
   height: 5rem;
   padding: 0 4.4rem 0 1.6rem;
-  border: 1px solid #c9cdd4;
+  border: 1px solid var(--jl-line-2);
   border-radius: 4px;
   background: var(--jl-white);
   color: var(--jl-ink);
@@ -660,7 +660,7 @@ jl-hotspots {
   width: 4.4rem;
   height: 2.6rem;
   border-radius: 1.3rem;
-  background: #c9cdd4;
+  background: var(--jl-line-2);
   transition: background 0.2s;
 }
 
@@ -707,7 +707,7 @@ jl-hotspots {
   margin: 0 0 1.4rem;
   font-size: 1.4rem;
   line-height: 1.5;
-  color: #b7c1ce;
+  color: var(--jl-on-dark);
 }
 
 .jl .jl-help-box a {
@@ -731,14 +731,14 @@ jl-hotspots {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #6b7380;
+  color: var(--jl-muted);
 }
 
 .jl-crumbs a {
   display: inline-flex;
   align-items: center;
   min-height: 4.4rem;
-  color: #6b7380;
+  color: var(--jl-muted);
 }
 
 .jl-crumbs [aria-current] {
@@ -758,7 +758,7 @@ jl-hotspots {
   display: none;
   margin-bottom: 2rem;
   padding: 0 1.6rem;
-  border: 1px solid #e1e3e7;
+  border: 1px solid var(--jl-line);
   border-radius: 8px;
 }
 
@@ -768,7 +768,7 @@ jl-hotspots {
 
 .jl-filters__group {
   padding: 1.8rem 0;
-  border-top: 1px solid #e1e3e7;
+  border-top: 1px solid var(--jl-line);
 }
 
 .jl-filters__group--head {
@@ -819,7 +819,7 @@ jl-hotspots {
   justify-content: center;
   min-height: 4.4rem;
   padding: 0 0.4rem;
-  border: 1px solid #c9cdd4;
+  border: 1px solid var(--jl-line-2);
   border-radius: 4px;
   background: var(--jl-white);
   font-family: var(--jl-font-cn);
@@ -852,7 +852,7 @@ jl-hotspots {
 .jl-filters__swatch {
   width: 3rem;
   height: 3rem;
-  border: 1px solid #c9cdd4;
+  border: 1px solid var(--jl-line-2);
   border-radius: 50%;
   background-color: var(--jl-swatch);
   background-size: cover;
@@ -895,7 +895,7 @@ jl-hotspots {
 
 .jl-filters__n {
   font-size: 1.3rem;
-  color: #6b7380;
+  color: var(--jl-muted);
 }
 
 .jl .jl-filters__toggle {
@@ -947,7 +947,7 @@ jl-hotspots {
 .jl-search__overlay {
   position: absolute;
   inset: 0;
-  background: rgba(11, 26, 46, 0.55);
+  background: color-mix(in srgb, var(--jl-navy) 55%, transparent);
 }
 
 .jl-search__panel {
@@ -955,7 +955,7 @@ jl-hotspots {
   max-height: 100vh;
   overflow-y: auto;
   background: var(--jl-white);
-  box-shadow: 0 30px 60px rgba(11, 26, 46, 0.25);
+  box-shadow: 0 30px 60px color-mix(in srgb, var(--jl-navy) 25%, transparent);
   animation: jlSearchIn 0.4s var(--jl-ease) both;
 }
 
@@ -975,7 +975,7 @@ jl-hotspots {
 }
 
 .jl-search__bar {
-  border-bottom: 1px solid #e1e3e7;
+  border-bottom: 1px solid var(--jl-line);
 }
 
 .jl-search__bar-inner {
@@ -1027,7 +1027,7 @@ jl-hotspots {
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: #c9cdd4;
+  background: var(--jl-line-2);
   color: var(--jl-white);
   font-size: 1.6rem;
   cursor: pointer;
@@ -1113,7 +1113,7 @@ jl-hotspots {
   justify-content: space-between;
   align-items: center;
   min-height: 4.8rem;
-  border-bottom: 1px solid #e1e3e7;
+  border-bottom: 1px solid var(--jl-line);
   font-family: var(--jl-font-cn);
   font-size: 2.1rem;
   font-weight: 800;
@@ -1173,7 +1173,7 @@ jl-hotspots {
   align-items: center;
   gap: 1.2rem;
   padding: 1rem 0;
-  border-bottom: 1px solid #e1e3e7;
+  border-bottom: 1px solid var(--jl-line);
 }
 
 .jl-search__card-media {
@@ -1210,7 +1210,7 @@ jl-hotspots {
 .jl-search__card-sub {
   display: block;
   font-size: 1.3rem;
-  color: #6b7380;
+  color: var(--jl-muted);
 }
 
 .jl-search__card-price {
@@ -1252,7 +1252,7 @@ jl-hotspots {
   }
 
   .jl-search__input::placeholder {
-    color: #a3aab5;
+    color: var(--jl-subtle);
   }
 
   .jl-search__clear {
@@ -1279,7 +1279,7 @@ jl-hotspots {
   .jl-search__close {
     width: 4.8rem;
     height: 4.8rem;
-    border: 1px solid #e1e3e7;
+    border: 1px solid var(--jl-line);
     border-radius: 50%;
   }
 
@@ -1479,12 +1479,12 @@ html body .jl-pdp__thumb-img {
   border-radius: 10px;
   background: var(--jl-white);
   color: var(--jl-ink);
-  box-shadow: 0 30px 80px rgba(11, 26, 46, 0.35);
+  box-shadow: 0 30px 80px color-mix(in srgb, var(--jl-navy) 35%, transparent);
   overflow: auto;
 }
 
 .jl-qa::backdrop {
-  background: rgba(11, 26, 46, 0.55);
+  background: color-mix(in srgb, var(--jl-navy) 55%, transparent);
 }
 
 .jl-qa[open] {
@@ -1508,7 +1508,7 @@ html body .jl-pdp__thumb-img {
   width: 4.4rem;
   height: 4.4rem;
   padding: 0;
-  border: 1px solid #e1e3e7;
+  border: 1px solid var(--jl-line);
   border-radius: 50%;
   background: var(--jl-white);
   color: var(--jl-navy);
@@ -1613,7 +1613,7 @@ html body .jl-pdp__thumb-img {
   min-width: 5.2rem;
   min-height: 4.4rem;
   padding: 0 1.4rem;
-  border: 1px solid #c9cdd4;
+  border: 1px solid var(--jl-line-2);
   border-radius: 4px;
   background: var(--jl-white);
   color: var(--jl-ink);
@@ -1637,7 +1637,7 @@ html body .jl-pdp__thumb-img {
 }
 
 .jl-qa__chip.is-unavailable {
-  color: #a3aab5;
+  color: var(--jl-subtle);
   text-decoration: line-through;
 }
 
@@ -1660,7 +1660,7 @@ html body .jl-pdp__thumb-img {
   flex: none;
   display: inline-flex;
   align-items: center;
-  border: 1px solid #c9cdd4;
+  border: 1px solid var(--jl-line-2);
   border-radius: 4px;
 }
 
@@ -1705,8 +1705,8 @@ html body .jl-pdp__thumb-img {
   margin: 0;
   padding: 1rem 1.2rem;
   border-radius: 4px;
-  background: #fdecec;
-  color: #8a1c1c;
+  background: var(--jl-error-bg);
+  color: var(--jl-error);
   font-size: 1.4rem;
 }
 

@@ -8,6 +8,695 @@
     "theme_support_url": "https://support.shopify.com/"
   },
   {
+    "name": "Jetline · Colors & fonts",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Brand colors"
+      },
+      {
+        "type": "color",
+        "id": "jl_color_primary",
+        "label": "Primary (buttons, headings, dark bands)",
+        "default": "#0b1a2e"
+      },
+      {
+        "type": "color",
+        "id": "jl_color_primary_hover",
+        "label": "Primary hover",
+        "default": "#1d3352"
+      },
+      {
+        "type": "color",
+        "id": "jl_color_heading",
+        "label": "Headings",
+        "default": "#0b1a2e"
+      },
+      {
+        "type": "color",
+        "id": "jl_color_text",
+        "label": "Body text",
+        "default": "#3e4754"
+      },
+      {
+        "type": "color",
+        "id": "jl_color_muted",
+        "label": "Secondary text",
+        "default": "#5c6470"
+      },
+      {
+        "type": "color",
+        "id": "jl_color_subtle",
+        "label": "Tertiary text",
+        "default": "#9aa6b6"
+      },
+      {
+        "type": "color",
+        "id": "jl_color_on_dark",
+        "label": "Text on dark backgrounds",
+        "default": "#b7c1ce"
+      },
+      {
+        "type": "header",
+        "content": "Backgrounds & lines"
+      },
+      {
+        "type": "color",
+        "id": "jl_color_white",
+        "label": "Page background / white",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "jl_color_bg_soft",
+        "label": "Soft background (sections)",
+        "default": "#ecedef"
+      },
+      {
+        "type": "color",
+        "id": "jl_color_bg_light",
+        "label": "Light background (cards, boxes)",
+        "default": "#f3f4f6"
+      },
+      {
+        "type": "color",
+        "id": "jl_color_bg_image",
+        "label": "Image placeholder background",
+        "default": "#f1f2f4"
+      },
+      {
+        "type": "color",
+        "id": "jl_color_line",
+        "label": "Lines and borders",
+        "default": "#e1e3e7"
+      },
+      {
+        "type": "color",
+        "id": "jl_color_line_strong",
+        "label": "Input and chip borders",
+        "default": "#c9cdd4"
+      },
+      {
+        "type": "color",
+        "id": "jl_color_dark_line",
+        "label": "Lines on dark backgrounds",
+        "default": "#22344d"
+      },
+      {
+        "type": "header",
+        "content": "Messages"
+      },
+      {
+        "type": "color",
+        "id": "jl_color_error",
+        "label": "Error text",
+        "default": "#8a1c1c"
+      },
+      {
+        "type": "color",
+        "id": "jl_color_error_bg",
+        "label": "Error background",
+        "default": "#fdecec"
+      },
+      {
+        "type": "header",
+        "content": "Fonts (Google Fonts)"
+      },
+      {
+        "type": "text",
+        "id": "jl_font_heading",
+        "label": "Headings font",
+        "default": "Barlow Condensed",
+        "info": "Exact Google Fonts family name."
+      },
+      {
+        "type": "text",
+        "id": "jl_font_body",
+        "label": "Body font",
+        "default": "Barlow"
+      },
+      {
+        "type": "text",
+        "id": "jl_font_accent",
+        "label": "Accent font (home eyebrows, hero copy, footer)",
+        "default": "Inter"
+      }
+    ]
+  },
+  {
+    "name": "Jetline · Texts",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Products & quick add"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_add_to_cart",
+        "label": "Add to cart button",
+        "default": "Add to cart"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_adding",
+        "label": "Adding (while adding)",
+        "default": "Adding…"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_added",
+        "label": "Added confirmation",
+        "default": "Added ✓"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_sold_out",
+        "label": "Sold out",
+        "default": "Sold out"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_unavailable",
+        "label": "Unavailable",
+        "default": "Unavailable"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_badge_best",
+        "label": "Badge: best seller (tag best-seller)",
+        "default": "Best seller"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_badge_new",
+        "label": "Badge: new (tag new)",
+        "default": "New"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_badge_sale",
+        "label": "Badge: sale",
+        "default": "Sale"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_price_from",
+        "label": "Price prefix when it varies",
+        "default": "From"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_view_details",
+        "label": "Quick add: view details link",
+        "default": "View full details →"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_quantity",
+        "label": "Quantity label",
+        "default": "Qty"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_in_stock",
+        "label": "Product: in stock line",
+        "default": "<strong>In stock</strong> and ready to ship"
+      },
+      {
+        "type": "header",
+        "content": "Collection & filters"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_home",
+        "label": "Breadcrumb: Home",
+        "default": "Home"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_shop_all",
+        "label": "Shop all collection title",
+        "default": "Shop all"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_filters",
+        "label": "Filters button",
+        "default": "Filters"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_hide_filters",
+        "label": "Hide filters button",
+        "default": "Hide filters"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_refine",
+        "label": "Search results filter title",
+        "default": "Refine"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_sort_prefix",
+        "label": "Sort prefix",
+        "default": "Sort:"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_clear_all",
+        "label": "Clear all filters link",
+        "default": "Clear all"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_hide_sold_out",
+        "label": "Hide sold out switch",
+        "default": "Hide sold out"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_show_products",
+        "label": "Mobile filters button ([count] = number)",
+        "default": "Show [count] products"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_product_singular",
+        "label": "Word: product",
+        "default": "product"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_product_plural",
+        "label": "Word: products",
+        "default": "products"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_showing",
+        "label": "Showing count ([shown], [total])",
+        "default": "Showing [shown] of [total] products"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_load_more",
+        "label": "Load more button",
+        "default": "Load more"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_loading",
+        "label": "Loading",
+        "default": "Loading…"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_no_match",
+        "label": "No products match",
+        "default": "No products match"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_clear_filters",
+        "label": "Clear filters button",
+        "default": "Clear filters"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_help_title",
+        "label": "Size help box: title",
+        "default": "Not sure of your size?"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_help_text",
+        "label": "Size help box: text",
+        "default": "Tell us your collar and chest size and our crew will help."
+      },
+      {
+        "type": "text",
+        "id": "jl_t_help_button",
+        "label": "Size help box: button",
+        "default": "Size guide"
+      },
+      {
+        "type": "header",
+        "content": "Search"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_search",
+        "label": "Search button",
+        "default": "Search"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_search_placeholder",
+        "label": "Search field placeholder",
+        "default": "Search Jetline"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_trending",
+        "label": "Search: trending label",
+        "default": "Trending"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_collections",
+        "label": "Search: collections label",
+        "default": "Collections"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_popular",
+        "label": "Search: popular label",
+        "default": "Popular right now"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_view_all",
+        "label": "Search: view all results",
+        "default": "View all results"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_results_for",
+        "label": "Results label ([count])",
+        "default": "[count] results for"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_result_for",
+        "label": "Result label, one ([count])",
+        "default": "[count] result for"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_no_results",
+        "label": "No results for",
+        "default": "No results for"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_no_results_hint",
+        "label": "Search overlay: no results hint",
+        "default": "Try “pilot shirt” or browse our best sellers."
+      },
+      {
+        "type": "text",
+        "id": "jl_t_no_results_text",
+        "label": "Search page: no results text",
+        "default": "Check the spelling or try a broader term like “shirt” or “jacket”."
+      },
+      {
+        "type": "text",
+        "id": "jl_t_cancel",
+        "label": "Search: cancel",
+        "default": "Cancel"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_clear",
+        "label": "Search: clear",
+        "default": "Clear"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_related",
+        "label": "Search: related label",
+        "default": "Related:"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_tab_products",
+        "label": "Search tab: products",
+        "default": "Products"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_tab_pages",
+        "label": "Search tab: pages",
+        "default": "Pages & guides"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_no_filter_match",
+        "label": "Search: no products match filters",
+        "default": "No products match these filters"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_no_pages",
+        "label": "Search: no pages match",
+        "default": "No pages or guides match"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_page_label",
+        "label": "Search: page label",
+        "default": "Page"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_guide_label",
+        "label": "Search: guide label",
+        "default": "Guide"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_read_more",
+        "label": "Search: read more",
+        "default": "Read more →"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_next_page",
+        "label": "Next page",
+        "default": "Next page"
+      },
+      {
+        "type": "header",
+        "content": "Cart & side cart"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_item_singular",
+        "label": "Word: item",
+        "default": "item"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_item_plural",
+        "label": "Word: items",
+        "default": "items"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_continue",
+        "label": "Cart: continue shopping",
+        "default": "← Continue shopping"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_empty_text",
+        "label": "Cart empty text",
+        "default": "Find your next shirt for the flight deck."
+      },
+      {
+        "type": "text",
+        "id": "jl_t_shop_now",
+        "label": "Cart empty button",
+        "default": "Shop now"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_ship_away",
+        "label": "Free shipping progress ([amount])",
+        "default": "You are [amount] away from free shipping"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_ship_unlocked",
+        "label": "Free shipping unlocked",
+        "default": "You unlocked free shipping"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_col_product",
+        "label": "Cart column: product",
+        "default": "Product"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_col_qty",
+        "label": "Cart column: quantity",
+        "default": "Quantity"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_col_total",
+        "label": "Cart column: total",
+        "default": "Total"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_each",
+        "label": "Cart: price each",
+        "default": "each"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_change_size",
+        "label": "Cart: change size",
+        "default": "Change size"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_remove",
+        "label": "Cart: remove",
+        "default": "Remove"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_order_note",
+        "label": "Cart: order note label",
+        "default": "Order note (optional)"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_discount",
+        "label": "Cart: discount label",
+        "default": "Discount code"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_enter_code",
+        "label": "Cart: discount placeholder",
+        "default": "Enter code"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_apply",
+        "label": "Cart: apply button",
+        "default": "Apply"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_summary",
+        "label": "Cart: summary title",
+        "default": "Summary"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_subtotal",
+        "label": "Cart: subtotal",
+        "default": "Subtotal"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_shipping",
+        "label": "Cart: shipping",
+        "default": "Shipping"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_calc_checkout",
+        "label": "Cart: shipping at checkout",
+        "default": "Calculated at checkout"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_free",
+        "label": "Cart: free shipping value",
+        "default": "Free"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_total",
+        "label": "Cart: total",
+        "default": "Total"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_pair_it",
+        "label": "Side cart: pair it with",
+        "default": "Pair it with"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_add_short",
+        "label": "Side cart: + add",
+        "default": "+ Add"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_view_cart",
+        "label": "Side cart: view full cart",
+        "default": "View full cart"
+      },
+      {
+        "type": "header",
+        "content": "Contact form"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_f_name",
+        "label": "Contact: name label",
+        "default": "Name"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_f_phone",
+        "label": "Contact: phone label",
+        "default": "Phone"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_f_optional",
+        "label": "Contact: optional",
+        "default": "(optional)"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_f_email",
+        "label": "Contact: email label",
+        "default": "Email"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_f_message",
+        "label": "Contact: message label",
+        "default": "Message"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_f_name_ph",
+        "label": "Contact: name placeholder",
+        "default": "Your name"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_f_email_ph",
+        "label": "Contact: email placeholder",
+        "default": "you@email.com"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_f_phone_ph",
+        "label": "Contact: phone placeholder",
+        "default": "+1 305 000 0000"
+      },
+      {
+        "type": "text",
+        "id": "jl_t_f_sent",
+        "label": "Contact: sent title",
+        "default": "Message sent"
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.logo.name",
     "settings": [
       {

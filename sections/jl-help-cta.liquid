@@ -61,7 +61,7 @@
   .jl-help__shade {
     position: absolute;
     inset: 0;
-    background: linear-gradient(0deg, var(--jl-navy) 45%, rgba(11, 26, 46, 0.35) 100%);
+    background: linear-gradient(0deg, var(--jl-navy) 45%, color-mix(in srgb, var(--jl-navy) 35%, transparent) 100%);
   }
 
   .jl-help__content {
@@ -82,7 +82,7 @@
   .jl-help__text {
     margin: 1.4rem 0 0;
     font-size: 1.5rem;
-    color: #c9d1dc;
+    color: var(--jl-on-dark);
   }
 
   .jl-help__btn {
@@ -108,7 +108,7 @@
     }
 
     .jl-help__shade {
-      background: linear-gradient(90deg, var(--jl-navy) 42%, rgba(11, 26, 46, 0.15) 100%);
+      background: linear-gradient(90deg, var(--jl-navy) 42%, color-mix(in srgb, var(--jl-navy) 15%, transparent) 100%);
     }
 
     .jl-help__content {

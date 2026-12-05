@@ -3,7 +3,7 @@
   assign image = section.settings.image | default: product.featured_image
   assign link = section.settings.button_link | default: product.url | default: routes.all_products_collection_url
 -%}
-<section class="jl jl-bp" aria-labelledby="JlBpTitle-{{ section.id }}">
+<section class="jl jl-bp" style="--jl-bp-bg: {{ section.settings.bg_color }}; --jl-bp-accent: {{ section.settings.accent_color }};" aria-labelledby="JlBpTitle-{{ section.id }}">
   <div class="jl-wrap jl-bp__inner">
     <div class="jl-bp__media">
       {%- if image != blank -%}
@@ -94,9 +94,8 @@
 
 {% stylesheet %}
   .jl-bp {
-    --jl-bp-bg: #efebe3;
     background: var(--jl-bp-bg);
-    font-family: Inter, var(--jl-font-body);
+    font-family: var(--jl-font-accent);
     overflow-x: clip;
   }
 
@@ -138,7 +137,7 @@
     flex-direction: column;
     background: var(--jl-white);
     border-radius: 18px;
-    box-shadow: 0 40px 80px rgba(11, 26, 46, 0.16);
+    box-shadow: 0 40px 80px color-mix(in srgb, var(--jl-navy) 16%, transparent);
     transform: rotate(-1.2deg);
     transition: transform 0.5s var(--jl-ease);
     animation: jlBpIn 1s var(--jl-ease) both;
@@ -174,7 +173,7 @@
     font-family: 'IBM Plex Mono', monospace;
     font-size: 1.1rem;
     letter-spacing: 0.2em;
-    color: #4a5462;
+    color: var(--jl-muted);
     text-transform: uppercase;
   }
 
@@ -194,7 +193,7 @@
   .jl-bp__city {
     font-size: 1.1rem;
     letter-spacing: 0.14em;
-    color: #4a5462;
+    color: var(--jl-muted);
     text-transform: uppercase;
   }
 
@@ -207,12 +206,12 @@
     display: flex;
     align-items: center;
     gap: 1rem;
-    color: #a8811a;
+    color: var(--jl-bp-accent);
   }
 
   .jl-bp__path span {
     flex: 1;
-    border-top: 1px dashed #c9a227;
+    border-top: 1px dashed var(--jl-bp-accent);
   }
 
   .jl-bp__path svg {
@@ -225,7 +224,7 @@
     margin: 0 0 0.6rem;
     font-size: 1rem;
     letter-spacing: 0.2em;
-    color: #4a5462;
+    color: var(--jl-muted);
     text-transform: uppercase;
   }
 
@@ -250,8 +249,8 @@
     gap: 1.6rem;
     margin: 0;
     padding: 1.8rem 0;
-    border-top: 1px solid #e6e2d8;
-    border-bottom: 1px solid #e6e2d8;
+    border-top: 1px solid color-mix(in srgb, var(--jl-bp-bg) 85%, var(--jl-navy));
+    border-bottom: 1px solid color-mix(in srgb, var(--jl-bp-bg) 85%, var(--jl-navy));
   }
 
   .jl-bp__data dd {
@@ -281,7 +280,7 @@
     position: relative;
     height: 0;
     margin: 0 2.4rem;
-    border-top: 2px dashed #d9d4c8;
+    border-top: 2px dashed color-mix(in srgb, var(--jl-bp-bg) 75%, var(--jl-navy));
   }
 
   .jl-bp__tear span {
@@ -314,7 +313,7 @@
     font-family: 'IBM Plex Mono', monospace;
     font-size: 1.1rem;
     letter-spacing: 0.2em;
-    color: #4a5462;
+    color: var(--jl-muted);
   }
 
   /* display set explicitly: Dawn hides empty divs */
@@ -323,7 +322,7 @@
     flex: 1;
     max-width: 14rem;
     height: 5.2rem;
-    background: repeating-linear-gradient(90deg, #0b1a2e 0 3px, transparent 3px 5px, #0b1a2e 5px 6px, transparent 6px 10px, #0b1a2e 10px 14px, transparent 14px 16px);
+    background: repeating-linear-gradient(90deg, var(--jl-navy) 0 3px, transparent 3px 5px, var(--jl-navy) 5px 6px, transparent 6px 10px, var(--jl-navy) 10px 14px, transparent 14px 16px);
   }
 
   .jl .jl-bp__cta {
@@ -418,7 +417,7 @@
       height: auto;
       margin: 2.4rem 0;
       border-top: 0;
-      border-left: 2px dashed #d9d4c8;
+      border-left: 2px dashed color-mix(in srgb, var(--jl-bp-bg) 75%, var(--jl-navy));
     }
 
     .jl-bp__tear span {
@@ -448,7 +447,7 @@
       width: 10rem;
       max-width: none;
       height: 19rem;
-      background: repeating-linear-gradient(0deg, #0b1a2e 0 3px, transparent 3px 5px, #0b1a2e 5px 6px, transparent 6px 10px, #0b1a2e 10px 14px, transparent 14px 16px);
+      background: repeating-linear-gradient(0deg, var(--jl-navy) 0 3px, transparent 3px 5px, var(--jl-navy) 5px 6px, transparent 6px 10px, var(--jl-navy) 10px 14px, transparent 14px 16px);
     }
   }
 
@@ -467,6 +466,8 @@
   "class": "section jl-section",
   "settings": [
     { "type": "product", "id": "product", "label": "Product" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#EFEBE3" },
+    { "type": "color", "id": "accent_color", "label": "Accent (route line)", "default": "#A8811A" },
     { "type": "image_picker", "id": "image", "label": "Image" },
     { "type": "text", "id": "image_alt", "label": "Image alt text" },
     { "type": "text", "id": "tag", "label": "Image tag", "default": "Now boarding · Best seller" },

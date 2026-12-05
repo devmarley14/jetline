@@ -5,6 +5,7 @@
   if free_threshold > 0
     assign progress = cart.items_subtotal_price | times: 100 | divided_by: free_threshold
   endif
+  assign left_money = left | money
   if progress > 100
     assign progress = 100
   endif
@@ -14,18 +15,18 @@
 <section class="jl jl-cartp">
   <div class="jl-wrap jl-wrap--wide jl-cartp__head">
     <div>
-      <p class="jl-eyebrow jl-cartp__count">{{ cart.item_count }} {% if cart.item_count == 1 %}item{% else %}items{% endif %}</p>
+      <p class="jl-eyebrow jl-cartp__count">{{ cart.item_count }} {% if cart.item_count == 1 %}{{ settings.jl_t_item_singular }}{% else %}{{ settings.jl_t_item_plural }}{% endif %}</p>
       <h1 class="jl-h1 jl-cartp__title">{{ 'sections.cart.title' | t }}</h1>
     </div>
-    <a class="jl-cartp__continue" href="{{ section.settings.continue_url | default: routes.all_products_collection_url }}">← Continue shopping</a>
+    <a class="jl-cartp__continue" href="{{ section.settings.continue_url | default: routes.all_products_collection_url }}">{{ settings.jl_t_continue }}</a>
   </div>
 
   {%- if cart == empty -%}
     <div class="jl-wrap jl-wrap--wide">
       <div class="jl-cartp__empty">
         <p class="jl-cartp__empty-title">{{ 'sections.cart.empty' | t }}</p>
-        <p>Find your next shirt for the flight deck.</p>
-        <a class="jl-btn" href="{{ routes.all_products_collection_url }}">Shop now</a>
+        <p>{{ settings.jl_t_empty_text }}</p>
+        <a class="jl-btn" href="{{ routes.all_products_collection_url }}">{{ settings.jl_t_shop_now }}</a>
       </div>
     </div>
   {%- else -%}
@@ -37,9 +38,9 @@
               {%- render 'jl-icon', name: 'truck' -%}
               <strong>
                 {%- if left > 0 -%}
-                  You are {{ left | money }} away from free shipping
+                  {{ settings.jl_t_ship_away | replace: '[amount]', left_money }}
                 {%- else -%}
-                  You unlocked free shipping
+                  {{ settings.jl_t_ship_unlocked }}
                 {%- endif -%}
               </strong>
             </div>
@@ -48,7 +49,7 @@
         {%- endif -%}
 
         <div class="jl-cartp__thead" aria-hidden="true">
-          <span>Product</span><span>Quantity</span><span>Total</span>
+          <span>{{ settings.jl_t_col_product }}</span><span>{{ settings.jl_t_col_qty }}</span><span>{{ settings.jl_t_col_total }}</span>
         </div>
 
         <ul class="jl-list jl-cartp__lines" role="list">
@@ -71,12 +72,12 @@
                       <div class="jl-cartp__meta">{{ property.first }}: {{ property.last }}</div>
                     {%- endif -%}
                   {%- endfor -%}
-                  <div class="jl-cartp__meta">{{ item.final_price | money }} each</div>
+                  <div class="jl-cartp__meta">{{ item.final_price | money }} {{ settings.jl_t_each }}</div>
                   {%- for discount in item.line_level_discount_allocations -%}
                     <div class="jl-cartp__meta">{{ discount.discount_application.title }} (−{{ discount.amount | money }})</div>
                   {%- endfor -%}
                   {%- unless item.product.has_only_default_variant -%}
-                    <a href="{{ item.url }}" class="jl-cartp__change">Change size</a>
+                    <a href="{{ item.url }}" class="jl-cartp__change">{{ settings.jl_t_change_size }}</a>
                   {%- endunless -%}
                 </div>
               </div>
@@ -95,7 +96,7 @@
                   >
                   <button type="button" data-jl-qty="1" aria-label="Increase quantity of {{ item.product.title | escape }}">+</button>
                 </div>
-                <a href="{{ item.url_to_remove }}" class="jl-cartp__remove">Remove<span class="visually-hidden"> {{ item.product.title }}</span></a>
+                <a href="{{ item.url_to_remove }}" class="jl-cartp__remove">{{ settings.jl_t_remove }}<span class="visually-hidden"> {{ item.product.title }}</span></a>
               </div>
               <span class="jl-cartp__total">{{ item.final_line_price | money }}</span>
             </li>
@@ -104,14 +105,14 @@
 
         <div class="jl-cartp__extras">
           <div>
-            <label class="jl-cartp__label" for="JlCartNote">Order note (optional)</label>
+            <label class="jl-cartp__label" for="JlCartNote">{{ settings.jl_t_order_note }}</label>
             <textarea id="JlCartNote" name="note" class="jl-cartp__input jl-cartp__note" placeholder="{{ section.settings.note_placeholder }}">{{ cart.note }}</textarea>
           </div>
           <div>
-            <label class="jl-cartp__label" for="JlDiscount">Discount code</label>
+            <label class="jl-cartp__label" for="JlDiscount">{{ settings.jl_t_discount }}</label>
             <div class="jl-cartp__code">
-              <input id="JlDiscount" type="text" class="jl-cartp__input" placeholder="Enter code" autocomplete="off" data-jl-discount>
-              <button type="button" class="jl-cartp__apply" data-jl-discount-apply>Apply</button>
+              <input id="JlDiscount" type="text" class="jl-cartp__input" placeholder="{{ settings.jl_t_enter_code }}" autocomplete="off" data-jl-discount>
+              <button type="button" class="jl-cartp__apply" data-jl-discount-apply>{{ settings.jl_t_apply }}</button>
             </div>
             {%- for discount in cart.cart_level_discount_applications -%}
               <p class="jl-cartp__applied">✓ {{ discount.title }} (−{{ discount.total_allocated_amount | money }})</p>
@@ -121,9 +122,9 @@
       </div>
 
       <aside class="jl-cartp__summary" aria-label="Order summary">
-        <h2 class="jl-cartp__summary-title">Summary</h2>
+        <h2 class="jl-cartp__summary-title">{{ settings.jl_t_summary }}</h2>
         <div class="jl-cartp__row">
-          <span>Subtotal ({{ cart.item_count }} {% if cart.item_count == 1 %}item{% else %}items{% endif %})</span>
+          <span>{{ settings.jl_t_subtotal }} ({{ cart.item_count }} {% if cart.item_count == 1 %}{{ settings.jl_t_item_singular }}{% else %}{{ settings.jl_t_item_plural }}{% endif %})</span>
           <span>{{ cart.items_subtotal_price | money }}</span>
         </div>
         {%- for discount in cart.cart_level_discount_applications -%}
@@ -133,11 +134,11 @@
           </div>
         {%- endfor -%}
         <div class="jl-cartp__row">
-          <span>Shipping</span>
-          <span>{% if left > 0 or free_threshold == 0 %}Calculated at checkout{% else %}Free{% endif %}</span>
+          <span>{{ settings.jl_t_shipping }}</span>
+          <span>{% if left > 0 or free_threshold == 0 %}{{ settings.jl_t_calc_checkout }}{% else %}{{ settings.jl_t_free }}{% endif %}</span>
         </div>
         <div class="jl-cartp__grand">
-          <span>Total</span>
+          <span>{{ settings.jl_t_total }}</span>
           <span>{{ cart.total_price | money }}</span>
         </div>
         <p class="jl-cartp__tax">{{ section.settings.tax_note }}</p>
@@ -300,7 +301,7 @@
     column-gap: 1.4rem;
     row-gap: 0.8rem;
     padding: 1.8rem 0;
-    border-bottom: 1px solid #e1e3e7;
+    border-bottom: 1px solid var(--jl-line);
   }
 
   .jl-cartp__product {
@@ -361,7 +362,7 @@
   .jl-cartp__qty {
     display: inline-flex;
     align-items: center;
-    border: 1px solid #c9cdd4;
+    border: 1px solid var(--jl-line-2);
     border-radius: 4px;
   }
 
@@ -426,7 +427,7 @@
     width: 100%;
     min-height: 5rem;
     padding: 0 1.4rem;
-    border: 1px solid #c9cdd4;
+    border: 1px solid var(--jl-line-2);
     border-radius: 4px;
     background: var(--jl-white);
     color: var(--jl-ink);

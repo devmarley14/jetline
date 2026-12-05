@@ -112,7 +112,7 @@
   /* Mobile follows HomeMobile, 990+ follows the desktop Home artboard */
   .jl-foot {
     background: var(--jl-navy);
-    color: #b7c1ce;
+    color: var(--jl-on-dark);
   }
 
   .jl-foot__only-desktop {
@@ -197,7 +197,7 @@
     padding: 0.5rem 0;
     font-size: 1.4rem;
     line-height: 1.4;
-    color: #b7c1ce;
+    color: var(--jl-on-dark);
     transition: color 0.2s;
   }
 
@@ -224,7 +224,7 @@
     flex: 1;
     min-width: 0;
     padding: 0 1.2rem;
-    border: 1px solid #2a3a52;
+    border: 1px solid var(--jl-dark-line);
     border-right: 0;
     border-radius: 4px 0 0 4px;
     background: transparent;
@@ -233,7 +233,7 @@
   }
 
   .jl-foot__field input::placeholder {
-    color: #8794a6;
+    color: var(--jl-on-dark);
   }
 
   .jl-foot__field input:focus-visible {
@@ -279,7 +279,7 @@
     gap: 1.6rem;
     width: 100%;
     padding-top: 1.8rem;
-    border-top: 1px solid #1c2a3f;
+    border-top: 1px solid var(--jl-dark-line);
   }
 
   .jl-foot__pay {
@@ -314,8 +314,8 @@
 
   @media screen and (min-width: 990px) {
     .jl-foot {
-      color: #c5cdd8;
-      font-family: Inter, var(--jl-font-body);
+      color: var(--jl-on-dark);
+      font-family: var(--jl-font-accent);
       font-size: 1.3rem;
     }
 
@@ -349,7 +349,7 @@
     .jl-foot__heading,
     .jl-foot__news .jl-foot__heading {
       margin: 0 0 1.4rem;
-      font-family: Inter, var(--jl-font-body);
+      font-family: var(--jl-font-accent);
       font-size: 1.2rem;
       font-weight: 600;
       letter-spacing: 0.1em;
@@ -357,7 +357,7 @@
 
     .jl-foot__links a {
       font-size: 1.3rem;
-      color: #c5cdd8;
+      color: var(--jl-on-dark);
     }
 
     .jl-foot__field input {
@@ -370,7 +370,7 @@
     }
 
     .jl-foot__field input::placeholder {
-      color: #6b7380;
+      color: var(--jl-muted);
     }
 
     .jl-foot__submit {
@@ -385,7 +385,7 @@
     .jl-foot__bottom {
       max-width: none;
       padding: 0;
-      border-top: 1px solid #22344d;
+      border-top: 1px solid var(--jl-dark-line);
     }
 
     .jl-foot__bottom-inner {

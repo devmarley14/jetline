@@ -180,12 +180,12 @@
     border-radius: 10px;
     background: var(--jl-white);
     color: var(--jl-ink);
-    box-shadow: 0 30px 80px rgba(11, 26, 46, 0.35);
+    box-shadow: 0 30px 80px color-mix(in srgb, var(--jl-navy) 35%, transparent);
     overflow: auto;
   }
 
   .jl-sg::backdrop {
-    background: rgba(11, 26, 46, 0.55);
+    background: color-mix(in srgb, var(--jl-navy) 55%, transparent);
   }
 
   .jl-sg[open] {
@@ -210,7 +210,7 @@
     width: 4.4rem;
     height: 4.4rem;
     padding: 0;
-    border: 1px solid #e1e3e7;
+    border: 1px solid var(--jl-line);
     border-radius: 50%;
     background: var(--jl-white);
     color: var(--jl-navy);
@@ -257,7 +257,7 @@
     flex: none;
     min-height: 4.2rem;
     padding: 0 1.6rem;
-    border: 1px solid #c9cdd4;
+    border: 1px solid var(--jl-line-2);
     border-radius: 999px;
     background: var(--jl-white);
     color: var(--jl-ink);
@@ -291,7 +291,7 @@
 
   .jl-sg__table-wrap {
     overflow-x: auto;
-    border: 1px solid #e1e3e7;
+    border: 1px solid var(--jl-line);
     border-radius: 8px;
   }
 
@@ -311,7 +311,7 @@
   .jl-sg__table th,
   .jl-sg__table td {
     padding: 1.2rem 1rem;
-    border-bottom: 1px solid #e1e3e7;
+    border-bottom: 1px solid var(--jl-line);
     white-space: nowrap;
   }
 

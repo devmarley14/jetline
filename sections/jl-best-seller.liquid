@@ -89,7 +89,7 @@
     right: 0;
     bottom: 0;
     height: 35%;
-    background: linear-gradient(180deg, rgba(236, 237, 239, 0) 0%, var(--jl-mist) 100%);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--jl-mist) 0%, transparent) 0%, var(--jl-mist) 100%);
   }
 
   .jl-bs__content {
@@ -112,7 +112,7 @@
     margin: 1.6rem 0 2.4rem;
     font-size: 1.5rem;
     line-height: 1.55;
-    color: #4a5462;
+    color: var(--jl-muted);
   }
 
   .jl-bs__list {
@@ -231,7 +231,7 @@
     .jl-bs__fade {
       inset: 0;
       height: auto;
-      background: linear-gradient(90deg, var(--jl-mist) 0%, rgba(236, 237, 239, 0.75) 12%, rgba(236, 237, 239, 0) 38%);
+      background: linear-gradient(90deg, var(--jl-mist) 0%, color-mix(in srgb, var(--jl-mist) 75%, transparent) 12%, color-mix(in srgb, var(--jl-mist) 0%, transparent) 38%);
     }
 
     .jl-bs__content {

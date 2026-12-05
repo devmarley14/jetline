@@ -22,7 +22,7 @@
 <section class="jl jl-pdp" id="JlProduct-{{ section.id }}">
   {%- if section.settings.show_breadcrumb -%}
     <nav class="jl-wrap jl-wrap--wide jl-pdp__crumbs" aria-label="Breadcrumb">
-      <a href="{{ routes.root_url }}">Home</a>
+      <a href="{{ routes.root_url }}">{{ settings.jl_t_home }}</a>
       {%- if breadcrumb_collection != blank %}
         <span aria-hidden="true">/</span> <a href="{{ breadcrumb_collection.url }}">{{ breadcrumb_collection.title }}</a>
       {%- endif %}
@@ -137,9 +137,9 @@
           <span class="jl-pdp__dot" aria-hidden="true"><span></span></span>
           <span data-jl-stock>
             {%- if current_variant.available -%}
-              <strong>In stock</strong> and ready to ship
+              {{ settings.jl_t_in_stock }}
             {%- else -%}
-              <strong>Sold out</strong>
+              <strong>{{ settings.jl_t_sold_out }}</strong>
             {%- endif -%}
           </span>
         </li>
@@ -215,7 +215,7 @@
         {%- endunless -%}
 
         <div class="jl-pdp__field jl-pdp__field--qty">
-          <label class="jl-pdp__label" for="JlQty-{{ section.id }}">Qty</label>
+          <label class="jl-pdp__label" for="JlQty-{{ section.id }}">{{ settings.jl_t_quantity }}</label>
           <div class="jl-pdp__select">
             <select id="JlQty-{{ section.id }}" class="jl-pdp__control" name="quantity" form="{{ product_form_id }}">
               {%- for i in (1..10) -%}
@@ -304,7 +304,7 @@
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #6b7380;
+    color: var(--jl-muted);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -385,7 +385,7 @@
     border-radius: 50%;
     background: var(--jl-white);
     color: var(--jl-navy);
-    box-shadow: 0 4px 14px rgba(11, 26, 46, 0.12);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--jl-navy) 12%, transparent);
   }
 
   .jl-pdp__zoom .jl-icon {
@@ -438,7 +438,7 @@
     background: var(--jl-white);
     color: var(--jl-navy);
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(11, 26, 46, 0.12);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--jl-navy) 12%, transparent);
     transition: opacity 0.25s;
   }
 
@@ -470,7 +470,7 @@
     width: 6.4rem;
     height: 7.8rem;
     padding: 0;
-    border: 1px solid #e1e3e7;
+    border: 1px solid var(--jl-line);
     border-radius: 6px;
     overflow: hidden;
     background: var(--jl-cloud);
@@ -673,7 +673,7 @@
     width: 100%;
     height: 5rem;
     padding: 0 4.4rem 0 1.6rem;
-    border: 1px solid #c9cdd4;
+    border: 1px solid var(--jl-line-2);
     border-radius: 4px;
     background: var(--jl-white);
     color: var(--jl-ink);
@@ -761,8 +761,8 @@
   .jl-pdp__error {
     padding: 1.2rem 1.4rem;
     border-radius: 4px;
-    background: #fdecec;
-    color: #8a1c1c;
+    background: var(--jl-error-bg);
+    color: var(--jl-error);
     font-size: 1.4rem;
   }
 

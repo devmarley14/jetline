@@ -5,6 +5,7 @@
   window.jlQuickAdd = true;
 
   const ADDED_MS = 2200;
+  const L = Object.assign({ addToCart: 'Add to cart', adding: 'Adding…', added: 'Added ✓', soldOut: 'Sold out', unavailable: 'Unavailable', viewDetails: 'View full details →', quantity: 'Quantity' }, window.jlStrings || {});
   const cache = new Map();
   let dialog;
   let state;
@@ -99,14 +100,14 @@
           <div class="jl-qa__row">
             <div class="jl-qa__qty">
               <button type="button" data-jl-qa-step="-1" aria-label="Decrease quantity">−</button>
-              <label class="visually-hidden" for="JlQaQty">Quantity</label>
+              <label class="visually-hidden" for="JlQaQty">${escapeHtml(L.quantity)}</label>
               <input id="JlQaQty" type="number" min="1" value="1" inputmode="numeric" data-jl-qa-qty>
               <button type="button" data-jl-qa-step="1" aria-label="Increase quantity">+</button>
             </div>
-            <button type="button" class="jl-btn jl-qa__add" data-jl-qa-add><span data-jl-add-text>Add to cart</span></button>
+            <button type="button" class="jl-btn jl-qa__add" data-jl-qa-add><span data-jl-add-text>${escapeHtml(L.addToCart)}</span></button>
           </div>
           <p class="jl-qa__error" role="alert" data-jl-qa-error hidden></p>
-          <a class="jl-qa__link" data-jl-qa-link href="#">View full details →</a>
+          <a class="jl-qa__link" data-jl-qa-link href="#">${escapeHtml(L.viewDetails)}</a>
         </div>
       </div>`;
     document.body.appendChild(dialog);
@@ -164,7 +165,7 @@
     const add = dialog.querySelector('[data-jl-qa-add]');
     const label = add.querySelector('[data-jl-add-text]');
     dialog.querySelector('[data-jl-qa-price]').textContent = money(variant ? variant.price : product.price);
-    if (!add.classList.contains('is-added')) label.textContent = !variant ? 'Unavailable' : variant.available ? 'Add to cart' : 'Sold out';
+    if (!add.classList.contains('is-added')) label.textContent = !variant ? L.unavailable : variant.available ? L.addToCart : L.soldOut;
     add.disabled = !variant || !variant.available;
     const image = variant?.featured_image?.src || product.featured_image;
     if (image) dialog.querySelector('[data-jl-qa-img]').src = `${image}${image.includes('?') ? '&' : '?'}width=900`;
@@ -194,17 +195,17 @@
     const error = dialog.querySelector('[data-jl-qa-error]');
     if (!variant || !variant.available || add.getAttribute('aria-busy') === 'true') return;
     add.setAttribute('aria-busy', 'true');
-    add.querySelector('[data-jl-add-text]').textContent = 'Adding…';
+    add.querySelector('[data-jl-add-text]').textContent = L.adding;
     error.hidden = true;
     try {
       const qty = Math.max(1, parseInt(dialog.querySelector('[data-jl-qa-qty]').value, 10) || 1);
       await addToCart(variant.id, qty);
       add.removeAttribute('aria-busy');
-      flash(add, 'Added ✓');
-      if (state.trigger) flash(state.trigger, 'Added ✓');
+      flash(add, L.added);
+      if (state.trigger) flash(state.trigger, L.added);
     } catch (e) {
       add.removeAttribute('aria-busy');
-      add.querySelector('[data-jl-add-text]').textContent = 'Add to cart';
+      add.querySelector('[data-jl-add-text]').textContent = L.addToCart;
       error.textContent = e.message;
       error.hidden = false;
     }
@@ -219,10 +220,10 @@
       button.setAttribute('aria-busy', 'true');
       const label = button.querySelector('[data-jl-add-text]');
       button.dataset.jlLabel = button.dataset.jlLabel || label.textContent;
-      label.textContent = 'Adding…';
+      label.textContent = L.adding;
       try {
         await addToCart(button.dataset.jlVariant, 1);
-        flash(button, 'Added ✓');
+        flash(button, L.added);
       } catch (e) {
         flash(button, e.message, 3000);
       }

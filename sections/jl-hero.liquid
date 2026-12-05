@@ -70,7 +70,7 @@
 
 {% stylesheet %}
   .jl-hero .jl-eyebrow {
-    font-family: Inter, var(--jl-font-body);
+    font-family: var(--jl-font-accent);
     font-size: 1.2rem;
     font-weight: 600;
     letter-spacing: 0.28em;
@@ -78,12 +78,12 @@
   }
 
   .jl-hero__text {
-    font-family: Inter, var(--jl-font-body);
+    font-family: var(--jl-font-accent);
   }
 
   .jl-hero {
     position: relative;
-    background: #fff;
+    background: var(--jl-white);
     overflow: hidden;
   }
 
@@ -125,7 +125,7 @@
     right: 0;
     bottom: -1px;
     height: 55%;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.7) 55%, #fff 100%);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--jl-white) 0%, transparent) 0%, color-mix(in srgb, var(--jl-white) 70%, transparent) 55%, var(--jl-white) 100%);
     pointer-events: none;
   }
 
@@ -247,7 +247,7 @@
     .jl-hero__text {
       font-size: 1.7rem;
       line-height: 1.6;
-      color: #1e2938;
+      color: var(--jl-text);
     }
 
     .jl-hero__buttons {
@@ -261,7 +261,7 @@
       min-height: 5.4rem;
       padding: 0 3rem;
       border-radius: 0;
-      font-family: Inter, var(--jl-font-body);
+      font-family: var(--jl-font-accent);
       font-size: 1.3rem;
       font-weight: 600;
       letter-spacing: 0.08em;

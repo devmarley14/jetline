@@ -9,7 +9,7 @@
   - heading: {String} optional, defaults to "Filters"
 {%- endcomment -%}
 {%- liquid
-  assign heading = heading | default: 'Filters'
+  assign heading = heading | default: settings.jl_t_filters
   assign availability = nil
   for filter in results.filters
     if filter.param_name contains 'availability'
@@ -29,7 +29,7 @@
   <div class="jl-filters__group jl-filters__group--head">
     <h2 class="jl-filters__title">{{ heading }}</h2>
     {%- if results.filters.size > 0 -%}
-      <a class="jl-filters__clear" href="{{ clear_href }}">Clear all</a>
+      <a class="jl-filters__clear" href="{{ clear_href }}">{{ settings.jl_t_clear_all }}</a>
     {%- endif -%}
   </div>
 
@@ -115,7 +115,7 @@
           role="switch"
           aria-checked="{{ in_stock.active }}"
         >
-          <span>Hide sold out</span>
+          <span>{{ settings.jl_t_hide_sold_out }}</span>
           <span class="jl-switch{% if in_stock.active %} is-on{% endif %}" aria-hidden="true"></span>
         </a>
       </div>
@@ -123,12 +123,12 @@
   {%- endif -%}
 
   <div class="jl-help-box">
-    <h3>Not sure of your size?</h3>
-    <p>Tell us your collar and chest size and our crew will help.</p>
-    <a data-jl-size-guide href="{{ size_guide_url | default: '/pages/contact' }}">Size guide</a>
+    <h3>{{ settings.jl_t_help_title }}</h3>
+    <p>{{ settings.jl_t_help_text }}</p>
+    <a data-jl-size-guide href="{{ size_guide_url | default: '/pages/contact' }}">{{ settings.jl_t_help_button }}</a>
   </div>
 
   <button type="button" class="jl-btn jl-filters__show" data-jl-filters-close>
-    Show {{ results.products_count | default: results.results_count }} products
+    {{ settings.jl_t_show_products | replace: '[count]', results.products_count | default: results.results_count }}
   </button>
 </aside>

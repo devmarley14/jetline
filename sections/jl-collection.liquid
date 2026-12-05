@@ -3,7 +3,7 @@
   assign sort_by = collection.sort_by | default: collection.default_sort_by
   assign title = section.settings.title | default: collection.title
   if collection.handle == 'all' and section.settings.title == blank
-    assign title = 'Shop all'
+    assign title = settings.jl_t_shop_all
   endif
   assign description = collection.description | strip_html | default: section.settings.description
 -%}
@@ -13,7 +13,7 @@
   {%- paginate collection.products by section.settings.per_page -%}
     <div class="jl-wrap jl-col__head">
       <nav class="jl-crumbs" aria-label="Breadcrumb">
-        <a href="{{ routes.root_url }}">Home</a> / <span aria-current="page">{{ title }}</span>
+        <a href="{{ routes.root_url }}">{{ settings.jl_t_home }}</a> / <span aria-current="page">{{ title }}</span>
       </nav>
       <div class="jl-col__title-row">
         <div>
@@ -24,7 +24,7 @@
         </div>
         <span class="jl-col__count" data-jl-count>
           {{- collection.products_count }}
-          {% if collection.products_count == 1 %}product{% else %}products{% endif -%}
+          {% if collection.products_count == 1 %}{{ settings.jl_t_product_singular }}{% else %}{{ settings.jl_t_product_plural }}{% endif %}
         </span>
       </div>
     </div>
@@ -65,14 +65,14 @@
           data-jl-filters-toggle
         >
           {%- render 'jl-icon', name: 'layers' -%}
-          <span data-jl-filters-label>Filters</span>
+          <span data-jl-filters-label>{{ settings.jl_t_filters }}</span>
         </button>
         <div class="jl-select jl-col__sort">
           <label class="visually-hidden" for="JlSort-{{ section.id }}">Sort by</label>
           <select id="JlSort-{{ section.id }}" data-jl-sort>
             {%- for option in collection.sort_options -%}
               <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>
-                {%- if forloop.first %}Sort: {% endif %}{{ option.name -}}
+                {%- if forloop.first %}{{ settings.jl_t_sort_prefix }} {% endif %}{{ option.name -}}
               </option>
             {%- endfor -%}
           </select>
@@ -93,8 +93,8 @@
       <div class="jl-col__main">
         {%- if collection.products.size == 0 -%}
           <div class="jl-col__empty">
-            <p>No products match</p>
-            <a class="jl-btn" href="{{ collection.url }}?sort_by={{ sort_by }}">Clear filters</a>
+            <p>{{ settings.jl_t_no_match }}</p>
+            <a class="jl-btn" href="{{ collection.url }}?sort_by={{ sort_by }}">{{ settings.jl_t_clear_filters }}</a>
           </div>
         {%- else -%}
           <ul class="jl-grid jl-list" role="list" data-jl-grid>
@@ -114,17 +114,17 @@
               assign shown = paginate.current_offset | plus: collection.products.size
               assign pct = shown | times: 100 | divided_by: paginate.items
             -%}
-            <span data-jl-shown>Showing {{ shown }} of {{ paginate.items }} products</span>
+            <span data-jl-shown>{{ settings.jl_t_showing | replace: '[shown]', shown | replace: '[total]', paginate.items }}</span>
             <span class="jl-col__more-bar" aria-hidden="true"><span style="width: {{ pct }}%;" data-jl-bar></span></span>
             {%- if paginate.next -%}
-              <a class="jl-btn jl-btn--outline" href="{{ paginate.next.url }}" data-jl-more data-total="{{ paginate.items }}">Load more</a>
+              <a class="jl-btn jl-btn--outline" href="{{ paginate.next.url }}" data-jl-more data-total="{{ paginate.items }}">{{ settings.jl_t_load_more }}</a>
             {%- endif -%}
           </div>
         {%- endif -%}
         <div class="jl-help-box jl-col__help">
-          <h3>Not sure of your size?</h3>
-          <p>Tell us your collar and chest size and our crew will help.</p>
-          <a data-jl-size-guide href="{{ section.settings.size_guide_url | default: '/pages/contact' }}">Size guide</a>
+          <h3>{{ settings.jl_t_help_title }}</h3>
+          <p>{{ settings.jl_t_help_text }}</p>
+          <a data-jl-size-guide href="{{ section.settings.size_guide_url | default: '/pages/contact' }}">{{ settings.jl_t_help_button }}</a>
         </div>
       </div>
     </div>
@@ -156,7 +156,7 @@
     max-width: 52rem;
     font-size: 1.6rem;
     line-height: 1.6;
-    color: #4a5462;
+    color: var(--jl-muted);
   }
 
   .jl-col__count {
@@ -264,7 +264,7 @@
     display: block;
     width: 24rem;
     height: 2px;
-    background: #e1e3e7;
+    background: var(--jl-line);
   }
 
   .jl-col__more-bar span {
