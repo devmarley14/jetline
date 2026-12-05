@@ -22,12 +22,17 @@
           endif
         -%}
         <li class="jl-loc__card" {{ block.shopify_attributes }}>
+          <div class="jl-loc__top">
+          {%- if block.settings.icon != 'none' -%}
+            <span class="jl-loc__icon">{%- render 'jl-icon', name: block.settings.icon -%}</span>
+          {%- endif -%}
           <span class="jl-loc__tag">
             {%- if forloop.index < 10 %}0{% endif %}{{ forloop.index -}}
             <span class="jl-loc__sep jl-loc__sep--mobile">·</span>
             <span class="jl-loc__sep jl-loc__sep--desktop">—</span>
             {{- block.settings.label -}}
           </span>
+          </div>
           <h3 class="jl-loc__title">{{ block.settings.title }}</h3>
           {%- if block.settings.address != blank -%}
             <div class="jl-loc__address">{{ block.settings.address }}</div>
@@ -100,6 +105,31 @@
     transition: border-color 0.3s, transform 0.3s;
   }
 
+  .jl-loc__top {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .jl-loc__icon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    border-radius: 50%;
+    background: var(--jl-navy);
+    color: var(--jl-white);
+  }
+
+  .jl-loc__icon .jl-icon {
+    width: 2rem;
+    height: 2rem;
+    stroke-width: 1.8;
+  }
+
   .jl-loc__tag {
     font-family: var(--jl-font-cn);
     font-size: 1.4rem;
@@ -110,7 +140,7 @@
   }
 
   .jl-loc__sep {
-    margin: 0 0.5em;
+    margin: 0 0.3em 0 0.15em;
   }
 
   .jl-loc__sep--desktop {
@@ -231,6 +261,21 @@
       transform: translateY(-3px);
     }
 
+    .jl-loc__top {
+      gap: 1.6rem;
+      margin-bottom: 0;
+    }
+
+    .jl-loc__icon {
+      width: 5.6rem;
+      height: 5.6rem;
+    }
+
+    .jl-loc__icon .jl-icon {
+      width: 2.6rem;
+      height: 2.6rem;
+    }
+
     .jl-loc__tag {
       font-family: Inter, var(--jl-font-body);
       font-size: 1.2rem;
@@ -310,6 +355,17 @@
       "type": "location",
       "name": "Location",
       "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "pin", "label": "Map pin" },
+            { "value": "store", "label": "Store" }
+          ],
+          "default": "pin"
+        },
         { "type": "text", "id": "label", "label": "Label", "default": "Headquarters" },
         { "type": "text", "id": "title", "label": "Title", "default": "Location name" },
         { "type": "richtext", "id": "address", "label": "Address" },

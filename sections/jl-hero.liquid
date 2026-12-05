@@ -1,7 +1,7 @@
 {%- liquid
   assign mobile_image = section.settings.mobile_image | default: section.settings.image
 -%}
-<section class="jl jl-hero" style="--jl-hero-bg: {{ section.settings.background }}; --jl-hero-pos: {{ section.settings.image_position }};">
+<section class="jl jl-hero" style="--jl-hero-bg: {{ section.settings.background }}; --jl-hero-pos: {{ section.settings.image_position }}; --jl-hero-pos-mobile: {{ section.settings.mobile_image_position | default: section.settings.image_position }}; --jl-hero-zoom: {{ section.settings.mobile_image_zoom | divided_by: 100.0 }};">
   <div class="jl-hero__media">
     {%- if section.settings.image != blank -%}
       {{
@@ -102,9 +102,16 @@
     display: none;
   }
 
+  /* Mobile: zoom in around the focal point so a portrait photo crops like the design */
   .jl-hero__img--mobile {
     aspect-ratio: 1092 / 752;
-    object-position: var(--jl-hero-pos);
+    object-position: center;
+    transform: scale(var(--jl-hero-zoom, 1));
+    transform-origin: var(--jl-hero-pos-mobile);
+  }
+
+  .jl-hero__media {
+    overflow: hidden;
   }
 
   .jl-hero__placeholder {
@@ -315,6 +322,8 @@
     { "type": "image_picker", "id": "image", "label": "Image (desktop)" },
     { "type": "image_picker", "id": "mobile_image", "label": "Image (mobile)", "info": "Optional. Uses the desktop image if empty." },
     { "type": "text", "id": "image_position", "label": "Image focal point", "default": "center 25%", "info": "CSS object-position, e.g. center 25%" },
+    { "type": "text", "id": "mobile_image_position", "label": "Image zoom origin (mobile)", "info": "CSS transform-origin, e.g. 91% 0%. Uses the desktop focal point if empty." },
+    { "type": "range", "id": "mobile_image_zoom", "label": "Image zoom (mobile)", "min": 100, "max": 200, "step": 5, "unit": "%", "default": 100 },
     { "type": "color", "id": "background", "label": "Background", "default": "#F1F2F4" },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Performance aviation apparel" },
     { "type": "textarea", "id": "heading", "label": "Heading", "default": "Built for\nthose who\nfly higher.", "info": "Line breaks apply on tablet and desktop." },

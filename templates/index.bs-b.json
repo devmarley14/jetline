@@ -14,9 +14,9 @@
       "blocks": {},
       "block_order": [],
       "settings": {
-        "image": "shopify://shop_images/Gemini_Generated_Image_8lx4sq8lx4sq8lx4.jpg",
+        "image": "shopify://shop_images/Gemini_Generated_Image_el4znwel4znwel4z.jpg",
         "mobile_image": "",
-        "image_position": "center 25%",
+        "image_position": "60% 43%",
         "background": "#F1F2F4",
         "eyebrow": "Performance aviation apparel",
         "heading": "Built for\nthose who\nfly higher.",
@@ -27,7 +27,9 @@
         "button_label_2": "Explore collection",
         "button_label_2_mobile": "Explore",
         "button_link_2": "shopify://collections/all",
-        "text_mobile": "Apparel engineered for pilots, crew and aviation professionals."
+        "text_mobile": "Apparel engineered for pilots, crew and aviation professionals.",
+        "mobile_image_position": "91% 0%",
+        "mobile_image_zoom": 130
       }
     },
     "categories": {
@@ -234,7 +236,8 @@
           "settings": {
             "label": "Headquarters",
             "title": "Jetline Apparel Headquarters",
-            "address": "<p>West Building · 6355 NW 36th Street, Suite 506<br/>Miami, Florida 33166, United States</p>"
+            "address": "<p>West Building · 6355 NW 36th Street, Suite 506<br/>Miami, Florida 33166, United States</p>",
+            "icon": "pin"
           }
         },
         "location_2": {
@@ -242,7 +245,8 @@
           "settings": {
             "label": "Showroom",
             "title": "Pan Am Apparel & Accessories",
-            "address": "<p>Inside the Pan Am Building · 5000 NW 36th Street<br/>Miami, Florida 33166, United States</p>"
+            "address": "<p>Inside the Pan Am Building · 5000 NW 36th Street<br/>Miami, Florida 33166, United States</p>",
+            "icon": "store"
           }
         }
       },
