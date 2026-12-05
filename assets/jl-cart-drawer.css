@@ -571,3 +571,80 @@ cart-drawer.is-empty .drawer__inner-empty {
 cart-drawer.is-empty .cart-drawer__warnings {
   height: auto;
 }
+
+/* Everything left-aligned in the side cart */
+.cart-drawer .drawer__inner,
+.cart-drawer .drawer__inner * {
+  text-align: left;
+}
+
+.cart-drawer .cart-item {
+  grid-template-columns: 7.6rem minmax(0, 1fr);
+  grid-template-areas:
+    'media details'
+    'media totals'
+    'media quantity';
+  row-gap: 0.4rem;
+}
+
+@media screen and (min-width: 750px) {
+  .cart-drawer .cart-item {
+    grid-template-columns: 8.4rem minmax(0, 1fr);
+  }
+}
+
+.cart-drawer .cart-item__totals,
+.cart-drawer .cart-item__price-wrapper {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.cart-drawer .cart-item__totals .loading__spinner {
+  right: auto;
+  left: 0;
+}
+
+.cart-drawer .cart-item__quantity-wrapper {
+  justify-content: flex-start;
+  gap: 1.6rem;
+}
+
+.jl-cd__row {
+  justify-content: flex-start;
+  gap: 0.8rem;
+}
+
+.jl-cd__row > :first-child::after {
+  content: ':';
+}
+
+.cart-drawer .cart__checkout-button,
+.cart-drawer .cart__ctas .jl-cd__full,
+.cart-drawer .jl-cd__empty-btn.button {
+  justify-content: flex-start;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+.cart-drawer .cart-drawer__warnings {
+  justify-content: flex-start;
+}
+
+.cart-drawer .cart-drawer__empty-content {
+  width: 100%;
+}
+
+.cart-drawer .totals.jl-cd__row {
+  justify-content: flex-start;
+}
+
+.cart-drawer .totals.jl-cd__row > * {
+  margin: 0;
+}
+
+@media screen and (min-width: 750px) {
+  .cart-drawer .cart-drawer__warnings {
+    padding-left: 2.8rem;
+    padding-right: 2.8rem;
+  }
+}

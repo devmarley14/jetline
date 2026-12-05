@@ -297,6 +297,13 @@
     }
   }
 
+  /* Design artboard is 1440px wide with a 100px title; keep that size on laptops too */
+  @media screen and (min-width: 1200px) {
+    .jl-hero__title {
+      font-size: 10rem;
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) and (min-width: 750px) {
     .jl-hero__img--desktop {
       animation: jlHeroZoom 1.6s var(--jl-ease) both;
