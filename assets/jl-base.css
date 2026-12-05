@@ -1790,3 +1790,29 @@ html body .cart-drawer .cart-item__image {
 .jl-card__price {
   margin-top: 0.6rem;
 }
+
+/* Card price: larger and more prominent */
+.jl-card__price {
+  margin-top: 0.8rem;
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+@media screen and (min-width: 750px) {
+  .jl-card__price {
+    font-size: 2.8rem;
+  }
+}
+
+.jl-search__card-price {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+@media screen and (min-width: 990px) {
+  .jl-search__card-price {
+    font-size: 2.4rem;
+  }
+}
