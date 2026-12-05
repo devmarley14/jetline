@@ -1,0 +1,67 @@
+{%- comment -%}
+  Product card for jl-* grids (collection, search, cart recommendations).
+  Accepts:
+  - card_product: {Object} product
+  - sizes: {String} image sizes attribute
+  - eager: {Boolean} load the image eagerly
+{%- endcomment -%}
+{%- liquid
+  assign badge = ''
+  assign tags = card_product.tags | join: ',' | downcase
+  if card_product.available == false
+    assign badge = 'Sold out'
+  elsif tags contains 'best-seller' or tags contains 'best seller' or tags contains 'bestseller'
+    assign badge = 'Best seller'
+  elsif tags contains 'new'
+    assign badge = 'New'
+  elsif card_product.compare_at_price > card_product.price
+    assign badge = 'Sale'
+  endif
+  assign loading = 'lazy'
+  if eager
+    assign loading = 'eager'
+  endif
+-%}
+<div class="jl-card{% unless card_product.available %} jl-card--sold{% endunless %}">
+  <a class="jl-card__media" href="{{ card_product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if card_product.featured_image != blank -%}
+      {{
+        card_product.featured_image
+        | image_url: width: 900
+        | image_tag:
+          class: 'jl-card__img',
+          widths: '300, 450, 600, 750, 900',
+          sizes: sizes,
+          loading: loading,
+          alt: ''
+      }}
+    {%- else -%}
+      {{ 'product-apparel-1' | placeholder_svg_tag: 'jl-card__img' }}
+    {%- endif -%}
+    {%- if badge != blank -%}
+      <span class="jl-card__badge">{{ badge }}</span>
+    {%- endif -%}
+  </a>
+  {%- if card_product.available == false -%}
+    <a class="jl-card__add" href="{{ card_product.url }}">Notify me</a>
+  {%- elsif card_product.has_only_default_variant -%}
+    <button
+      type="button"
+      class="jl-card__add"
+      data-jl-upsell="{{ card_product.selected_or_first_available_variant.id }}"
+      aria-label="Add {{ card_product.title | escape }} to cart"
+    >
+      + Add
+    </button>
+  {%- else -%}
+    <a class="jl-card__add" href="{{ card_product.url }}" aria-label="Choose options for {{ card_product.title | escape }}">+ Add</a>
+  {%- endif -%}
+  <a class="jl-card__name" href="{{ card_product.url }}">{{ card_product.title }}</a>
+  {%- if card_product.type != blank -%}
+    <span class="jl-card__sub">{{ card_product.type }}</span>
+  {%- endif -%}
+  <span class="jl-card__price">
+    {%- if card_product.price_varies -%}From {% endif -%}
+    {{ card_product.price | money }}
+  </span>
+</div>

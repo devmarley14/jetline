@@ -1,0 +1,387 @@
+{%- liquid
+  assign results = collection
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+  assign title = section.settings.title | default: collection.title
+  if collection.handle == 'all' and section.settings.title == blank
+    assign title = 'Shop all'
+  endif
+  assign description = collection.description | strip_html | default: section.settings.description
+-%}
+<script src="{{ 'jl-store.js' | asset_url }}" defer="defer"></script>
+
+<section class="jl jl-col" id="JlCollection-{{ section.id }}">
+  {%- paginate collection.products by section.settings.per_page -%}
+    <div class="jl-wrap jl-col__head">
+      <nav class="jl-crumbs" aria-label="Breadcrumb">
+        <a href="{{ routes.root_url }}">Home</a> / <span aria-current="page">{{ title }}</span>
+      </nav>
+      <div class="jl-col__title-row">
+        <div>
+          <h1 class="jl-h1 jl-col__title">{{ title }}</h1>
+          {%- if description != blank -%}
+            <p class="jl-col__desc">{{ description | truncate: 180 }}</p>
+          {%- endif -%}
+        </div>
+        <span class="jl-col__count" data-jl-count>
+          {{- collection.products_count }}
+          {% if collection.products_count == 1 %}product{% else %}products{% endif -%}
+        </span>
+      </div>
+    </div>
+
+    <div class="jl-wrap jl-col__bar">
+      {%- if section.settings.show_all_chip or section.settings.collections.size > 0 -%}
+        <nav class="jl-col__cats jl-noscroll" aria-label="Collections">
+          {%- if section.settings.show_all_chip -%}
+            <a
+              class="jl-chip"
+              href="{{ routes.all_products_collection_url }}"
+              {% if collection.handle == 'all' %}
+                aria-current="page"
+              {% endif %}
+            >
+              All
+            </a>
+          {%- endif -%}
+          {%- for c in section.settings.collections -%}
+            <a
+              class="jl-chip"
+              href="{{ c.url }}"
+              {% if c.handle == collection.handle %}
+                aria-current="page"
+              {% endif %}
+            >
+              {{- c.title -}}
+            </a>
+          {%- endfor -%}
+        </nav>
+      {%- endif -%}
+      <div class="jl-col__tools">
+        <button
+          type="button"
+          class="jl-col__filters-btn"
+          aria-expanded="false"
+          aria-controls="JlFilters-{{ section.id }}"
+          data-jl-filters-toggle
+        >
+          {%- render 'jl-icon', name: 'layers' -%}
+          <span data-jl-filters-label>Filters</span>
+        </button>
+        <div class="jl-select jl-col__sort">
+          <label class="visually-hidden" for="JlSort-{{ section.id }}">Sort by</label>
+          <select id="JlSort-{{ section.id }}" data-jl-sort>
+            {%- for option in collection.sort_options -%}
+              <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>
+                {%- if forloop.first %}Sort: {% endif %}{{ option.name -}}
+              </option>
+            {%- endfor -%}
+          </select>
+          {%- render 'jl-icon', name: 'chevron-down' -%}
+        </div>
+      </div>
+    </div>
+
+    <div class="jl-wrap jl-col__layout">
+      {%- render 'jl-filters',
+        results: results,
+        section_id: section.id,
+        clear_url: collection.url,
+        sort_by: sort_by,
+        size_guide_url: section.settings.size_guide_url
+      -%}
+
+      <div class="jl-col__main">
+        {%- if collection.products.size == 0 -%}
+          <div class="jl-col__empty">
+            <p>No products match</p>
+            <a class="jl-btn" href="{{ collection.url }}?sort_by={{ sort_by }}">Clear filters</a>
+          </div>
+        {%- else -%}
+          <ul class="jl-grid jl-list" role="list" data-jl-grid>
+            {%- for product in collection.products -%}
+              <li>
+                {%- render 'jl-product-card',
+                  card_product: product,
+                  sizes: '(min-width: 990px) 26vw, (min-width: 750px) 33vw, 50vw',
+                  eager: forloop.first
+                -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+
+          <div class="jl-col__more">
+            {%- liquid
+              assign shown = paginate.current_offset | plus: collection.products.size
+              assign pct = shown | times: 100 | divided_by: paginate.items
+            -%}
+            <span data-jl-shown>Showing {{ shown }} of {{ paginate.items }} products</span>
+            <span class="jl-col__more-bar" aria-hidden="true"><span style="width: {{ pct }}%;" data-jl-bar></span></span>
+            {%- if paginate.next -%}
+              <a class="jl-btn jl-btn--outline" href="{{ paginate.next.url }}" data-jl-more data-total="{{ paginate.items }}">Load more</a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+        <div class="jl-help-box jl-col__help">
+          <h3>Not sure of your size?</h3>
+          <p>Tell us your collar and chest size and our crew will help.</p>
+          <a href="{{ section.settings.size_guide_url | default: '/pages/contact' }}">Size guide</a>
+        </div>
+      </div>
+    </div>
+  {%- endpaginate -%}
+</section>
+
+{% stylesheet %}
+  .jl-col {
+    padding-bottom: 4.4rem;
+  }
+
+  .jl-col__head {
+    padding-top: 0.4rem;
+    padding-bottom: 1.4rem;
+  }
+
+  .jl-col__title-row {
+    margin-top: 0.4rem;
+  }
+
+  .jl-col__title {
+    font-size: 5.8rem;
+    line-height: 0.86;
+  }
+
+  .jl-col__desc {
+    display: none;
+    margin: 1.2rem 0 0;
+    max-width: 52rem;
+    font-size: 1.6rem;
+    line-height: 1.6;
+    color: #4a5462;
+  }
+
+  .jl-col__count {
+    display: block;
+    margin-top: 1rem;
+    font-family: var(--jl-font-cn);
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--jl-muted);
+  }
+
+  .jl-col__bar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+    padding-bottom: 1.8rem;
+  }
+
+  .jl-col__cats {
+    display: flex;
+    gap: 0.8rem;
+    margin: 0 -1.6rem;
+    padding: 0 1.6rem;
+    overflow-x: auto;
+  }
+
+  .jl-col__cats .jl-chip {
+    flex: none;
+    min-height: 4rem;
+    padding: 0 1.6rem;
+    font-size: 1.4rem;
+  }
+
+  .jl-col__tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+  }
+
+  .jl-col__filters-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    min-height: 5rem;
+    border: 1.5px solid var(--jl-navy);
+    border-radius: 4px;
+    background: var(--jl-white);
+    color: var(--jl-navy);
+    font-family: var(--jl-font-cn);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .jl-col__filters-btn .jl-icon {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+
+  .jl-col__sort select {
+    font-size: 1.5rem;
+  }
+
+  .jl-col__layout {
+    display: block;
+  }
+
+  .jl-col__help {
+    margin-top: 3.6rem;
+  }
+
+  .jl-col__empty {
+    padding: 4rem 0;
+    text-align: center;
+  }
+
+  .jl-col__empty p {
+    margin: 0 0 1.4rem;
+    font-family: var(--jl-font-cn);
+    font-size: 2.6rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .jl-col .jl-grid {
+    gap: 2.6rem 1rem;
+  }
+
+  .jl-col__more {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.4rem;
+    margin-top: 4.4rem;
+    font-size: 1.4rem;
+    color: var(--jl-muted);
+  }
+
+  .jl-col__more-bar {
+    display: block;
+    width: 24rem;
+    height: 2px;
+    background: #e1e3e7;
+  }
+
+  .jl-col__more-bar span {
+    display: block;
+    height: 100%;
+    background: var(--jl-navy);
+    transition: width 0.4s;
+  }
+
+  .jl-col__more .jl-btn {
+    min-height: 5.2rem;
+    padding: 0 3.4rem;
+    font-size: 1.6rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .jl-col__head {
+      padding-top: 1.4rem;
+      padding-bottom: 2.8rem;
+    }
+
+    .jl-col__title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2.4rem;
+      margin-top: 0.4rem;
+    }
+
+    .jl-col__title {
+      font-size: clamp(6.4rem, 6vw, 8.4rem);
+    }
+
+    .jl-col__desc {
+      display: block;
+    }
+
+    .jl-col__count {
+      flex: none;
+      margin-top: 0;
+      font-size: 1.6rem;
+    }
+
+    .jl-col .jl-grid {
+      gap: 4rem 2rem;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .jl-col {
+      padding-bottom: 9.6rem;
+    }
+
+    .jl-col__bar {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      padding-bottom: 2.8rem;
+    }
+
+    .jl-col__cats {
+      flex-wrap: wrap;
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+    }
+
+    .jl-col__cats .jl-chip {
+      min-height: 4.2rem;
+      padding: 0 1.8rem;
+      font-size: 1.5rem;
+    }
+
+    .jl-col__tools {
+      display: block;
+      flex: none;
+      width: 23rem;
+    }
+
+    .jl-col__filters-btn {
+      display: none;
+    }
+
+    .jl-col__sort select {
+      font-size: 1.6rem;
+    }
+
+    .jl-col__layout {
+      display: grid;
+      grid-template-columns: 27rem minmax(0, 1fr);
+      gap: 4.8rem;
+      align-items: start;
+    }
+
+    .jl-col__more {
+      margin-top: 5.6rem;
+    }
+
+    .jl-col__help {
+      display: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "JL - Collection",
+  "tag": "div",
+  "class": "section jl-section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "info": "Uses the collection title if empty." },
+    { "type": "text", "id": "description", "label": "Fallback description", "default": "Performance apparel engineered for pilots, crew and aviation professionals." },
+    { "type": "checkbox", "id": "show_all_chip", "label": "Show 'All' chip", "default": true },
+    { "type": "collection_list", "id": "collections", "label": "Category chips", "limit": 10 },
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 6, "max": 36, "step": 3, "default": 12 },
+    { "type": "url", "id": "size_guide_url", "label": "Size guide link" }
+  ]
+}
+{% endschema %}

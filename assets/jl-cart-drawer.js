@@ -20,7 +20,9 @@ if (!window.jlCartDrawerUpsell) {
       });
       const state = await response.json();
       if (!response.ok) throw new Error(state.description || 'Error');
-      if (drawer && state.sections) {
+      if (window.location.pathname === (window.routes?.cart_url || '/cart')) {
+        window.location.reload();
+      } else if (drawer && state.sections) {
         drawer.renderContents(state);
       } else {
         window.location.href = window.routes?.cart_url || '/cart';

@@ -1,0 +1,796 @@
+{%- liquid
+  assign free_threshold = section.settings.free_shipping_threshold | times: 100
+  assign left = free_threshold | minus: cart.items_subtotal_price
+  assign progress = 0
+  if free_threshold > 0
+    assign progress = cart.items_subtotal_price | times: 100 | divided_by: free_threshold
+  endif
+  if progress > 100
+    assign progress = 100
+  endif
+-%}
+<script src="{{ 'jl-cart-page.js' | asset_url }}" defer="defer"></script>
+
+<section class="jl jl-cartp">
+  <div class="jl-wrap jl-wrap--wide jl-cartp__head">
+    <div>
+      <p class="jl-eyebrow jl-cartp__count">{{ cart.item_count }} {% if cart.item_count == 1 %}item{% else %}items{% endif %}</p>
+      <h1 class="jl-h1 jl-cartp__title">{{ 'sections.cart.title' | t }}</h1>
+    </div>
+    <a class="jl-cartp__continue" href="{{ section.settings.continue_url | default: routes.all_products_collection_url }}">← Continue shopping</a>
+  </div>
+
+  {%- if cart == empty -%}
+    <div class="jl-wrap jl-wrap--wide">
+      <div class="jl-cartp__empty">
+        <p class="jl-cartp__empty-title">{{ 'sections.cart.empty' | t }}</p>
+        <p>Find your next shirt for the flight deck.</p>
+        <a class="jl-btn" href="{{ routes.all_products_collection_url }}">Shop now</a>
+      </div>
+    </div>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post" id="JlCartForm" class="jl-wrap jl-wrap--wide jl-cartp__layout" data-jl-cart-form>
+      <div class="jl-cartp__main">
+        {%- if free_threshold > 0 -%}
+          <div class="jl-cartp__ship">
+            <div class="jl-cartp__ship-msg">
+              {%- render 'jl-icon', name: 'truck' -%}
+              <strong>
+                {%- if left > 0 -%}
+                  You are {{ left | money }} away from free shipping
+                {%- else -%}
+                  You unlocked free shipping
+                {%- endif -%}
+              </strong>
+            </div>
+            <span class="jl-cartp__ship-bar" aria-hidden="true"><span style="width: {{ progress }}%;"></span></span>
+          </div>
+        {%- endif -%}
+
+        <div class="jl-cartp__thead" aria-hidden="true">
+          <span>Product</span><span>Quantity</span><span>Total</span>
+        </div>
+
+        <ul class="jl-list jl-cartp__lines" role="list">
+          {%- for item in cart.items -%}
+            <li class="jl-cartp__line">
+              <div class="jl-cartp__product">
+                <a href="{{ item.url }}" class="jl-cartp__img-link" tabindex="-1" aria-hidden="true">
+                  {%- if item.image -%}
+                    {{ item.image | image_url: width: 300 | image_tag: class: 'jl-cartp__img', loading: 'lazy', alt: '' }}
+                  {%- endif -%}
+                </a>
+                <div class="jl-cartp__info">
+                  <a href="{{ item.url }}" class="jl-cartp__name">{{ item.product.title }}</a>
+                  {%- unless item.product.has_only_default_variant -%}
+                    <div class="jl-cartp__meta">{{ item.options_with_values | map: 'value' | join: ' · ' }}</div>
+                  {%- endunless -%}
+                  {%- for property in item.properties -%}
+                    {%- assign first_char = property.first | slice: 0 -%}
+                    {%- if property.last != blank and first_char != '_' -%}
+                      <div class="jl-cartp__meta">{{ property.first }}: {{ property.last }}</div>
+                    {%- endif -%}
+                  {%- endfor -%}
+                  <div class="jl-cartp__meta">{{ item.final_price | money }} each</div>
+                  {%- for discount in item.line_level_discount_allocations -%}
+                    <div class="jl-cartp__meta">{{ discount.discount_application.title }} (−{{ discount.amount | money }})</div>
+                  {%- endfor -%}
+                  {%- unless item.product.has_only_default_variant -%}
+                    <a href="{{ item.url }}" class="jl-cartp__change">Change size</a>
+                  {%- endunless -%}
+                </div>
+              </div>
+              <div class="jl-cartp__qty-col">
+                <div class="jl-cartp__qty">
+                  <button type="button" data-jl-qty="-1" aria-label="Decrease quantity of {{ item.product.title | escape }}">−</button>
+                  <label class="visually-hidden" for="JlQty-{{ forloop.index }}">Quantity of {{ item.product.title | escape }}</label>
+                  <input
+                    id="JlQty-{{ forloop.index }}"
+                    type="number"
+                    name="updates[]"
+                    value="{{ item.quantity }}"
+                    min="0"
+                    inputmode="numeric"
+                    data-jl-qty-input
+                  >
+                  <button type="button" data-jl-qty="1" aria-label="Increase quantity of {{ item.product.title | escape }}">+</button>
+                </div>
+                <a href="{{ item.url_to_remove }}" class="jl-cartp__remove">Remove<span class="visually-hidden"> {{ item.product.title }}</span></a>
+              </div>
+              <span class="jl-cartp__total">{{ item.final_line_price | money }}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+
+        <div class="jl-cartp__extras">
+          <div>
+            <label class="jl-cartp__label" for="JlCartNote">Order note (optional)</label>
+            <textarea id="JlCartNote" name="note" class="jl-cartp__input jl-cartp__note" placeholder="{{ section.settings.note_placeholder }}">{{ cart.note }}</textarea>
+          </div>
+          <div>
+            <label class="jl-cartp__label" for="JlDiscount">Discount code</label>
+            <div class="jl-cartp__code">
+              <input id="JlDiscount" type="text" class="jl-cartp__input" placeholder="Enter code" autocomplete="off" data-jl-discount>
+              <button type="button" class="jl-cartp__apply" data-jl-discount-apply>Apply</button>
+            </div>
+            {%- for discount in cart.cart_level_discount_applications -%}
+              <p class="jl-cartp__applied">✓ {{ discount.title }} (−{{ discount.total_allocated_amount | money }})</p>
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+
+      <aside class="jl-cartp__summary" aria-label="Order summary">
+        <h2 class="jl-cartp__summary-title">Summary</h2>
+        <div class="jl-cartp__row">
+          <span>Subtotal ({{ cart.item_count }} {% if cart.item_count == 1 %}item{% else %}items{% endif %})</span>
+          <span>{{ cart.items_subtotal_price | money }}</span>
+        </div>
+        {%- for discount in cart.cart_level_discount_applications -%}
+          <div class="jl-cartp__row">
+            <span>{{ discount.title }}</span>
+            <span>−{{ discount.total_allocated_amount | money }}</span>
+          </div>
+        {%- endfor -%}
+        <div class="jl-cartp__row">
+          <span>Shipping</span>
+          <span>{% if left > 0 or free_threshold == 0 %}Calculated at checkout{% else %}Free{% endif %}</span>
+        </div>
+        <div class="jl-cartp__grand">
+          <span>Total</span>
+          <span>{{ cart.total_price | money }}</span>
+        </div>
+        <p class="jl-cartp__tax">{{ section.settings.tax_note }}</p>
+        <button type="submit" name="checkout" class="jl-btn jl-cartp__checkout">{{ 'sections.cart.checkout' | t }}</button>
+        {%- if additional_checkout_buttons and section.settings.show_dynamic -%}
+          <div class="jl-cartp__dynamic">{{ content_for_additional_checkout_buttons }}</div>
+        {%- endif -%}
+        {%- if shop.enabled_payment_types.size > 0 -%}
+          <ul class="jl-list jl-cartp__pay" role="list">
+            {%- for type in shop.enabled_payment_types -%}
+              <li>{{ type | payment_type_svg_tag: class: 'jl-cartp__pay-icon' }}</li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        <ul class="jl-list jl-cartp__trust" role="list">
+          {%- if section.settings.trust_1 != blank -%}
+            <li>{%- render 'jl-icon', name: 'return' -%}{{ section.settings.trust_1 }}</li>
+          {%- endif -%}
+          {%- if section.settings.trust_2 != blank -%}
+            <li>{%- render 'jl-icon', name: 'lock' -%}{{ section.settings.trust_2 }}</li>
+          {%- endif -%}
+        </ul>
+      </aside>
+    </form>
+  {%- endif -%}
+
+  {%- liquid
+    assign recs_source = section.settings.recommendations | default: collections.all
+    assign cart_ids = cart.items | map: 'product_id' | join: ','
+    assign cart_ids = ',' | append: cart_ids | append: ','
+    assign recs_count = 0
+  -%}
+  {%- capture recs -%}
+    {%- for product in recs_source.products limit: 16 -%}
+      {%- assign needle = ',' | append: product.id | append: ',' -%}
+      {%- if cart_ids contains needle or recs_count >= 4 -%}{%- continue -%}{%- endif -%}
+      {%- assign recs_count = recs_count | plus: 1 -%}
+      <li>{%- render 'jl-product-card', card_product: product, sizes: '(min-width: 990px) 25vw, 190px' -%}</li>
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if recs_count > 0 -%}
+    <div class="jl-wrap jl-wrap--wide jl-cartp__recs">
+      <p class="jl-eyebrow">{{ section.settings.recs_eyebrow }}</p>
+      <h2 class="jl-h2 jl-cartp__recs-title">{{ section.settings.recs_heading }}</h2>
+      <ul class="jl-list jl-cartp__recs-grid jl-noscroll" role="list">{{ recs }}</ul>
+    </div>
+  {%- endif -%}
+</section>
+
+{% stylesheet %}
+  .jl-cartp {
+    padding-bottom: 4.4rem;
+  }
+
+  .jl-cartp__head {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 1.6rem;
+    padding-top: 2.2rem;
+    padding-bottom: 1.6rem;
+  }
+
+  .jl .jl-cartp__continue {
+    font-family: var(--jl-font-cn);
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--jl-navy);
+  }
+
+  .jl-cartp__title {
+    font-size: 5.8rem;
+    line-height: 0.86;
+  }
+
+  .jl-cartp__head > div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.8rem;
+  }
+
+  .jl-cartp__head .jl-eyebrow {
+    margin: 0;
+    font-size: 1.4rem;
+    letter-spacing: 0.14em;
+  }
+
+  .jl-cartp__empty {
+    padding: 6rem 0;
+    text-align: center;
+  }
+
+  .jl-cartp__empty-title {
+    margin: 0 0 0.8rem;
+    font-family: var(--jl-font-cn);
+    font-size: 3.4rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .jl-cartp__empty p {
+    color: var(--jl-muted);
+  }
+
+  .jl-cartp__empty .jl-btn {
+    min-height: 5.2rem;
+    padding: 0 2.8rem;
+    font-size: 1.6rem;
+  }
+
+  .jl-cartp__layout {
+    display: block;
+  }
+
+  .jl-cartp__ship {
+    padding: 1.4rem 1.6rem;
+    border-radius: 6px;
+    background: var(--jl-paper);
+  }
+
+  .jl-cartp__ship-msg {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.4rem;
+  }
+
+  .jl-cartp__ship-msg .jl-icon {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .jl-cartp__ship-bar {
+    display: block;
+    height: 4px;
+    margin-top: 1rem;
+    border-radius: 2px;
+    background: var(--jl-line-2);
+    overflow: hidden;
+  }
+
+  .jl-cartp__ship-bar span {
+    display: block;
+    height: 100%;
+    background: var(--jl-navy);
+  }
+
+  .jl-cartp__thead {
+    display: none;
+  }
+
+  .jl-cartp__line {
+    display: grid;
+    grid-template-columns: 9.2rem minmax(0, 1fr);
+    grid-template-areas:
+      'product product'
+      'qty total';
+    column-gap: 1.4rem;
+    row-gap: 0.8rem;
+    padding: 1.8rem 0;
+    border-bottom: 1px solid #e1e3e7;
+  }
+
+  .jl-cartp__product {
+    grid-area: product;
+    display: flex;
+    gap: 1.4rem;
+    min-width: 0;
+  }
+
+  .jl-cartp__img-link {
+    flex: none;
+    width: 9.2rem;
+  }
+
+  .jl-cartp__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 104 / 128;
+    object-fit: cover;
+    border-radius: 6px;
+    background: var(--jl-cloud);
+  }
+
+  .jl-cartp__info {
+    min-width: 0;
+  }
+
+  .jl .jl-cartp__name {
+    font-family: var(--jl-font-cn);
+    font-size: 1.9rem;
+    font-weight: 800;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+
+  .jl-cartp__meta {
+    margin-top: 0.4rem;
+    font-size: 1.3rem;
+    color: var(--jl-muted);
+  }
+
+  .jl .jl-cartp__change {
+    display: inline-block;
+    margin-top: 0.8rem;
+    font-size: 1.3rem;
+    border-bottom: 1px solid var(--jl-navy);
+  }
+
+  .jl-cartp__qty-col {
+    grid-area: qty;
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    padding-left: 10.6rem;
+  }
+
+  .jl-cartp__qty {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #c9cdd4;
+    border-radius: 4px;
+  }
+
+  .jl-cartp__qty button {
+    width: 4rem;
+    height: 4rem;
+    border: 0;
+    background: none;
+    color: var(--jl-ink);
+    font: 600 1.8rem var(--jl-font-body);
+    cursor: pointer;
+  }
+
+  .jl-cartp__qty input {
+    width: 3.2rem;
+    border: 0;
+    background: none;
+    text-align: center;
+    font: 700 1.7rem var(--jl-font-cn);
+    color: var(--jl-ink);
+    -moz-appearance: textfield;
+  }
+
+  .jl-cartp__qty input::-webkit-outer-spin-button,
+  .jl-cartp__qty input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .jl .jl-cartp__remove {
+    font-size: 1.3rem;
+    color: var(--jl-muted);
+    text-decoration: underline;
+  }
+
+  .jl-cartp__total {
+    grid-area: total;
+    align-self: center;
+    justify-self: end;
+    font-family: var(--jl-font-cn);
+    font-size: 1.8rem;
+    font-weight: 700;
+  }
+
+  .jl-cartp__extras {
+    display: grid;
+    gap: 2.2rem;
+    margin-top: 2.2rem;
+  }
+
+  .jl-cartp__label {
+    display: block;
+    margin-bottom: 0.8rem;
+    font-family: var(--jl-font-cn);
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .jl-cartp__input {
+    width: 100%;
+    min-height: 5rem;
+    padding: 0 1.4rem;
+    border: 1px solid #c9cdd4;
+    border-radius: 4px;
+    background: var(--jl-white);
+    color: var(--jl-ink);
+    font: 1.5rem var(--jl-font-body);
+  }
+
+  .jl-cartp__input:focus-visible {
+    border-color: var(--jl-navy);
+    outline: none;
+  }
+
+  .jl-cartp__note {
+    height: 9.6rem;
+    padding-top: 1.2rem;
+    resize: none;
+  }
+
+  .jl-cartp__code {
+    display: flex;
+    gap: 0.8rem;
+  }
+
+  .jl-cartp__code .jl-cartp__input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .jl-cartp__apply {
+    min-height: 5rem;
+    padding: 0 1.8rem;
+    border: 1.5px solid var(--jl-navy);
+    border-radius: 4px;
+    background: var(--jl-white);
+    color: var(--jl-navy);
+    font-family: var(--jl-font-cn);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s;
+  }
+
+  .jl-cartp__apply:hover {
+    background: var(--jl-navy);
+    color: var(--jl-white);
+  }
+
+  .jl-cartp__applied {
+    margin: 0.8rem 0 0;
+    font-size: 1.3rem;
+  }
+
+  .jl-cartp__summary {
+    margin-top: 2.2rem;
+    padding: 2rem;
+    border-radius: 8px;
+    background: var(--jl-paper);
+  }
+
+  .jl-cartp__summary-title {
+    display: none;
+    margin: 0 0 2rem;
+    font-family: var(--jl-font-cn);
+    font-size: 3.2rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: var(--jl-ink);
+  }
+
+  .jl-cartp__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    font-size: 1.5rem;
+  }
+
+  .jl-cartp__grand {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 0.6rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--jl-line-2);
+    font-family: var(--jl-font-cn);
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .jl-cartp__grand span:first-child {
+    font-size: 2rem;
+  }
+
+  .jl-cartp__grand span:last-child {
+    font-size: 2.8rem;
+  }
+
+  .jl-cartp__tax {
+    margin: 0.6rem 0 0;
+    font-size: 1.2rem;
+    color: var(--jl-muted);
+  }
+
+  .jl-cartp__checkout {
+    width: 100%;
+    min-height: 5.6rem;
+    margin-top: 1.6rem;
+    font-size: 1.8rem;
+  }
+
+  .jl-cartp__dynamic {
+    margin-top: 0.8rem;
+  }
+
+  .jl-cartp__dynamic .shopify-cleanslate,
+  .jl-cartp__dynamic [data-shopify-buttoncontainer] {
+    justify-content: stretch;
+  }
+
+  .jl-cartp__pay {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 1.4rem;
+  }
+
+  .jl-cartp__pay-icon {
+    display: block;
+    width: 3.8rem;
+    height: 2.4rem;
+  }
+
+  .jl-cartp__trust {
+    display: none;
+  }
+
+  .jl-cartp__recs {
+    padding-top: 4rem;
+  }
+
+  .jl-cartp__recs .jl-eyebrow {
+    margin-bottom: 0.6rem;
+  }
+
+  .jl-cartp__recs-title {
+    margin-bottom: 1.8rem;
+    font-size: 4.2rem;
+    line-height: 0.9;
+  }
+
+  .jl-cartp__recs-grid {
+    display: flex;
+    gap: 1rem;
+    margin: 0 -1.6rem;
+    padding: 0 1.6rem;
+    overflow-x: auto;
+  }
+
+  .jl-cartp__recs-grid > li {
+    flex: 0 0 19rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .jl-cartp__head {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-top: 3.4rem;
+      padding-bottom: 2.6rem;
+    }
+
+    .jl-cartp__head > div {
+      flex-direction: column;
+    }
+
+    .jl-cartp__title {
+      font-size: clamp(6.4rem, 6vw, 8.4rem);
+    }
+
+    .jl .jl-cartp__continue {
+      font-size: 1.6rem;
+      letter-spacing: 0.12em;
+    }
+
+    .jl-cartp__thead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 15rem 11rem;
+      gap: 2rem;
+      padding: 2.6rem 0 1.2rem;
+      border-bottom: 1.5px solid var(--jl-navy);
+      font-family: var(--jl-font-cn);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--jl-muted);
+    }
+
+    .jl-cartp__thead span:last-child {
+      text-align: right;
+    }
+
+    .jl-cartp__line {
+      grid-template-columns: minmax(0, 1fr) 15rem 11rem;
+      grid-template-areas: 'product qty total';
+      gap: 2rem;
+      align-items: center;
+      padding: 2.2rem 0;
+    }
+
+    .jl-cartp__product {
+      align-items: center;
+      gap: 1.8rem;
+    }
+
+    .jl-cartp__img-link {
+      width: 10.4rem;
+    }
+
+    .jl .jl-cartp__name {
+      font-size: 2.2rem;
+      line-height: 1;
+    }
+
+    .jl-cartp__meta {
+      margin-top: 0.6rem;
+      font-size: 1.4rem;
+    }
+
+    .jl-cartp__qty-col {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.8rem;
+      padding-left: 0;
+    }
+
+    .jl-cartp__total {
+      font-size: 2.2rem;
+    }
+
+    .jl-cartp__extras {
+      grid-template-columns: 1fr 1fr;
+      gap: 2.4rem;
+      margin-top: 2.8rem;
+    }
+
+    .jl-cartp__label {
+      font-size: 1.5rem;
+    }
+
+    .jl-cartp__recs-title {
+      font-size: clamp(4.8rem, 4.4vw, 6rem);
+      margin-bottom: 2.6rem;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .jl-cartp {
+      padding-bottom: 9.6rem;
+    }
+
+    .jl-cartp__layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 42rem;
+      gap: 5.6rem;
+      align-items: start;
+      padding-bottom: 8.8rem;
+    }
+
+    .jl-cartp__summary {
+      position: sticky;
+      top: 2.4rem;
+      margin-top: 0;
+      padding: 3rem;
+    }
+
+    .jl-cartp__summary-title {
+      display: block;
+    }
+
+    .jl-cartp__row {
+      padding: 0.8rem 0;
+    }
+
+    .jl-cartp__grand {
+      margin-top: 0.8rem;
+      padding: 1.6rem 0 0.6rem;
+    }
+
+    .jl-cartp__grand span:first-child {
+      font-size: 2.2rem;
+    }
+
+    .jl-cartp__grand span:last-child {
+      font-size: 3.2rem;
+    }
+
+    .jl-cartp__tax {
+      margin-bottom: 2rem;
+      font-size: 1.3rem;
+    }
+
+    .jl-cartp__checkout {
+      min-height: 5.8rem;
+      margin-top: 0;
+      font-size: 1.9rem;
+    }
+
+    .jl-cartp__trust {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 2.2rem;
+      padding-top: 1.8rem;
+      border-top: 1px solid var(--jl-line-2);
+      font-size: 1.4rem;
+      color: var(--jl-text);
+    }
+
+    .jl-cartp__trust li {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .jl-cartp__trust .jl-icon {
+      width: 2rem;
+      height: 2rem;
+    }
+
+    .jl-cartp__recs {
+      padding-top: 0;
+    }
+
+    .jl-cartp__recs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2rem;
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "JL - Cart",
+  "tag": "div",
+  "class": "section jl-section",
+  "settings": [
+    { "type": "url", "id": "continue_url", "label": "Continue shopping link" },
+    { "type": "range", "id": "free_shipping_threshold", "label": "Free shipping threshold", "min": 0, "max": 500, "step": 10, "unit": "$", "default": 150, "info": "0 hides the progress bar." },
+    { "type": "text", "id": "note_placeholder", "label": "Order note placeholder", "default": "Embroidery, rank or delivery notes" },
+    { "type": "text", "id": "tax_note", "label": "Tax note", "default": "Taxes calculated at checkout." },
+    { "type": "checkbox", "id": "show_dynamic", "label": "Show accelerated checkout buttons", "default": true },
+    { "type": "text", "id": "trust_1", "label": "Trust line 1", "default": "Easy returns and size exchanges" },
+    { "type": "text", "id": "trust_2", "label": "Trust line 2", "default": "Secure, encrypted checkout" },
+    { "type": "collection", "id": "recommendations", "label": "Recommendations collection", "info": "Uses all products if empty." },
+    { "type": "text", "id": "recs_eyebrow", "label": "Recommendations eyebrow", "default": "Complete the look" },
+    { "type": "text", "id": "recs_heading", "label": "Recommendations heading", "default": "You may also like" }
+  ]
+}
+{% endschema %}

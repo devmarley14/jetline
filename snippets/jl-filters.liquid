@@ -1,0 +1,134 @@
+{%- comment -%}
+  Storefront filters panel for jl-collection and jl-search.
+  Accepts:
+  - results: {Object} collection or search
+  - section_id: {String}
+  - clear_url: {String} url without filters
+  - sort_by: {String}
+  - size_guide_url: {String}
+  - heading: {String} optional, defaults to "Filters"
+{%- endcomment -%}
+{%- liquid
+  assign heading = heading | default: 'Filters'
+  assign availability = nil
+  for filter in results.filters
+    if filter.param_name contains 'availability'
+      assign availability = filter
+    endif
+  endfor
+  assign clear_href = clear_url
+  if sort_by != blank
+    if clear_url contains '?'
+      assign clear_href = clear_url | append: '&sort_by=' | append: sort_by
+    else
+      assign clear_href = clear_url | append: '?sort_by=' | append: sort_by
+    endif
+  endif
+-%}
+<aside class="jl-filters" id="JlFilters-{{ section_id }}" aria-label="{{ heading }}" data-jl-filters>
+  <div class="jl-filters__group jl-filters__group--head">
+    <h2 class="jl-filters__title">{{ heading }}</h2>
+    {%- if results.filters.size > 0 -%}
+      <a class="jl-filters__clear" href="{{ clear_href }}">Clear all</a>
+    {%- endif -%}
+  </div>
+
+  {%- for filter in results.filters -%}
+    {%- if filter.param_name contains 'availability' or filter.type == 'price_range' -%}
+      {%- continue -%}
+    {%- endif -%}
+    {%- liquid
+      assign label = filter.label | downcase
+      assign kind = 'list'
+      if label contains 'size' or label contains 'talla' or label contains 'collar'
+        assign kind = 'size'
+      elsif filter.presentation == 'swatch' or label contains 'color' or label contains 'colour'
+        assign kind = 'color'
+      endif
+    -%}
+    <div class="jl-filters__group">
+      <h3 class="jl-filters__label">{{ filter.label }}</h3>
+      {%- case kind -%}
+        {%- when 'size' -%}
+          <div class="jl-filters__sizes">
+            {%- for value in filter.values -%}
+              <a
+                class="jl-filters__size{% if value.active %} is-active{% endif %}{% if value.count == 0 and value.active == false %} is-disabled{% endif %}"
+                href="{% if value.active %}{{ value.url_to_remove }}{% else %}{{ value.url_to_add }}{% endif %}"
+                {% if value.active %}
+                  aria-current="true"
+                {% endif %}
+                aria-label="{{ filter.label | escape }} {{ value.label | escape }}{% if value.active %} (selected){% endif %}"
+              >
+                {{- value.label -}}
+              </a>
+            {%- endfor -%}
+          </div>
+        {%- when 'color' -%}
+          <div class="jl-filters__swatches">
+            {%- for value in filter.values -%}
+              {%- liquid
+                assign swatch_color = value.swatch.color | default: value.label | downcase | replace: ' ', ''
+              -%}
+              <a
+                class="jl-filters__swatch{% if value.active %} is-active{% endif %}"
+                href="{% if value.active %}{{ value.url_to_remove }}{% else %}{{ value.url_to_add }}{% endif %}"
+                style="--jl-swatch: {{ swatch_color }};{% if value.swatch.image %} background-image: url('{{ value.swatch.image | image_url: width: 80 }}');{% endif %}"
+                title="{{ value.label | escape }}"
+                aria-label="{{ filter.label | escape }} {{ value.label | escape }}{% if value.active %} (selected){% endif %}"
+              ></a>
+            {%- endfor -%}
+          </div>
+        {%- else -%}
+          <ul class="jl-filters__options jl-list" role="list">
+            {%- for value in filter.values -%}
+              <li>
+                <a
+                  class="jl-filters__option{% if value.active %} is-active{% endif %}"
+                  href="{% if value.active %}{{ value.url_to_remove }}{% else %}{{ value.url_to_add }}{% endif %}"
+                >
+                  <span class="jl-filters__dot" aria-hidden="true"></span>
+                  <span class="jl-filters__option-label">{{ value.label }}</span>
+                  <span class="jl-filters__n">{{ value.count }}</span>
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+      {%- endcase -%}
+    </div>
+  {%- endfor -%}
+
+  {%- if availability != nil -%}
+    {%- liquid
+      assign in_stock = nil
+      for value in availability.values
+        if value.value == '1'
+          assign in_stock = value
+        endif
+      endfor
+    -%}
+    {%- if in_stock != nil -%}
+      <div class="jl-filters__group jl-filters__group--row">
+        <a
+          class="jl-filters__toggle"
+          href="{% if in_stock.active %}{{ in_stock.url_to_remove }}{% else %}{{ in_stock.url_to_add }}{% endif %}"
+          role="switch"
+          aria-checked="{{ in_stock.active }}"
+        >
+          <span>Hide sold out</span>
+          <span class="jl-switch{% if in_stock.active %} is-on{% endif %}" aria-hidden="true"></span>
+        </a>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+
+  <div class="jl-help-box">
+    <h3>Not sure of your size?</h3>
+    <p>Tell us your collar and chest size and our crew will help.</p>
+    <a href="{{ size_guide_url | default: '/pages/contact' }}">Size guide</a>
+  </div>
+
+  <button type="button" class="jl-btn jl-filters__show" data-jl-filters-close>
+    Show {{ results.products_count | default: results.results_count }} products
+  </button>
+</aside>
