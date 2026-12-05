@@ -2058,7 +2058,7 @@ html body .cart-drawer .cart-item__image {
 }
 
 /* Search + cart: identical 24px boxes, centred in their 44px tap areas, no fill */
-.section-header .header__icon--search .svg-wrapper,
+.section-header .header__icon--search .svg-wrapper:not(.header__icon-close),
 .section-header #cart-icon-bubble .svg-wrapper {
   display: flex;
   align-items: center;
@@ -2074,4 +2074,9 @@ html body .section-header .header__icon--cart .icon-cart-empty {
   width: 2.4rem;
   height: 2.4rem;
   fill: none;
+}
+
+/* The search summary also holds a close (X) icon: keep Dawn behaviour, only visible while the modal is open */
+.section-header details:not([open]) > .header__icon--search .header__icon-close {
+  display: none !important;
 }
