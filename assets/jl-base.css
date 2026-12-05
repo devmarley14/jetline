@@ -2056,3 +2056,22 @@ html body .cart-drawer .cart-item__image {
   width: 2.4rem;
   height: 2.4rem;
 }
+
+/* Search + cart: identical 24px boxes, centred in their 44px tap areas, no fill */
+.section-header .header__icon--search .svg-wrapper,
+.section-header #cart-icon-bubble .svg-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+}
+
+html body .section-header .header__icon .icon-search,
+html body .section-header .header__icon--cart .icon-cart,
+html body .section-header .header__icon--cart .icon-cart-empty {
+  display: block;
+  width: 2.4rem;
+  height: 2.4rem;
+  fill: none;
+}
